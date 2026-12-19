@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TechMQX — placas NVIDIA 1995–2025</title>
+<meta name="description" content="Arquivo das placas NVIDIA de 1995 a 2025, com especificações, linha do tempo e comparação.">
+<meta name="theme-color" content="#0b0f0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffffff'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23000000'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var t=null;
+  try{t=localStorage.getItem("atlas-verde-tema")}catch(e){}
+  if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}
+  document.documentElement.setAttribute("data-theme",t);
+  document.querySelector('meta[name="theme-color"]').content=t==="light"?"#f5f7f2":"#0b0f0b";
+})();
+</script>
+<style>
+:root{
+  --bg:#0a0e0a;
+  --panel:#121912;
+  --panel-2:#18221a;
+  --panel-3:#1d2a20;
+  --line:rgba(190,240,150,.09);
+  --line-2:rgba(190,240,150,.16);
+  --fg:#edf5ea;
+  --muted:#9aaa98;
+  --accent:#a3e635;
+  --accent-ink:#0b1007;
+  --accent-soft:rgba(163,230,53,.12);
+  --grad:linear-gradient(135deg,#d9f99d,#84cc16 55%,#4d7c0f);
+  --grad-text:linear-gradient(135deg,#d9f99d,#84cc16 60%,#65a30d);
+  --glass:rgba(12,17,12,.86);
+  --card-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 36px -24px rgba(0,0,0,.9);
+  --glow:0 10px 26px -12px rgba(163,230,53,.55);
+  --r-xl:24px;
+  --r:18px;
+  --r-s:12px;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f3f6f0;
+  --panel:#ffffff;
+  --panel-2:#f6f9f3;
+  --panel-3:#edf4e8;
+  --line:rgba(40,80,20,.09);
+  --line-2:rgba(40,80,20,.16);
+  --fg:#101a0c;
+  --muted:#5c6b58;
+  --accent:#3f7d12;
+  --accent-ink:#ffffff;
+  --accent-soft:rgba(63,125,18,.10);
+  --grad:linear-gradient(135deg,#7bc21a,#3f7d12);
+  --grad-text:linear-gradient(135deg,#65a30d,#2f6b0a);
+  --glass:rgba(243,246,240,.92);
+  --card-shadow:0 1px 0 #fff inset,0 16px 32px -24px rgba(30,60,15,.35);
+  --glow:0 10px 22px -12px rgba(70,150,30,.5);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-appearance:none;appearance:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.muted{color:var(--muted)}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 24px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--grad)}
+.grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* cabeçalho */
+.site-header{position:relative;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:600 16px "Space Grotesk",sans-serif;white-space:nowrap;min-width:0}
+.mark{width:34px;height:34px;border-radius:11px;background:var(--grad);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;box-shadow:var(--glow);flex-shrink:0}
+.brand small{display:block;font:500 10.5px Inter,sans-serif;color:var(--muted);letter-spacing:.1em;margin-top:1px}
+.nav{display:none;gap:4px;margin-left:auto}
+.nav a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;color:var(--muted);font-weight:500;font-size:14px;transition:background .2s,color .2s}
+.nav a:hover{color:var(--fg);background:var(--panel-2)}
+.nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+@media(min-width:760px){.nav{display:flex}}
+.count{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;display:inline-grid;place-items:center;line-height:1}
+.icon-btn{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel);display:grid;place-items:center;flex-shrink:0;color:var(--fg);transition:color .2s,border-color .2s,transform .3s}
+.icon-btn:hover{color:var(--accent);border-color:var(--accent);transform:rotate(15deg)}
+.icon-btn .moon{display:none}
+:root[data-theme="light"] .icon-btn .moon{display:block}
+:root[data-theme="light"] .icon-btn .sun{display:none}
+@media(min-width:760px){.icon-btn{margin-left:0}}
+
+/* barra inferior do celular */
+.tabbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:24px;background:var(--glass);border:1px solid var(--line-2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border-radius:18px;font-size:11px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
+.tab svg{width:21px;height:21px}
+.tab[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+.tab .count{position:absolute;top:6px;left:calc(50% + 8px);min-width:17px;height:17px;font-size:10px;padding:0 4px}
+@media(min-width:760px){.tabbar{display:none}body{padding-bottom:0}}
+
+/* intro */
+.intro{padding:28px 0 20px}
+.intro h1{margin-top:12px;font-size:clamp(30px,8vw,56px);max-width:16ch;line-height:1.04}
+.lede{margin-top:12px;max-width:60ch;color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 0}
+.stat{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--card-shadow)}
+.stat::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:var(--accent-soft)}
+.stat dt{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.stat dd{margin:6px 0 0;font:600 26px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+@media(min-width:760px){.intro{padding:56px 0 36px}.stats{grid-template-columns:repeat(4,1fr);gap:14px}.stat dd{font-size:30px}}
+
+/* busca fixa */
+.browse{padding-bottom:40px}
+.toolbar{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 0}
+.toolbar .wrap{display:flex;gap:8px;align-items:center}
+.search{flex:1;position:relative;min-width:0}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;width:17px;height:17px}
+.search input{width:100%;height:46px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);padding:0 16px 0 42px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s;box-shadow:var(--card-shadow)}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.btn{height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;white-space:nowrap;box-shadow:var(--card-shadow);transition:border-color .2s,color .2s,transform .2s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:active{transform:scale(.98)}
+.btn.solid{background:var(--grad);border-color:transparent;color:var(--accent-ink);box-shadow:var(--glow)}
+.btn.solid:hover{color:var(--accent-ink);filter:brightness(1.06)}
+#toggle-filters{padding:0 14px}
+#toggle-filters.active{color:var(--accent);border-color:var(--accent)}
+@media(min-width:960px){#toggle-filters{display:none}}
+
+/* filtros */
+.filters{display:none;padding:16px 0 4px;gap:14px;flex-direction:column}
+.filters.open{display:flex}
+@media(min-width:960px){.filters{display:flex}}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills-scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+@media(min-width:760px){.pills-scroll{margin:0;padding:2px 0}}
+.pills-scroll::-webkit-scrollbar{display:none}
+.pill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;transition:all .2s}
+.pill:hover{color:var(--fg)}
+.pill[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.pill.solid[aria-pressed="true"]{background:var(--grad);color:var(--accent-ink);border-color:transparent;box-shadow:var(--glow)}
+.selects{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.selects{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.field select{height:46px;border-radius:var(--r-s);border:1px solid var(--line-2);background:var(--panel);padding:0 36px 0 14px;font-size:15px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--fg);background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;-webkit-appearance:none;appearance:none}
+.field select:focus{outline:none;border-color:var(--accent)}
+
+/* resultados */
+.resultline{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;font-size:13px;color:var(--muted)}
+.resultline b{color:var(--fg);font-size:15px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1200px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+/* cartão */
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(170deg,var(--panel-3) 0%,var(--panel) 42%);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--card-shadow);transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad);opacity:.0;transition:opacity .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:var(--card-shadow),0 24px 40px -26px rgba(163,230,53,.35)}
+.card:hover::before{opacity:1}
+.card-link{display:flex;flex-direction:column;flex:1;padding:18px 18px 16px}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge-year{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.seg{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.card h3{margin-top:14px;font-size:21px;line-height:1.15}
+.sm{font-size:13px;color:var(--muted);margin-top:5px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+.mini div{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-s);padding:9px 11px;min-width:0}
+.mini dt{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.mini dd{margin:3px 0 0;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tag{align-self:flex-start;margin-top:14px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);background:var(--grad);border-radius:999px;padding:3px 10px}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
+.card-actions button{height:42px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--fg);font-size:13px;font-weight:600;transition:all .2s}
+.card-actions button:hover{border-color:var(--accent);color:var(--accent)}
+.card-actions button:active{transform:scale(.97)}
+.card-actions button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.empty{grid-column:1/-1;text-align:center;padding:44px 20px;border:1px dashed var(--line-2);border-radius:var(--r-xl);color:var(--muted);background:var(--panel)}
+.note{margin-top:36px;padding:18px 20px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--muted);max-width:74ch}
+
+/* páginas internas */
+.page{padding:28px 0 40px}
+@media(min-width:760px){.page{padding:48px 0 72px}}
+.page-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:22px}
+.page h1{font-size:clamp(28px,7vw,44px);margin-top:10px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;font-weight:600;margin-bottom:16px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line)}
+.back:hover{color:var(--accent);border-color:var(--accent)}
+.hero-card{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--panel-3),var(--panel) 60%);border:1px solid var(--line);border-radius:var(--r-xl);padding:22px 20px;box-shadow:var(--card-shadow)}
+.hero-card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-soft),transparent)}
+.hero-card h1{font-size:clamp(32px,9vw,58px);margin-top:10px;position:relative;z-index:1}
+.hero-card .sub{color:var(--muted);margin-top:10px;font-size:15px;position:relative;z-index:1}
+.note-box{margin-top:14px;padding:16px 18px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);max-width:72ch;box-shadow:var(--card-shadow)}
+.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+@media(min-width:600px){.detail-actions{display:flex;flex-wrap:wrap}}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}
+@media(min-width:760px){.spec{grid-template-columns:repeat(3,1fr);gap:12px}}
+.spec>div{background:linear-gradient(170deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;box-shadow:var(--card-shadow);min-width:0}
+.spec dt{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.spec dd{margin:5px 0 0;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.gen-desc{margin-top:22px;color:var(--muted);max-width:68ch}
+.section-title{margin:36px 0 12px;font-size:21px}
+.list{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--card-shadow)}
+.list li+li{border-top:1px solid var(--line)}
+.list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 18px;font-weight:500;transition:background .2s,color .2s}
+.list a:hover{background:var(--panel-2);color:var(--accent)}
+.list .meta{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* linha do tempo */
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line-2);display:flex;flex-direction:column;gap:28px}
+.timeline>li{position:relative}
+.timeline>li::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--bg),var(--glow)}
+.tl-years{font-size:12.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.timeline h2{font-size:26px;margin-top:6px}
+.timeline .gen-desc{margin-top:8px}
+.timeline .list{margin-top:14px}
+
+/* comparar */
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--card-shadow);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:620px}
+th,td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-variant-numeric:tabular-nums}
+tr:last-child>*{border-bottom:0}
+thead th{vertical-align:bottom;background:var(--panel-2)}
+thead th a{font:600 17px "Space Grotesk",sans-serif;display:block;line-height:1.2}
+thead th a:hover{color:var(--accent)}
+tbody th{position:sticky;left:0;background:var(--panel);font-weight:600;color:var(--muted);min-width:132px;font-size:13px;z-index:1}
+td.best{color:var(--accent);font-weight:700;background:var(--accent-soft)}
+.remove{margin-top:8px;font-size:12px;font-weight:600;color:var(--muted);background:none;border:1px solid var(--line-2);border-radius:999px;padding:4px 12px}
+.remove:hover{color:#f87171;border-color:#f87171}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:500;transition:.25s;pointer-events:none;z-index:60;white-space:nowrap;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:760px){.toast{bottom:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== ajustes: filtros ===== */
+.filters.open{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-xl);padding:16px;margin-top:12px;box-shadow:var(--card-shadow)}
+@media(min-width:960px){.filters.open{background:none;border:0;box-shadow:none;padding:16px 0 4px;margin:0}}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fhead h4{margin:0;font:600 16px "Space Grotesk",sans-serif}
+.link-btn{background:none;border:0;color:var(--accent);font-size:13px;font-weight:700;padding:6px 2px}
+.link-btn:hover{text-decoration:underline}
+.fgroup h5{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.fgroup .pills-scroll{margin:0;padding:2px 0}
+.filters .pill{min-height:38px}
+.btn .count{margin-left:2px}
+.fcount-wrap{display:flex;gap:8px;align-items:center}
+.selects{padding-top:4px;border-top:1px solid var(--line);margin-top:2px}
+@media(min-width:960px){.selects{border-top:0;padding-top:0}}
+
+/* ===== ajustes: comparação ===== */
+.cmp-desk{display:none}
+.cmp-mob{display:flex;flex-direction:column;gap:12px}
+@media(min-width:760px){.cmp-desk{display:block}.cmp-mob{display:none}}
+.cmp-picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pick{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 4px 4px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line-2);font-size:13px;font-weight:600}
+.pick a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.pick a:hover{color:var(--accent)}
+.pick-x{width:30px;height:30px;flex-shrink:0;border-radius:50%;border:0;background:var(--panel-3);color:var(--muted);font-size:17px;line-height:1;display:grid;place-items:center}
+.pick-x:hover{color:#f87171}
+.cmp-sec{background:linear-gradient(170deg,var(--panel-3),var(--panel) 50%);border:1px solid var(--line);border-radius:var(--r-xl);padding:14px 14px 10px;box-shadow:var(--card-shadow)}
+.cmp-sec h3{font:700 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 4px 8px}
+.cmp-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-s)}
+.cmp-row.best{background:var(--accent-soft)}
+.cmp-name{font-size:13px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-val{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cmp-row.best .cmp-val{color:var(--accent)}
+.cmp-row.best .cmp-val::after{content:" ▲";font-size:10px}
+
+/* ===== ajustes gerais para celular ===== */
+@media(max-width:759px){
+  .site-header .wrap{min-height:56px}
+  .brand{font-size:15px}
+  .mark{width:30px;height:30px;border-radius:10px;font-size:14px}
+  .toolbar{padding:8px 0}
+  .toolbar .wrap{gap:8px}
+  .search input{height:44px}
+  .btn{height:44px}
+  .intro h1{font-size:30px}
+  .lede{font-size:14px}
+  .page h1{font-size:28px}
+  .hero-card{padding:18px 16px;border-radius:var(--r-xl)}
+  .hero-card h1{font-size:32px}
+  .spec>div{padding:12px 13px}
+  .spec dd{font-size:14px}
+  .list a{min-height:54px;padding:11px 14px}
+  .timeline h2{font-size:23px}
+  .card-link{padding:16px 16px 14px}
+  .card h3{font-size:19px}
+  .card-actions button{height:40px}
+  .resultline{margin-top:16px}
+}
+
+
+/* ===== ajustes: tema preto com detalhes brancos e verdes ===== */
+:root{
+  --bg:#000000;
+  --panel:#0a0a0a;
+  --panel-2:#101010;
+  --panel-3:#161616;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.17);
+  --fg:#ffffff;
+  --muted:#8c8c8c;
+  --accent:#9be15d;
+  --accent-ink:#000000;
+  --accent-soft:rgba(155,225,93,.10);
+  --grad:#ffffff;
+  --grad-text:#ffffff;
+  --glass:rgba(0,0,0,.86);
+  --card-shadow:0 1px 0 rgba(255,255,255,.06) inset;
+  --glow:0 8px 22px -12px rgba(255,255,255,.28);
+}
+:root[data-theme="light"]{
+  --bg:#ffffff;
+  --panel:#ffffff;
+  --panel-2:#f5f5f5;
+  --panel-3:#fafafa;
+  --line:rgba(0,0,0,.08);
+  --line-2:rgba(0,0,0,.16);
+  --fg:#000000;
+  --muted:#6b6b6b;
+  --accent:#3f7d12;
+  --accent-ink:#ffffff;
+  --accent-soft:rgba(63,125,18,.10);
+  --grad:#000000;
+  --grad-text:#000000;
+  --glass:rgba(255,255,255,.92);
+  --card-shadow:0 1px 0 #ffffff inset,0 12px 28px -22px rgba(0,0,0,.25);
+  --glow:0 8px 20px -12px rgba(0,0,0,.35);
+}
+body{background:var(--bg)}
+.tl > li::before,.timeline>li::before{box-shadow:0 0 0 4px var(--bg)}
+.card:hover{box-shadow:var(--card-shadow),0 22px 40px -28px rgba(255,255,255,.18)}
+.card:hover{border-color:var(--line-2)}
+.stat::after{background:rgba(155,225,93,.08)}
+.search input:focus,.field select:focus{border-color:var(--fg)}
+.search input:focus{box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+::selection{background:#ffffff;color:#000000}
+:root[data-theme="light"] ::selection{background:#000000;color:#ffffff}
+
+/* ===== ajustes: containers sem encostar nas laterais ===== */
+.wrap.page,.wrap.intro{padding-left:16px;padding-right:16px}
+@media(min-width:760px){.wrap.page,.wrap.intro{padding-left:24px;padding-right:24px}}
+.page{padding-top:28px;padding-bottom:40px}
+@media(min-width:760px){.page{padding-top:48px;padding-bottom:72px}}
+.intro{padding-top:28px;padding-bottom:20px}
+@media(min-width:760px){.intro{padding-top:56px;padding-bottom:36px}}
+
+/* ===== ajustes: a página não encolhe ao buscar (evita o salto para o topo) ===== */
+.browse{min-height:100vh}
+
+/* ===== veredito da comparação ===== */
+.verdict{background:linear-gradient(170deg,var(--panel-3),var(--panel) 60%);border:1px solid var(--line-2);border-radius:var(--r-xl);padding:20px 18px;margin-bottom:16px;box-shadow:var(--card-shadow)}
+.vd-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vd-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.verdict h2{font-size:clamp(26px,7vw,38px);margin-top:10px;overflow-wrap:anywhere}
+.vd-sub{margin-top:8px;color:var(--muted);font-size:14px}
+.vd-bars{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.vd-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:13px}
+.vd-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--muted)}
+.vd-row .n{font-variant-numeric:tabular-nums;color:var(--muted)}
+.vd-row.top .nm{color:var(--fg)}
+.vd-row.top .n{color:var(--accent);font-weight:700}
+.vd-track{grid-column:1/-1;height:6px;border-radius:999px;background:var(--panel-2);overflow:hidden}
+.vd-fill{height:100%;border-radius:999px;background:var(--line-2);transition:width .5s var(--ease,ease)}
+.vd-row.top .vd-fill{background:var(--accent)}
+.vd-note{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.vd-sub{display:flex;flex-direction:column;gap:8px}
+.vs{font-size:15px;line-height:1.5;color:var(--muted)}
+.vs b{color:var(--fg);font-weight:600}
+.vs em{font-style:normal;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.08em;color:var(--accent)}
+.vd-txt{color:var(--muted);font-size:14px}
+
+/* ===== cabeçalho e busca juntos no PC ===== */
+.header-row{position:relative}
+.hdr-slot:empty{display:none}
+.hdr-slot{flex:1;min-width:0;display:flex;justify-content:center}
+.hdr-slot .toolbar{position:static;background:none;border:0;padding:0;width:100%;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hdr-slot .toolbar .wrap{padding:0;max-width:none;width:100%}
+.hdr-slot .search{max-width:460px;margin:0 auto}
+.hdr-slot .search input{height:42px}
+.brand-name{font:600 17px "Space Grotesk",sans-serif;letter-spacing:-.01em}
+@media(min-width:960px){
+  .site-header{position:sticky;top:0;z-index:30;background:var(--glass)}
+  .site-header .wrap{min-height:68px;gap:24px}
+  .nav{margin-left:0;gap:6px}
+  .icon-btn{margin-left:0}
+  .wrap{max-width:1280px}
+  .hdr-slot{justify-content:center}
+  .search-host{display:none}
+  .intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:56px;align-items:end}
+  .intro .eyebrow{grid-column:1;grid-row:1}
+  .intro h1{grid-column:1;grid-row:2;max-width:18ch}
+  .intro .lede{grid-column:1;grid-row:3}
+  .intro .stats{grid-column:2;grid-row:1/4;align-self:end;margin-top:0;grid-template-columns:1fr 1fr}
+  .hero-card{padding:40px 44px}
+  .page h1{font-size:46px}
+  .card-link{padding:22px 22px 18px}
+  .card h3{font-size:23px}
+  .list a{min-height:60px}
+  .grid{gap:18px}
+  .resultline{margin-top:24px}
+  .filters.open{margin-top:0}
+}
+@media(min-width:960px) and (max-width:1199px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ===== cabeçalho fixo em todas as telas ===== */
+.site-header{position:sticky;top:0;z-index:30}
+.site-header .wrap{min-height:0;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;row-gap:10px}
+.hdr-slot{order:3;flex-basis:100%;width:100%}
+.hdr-slot .search input{height:44px}
+@media(min-width:960px){
+  .site-header .wrap{flex-wrap:nowrap;min-height:68px;padding-top:0;padding-bottom:0}
+  .hdr-slot{order:0;flex-basis:auto;width:auto}
+}
+@media(max-width:759px){
+  .site-header .wrap{padding-top:8px;padding-bottom:10px}
+  .mark{width:30px;height:30px}
+}
+
+/* ===== imagem da placa ===== */
+.gpu-img{position:relative;aspect-ratio:16/10;border-radius:var(--r-s);overflow:hidden;background:var(--panel-2);border:1px solid var(--line);margin-bottom:14px}
+.gpu-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;background:var(--panel-2)}
+.gpu-svg{position:absolute;inset:0;width:100%;height:100%;padding:14px}
+.gpu-svg .pcb{fill:#1a1a1a;stroke:var(--line-2);stroke-width:1}
+.gpu-svg .bracket{fill:#2a2a2a;stroke:var(--line-2);stroke-width:1}
+.gpu-svg .block,.gpu-svg .fin{fill:#262626;stroke:var(--line-2);stroke-width:1}
+.gpu-svg .fan{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 4}
+.gpu-svg .hub{fill:var(--panel-3);stroke:var(--muted);stroke-width:1.5}
+.gpu-svg .edge{fill:#b8860b;opacity:.85}
+:root[data-theme="light"] .gpu-svg .pcb{fill:#2b2b2b}
+:root[data-theme="light"] .gpu-svg .block,:root[data-theme="light"] .gpu-svg .fin,:root[data-theme="light"] .gpu-svg .bracket{fill:#3a3a3a}
+.gpu-img-lg{aspect-ratio:16/7;margin-bottom:18px}
+@media(min-width:960px){.gpu-img-lg{aspect-ratio:21/8}}
+
+/* ===== cartões: estrela e um botão Detalhes ===== */
+.star{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:var(--glass);color:var(--fg);display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .2s,background .2s,color .2s}
+.star:hover{transform:scale(1.06)}
+.star svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.star.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.star.on svg{fill:currentColor}
+.card-foot{padding:0 14px 14px}
+.card-btn{display:flex;align-items:center;justify-content:center;height:42px;border-radius:999px;border:1px solid var(--line-2);font-weight:600;font-size:14px;color:var(--fg);transition:border-color .2s,color .2s,background .2s}
+.card-btn:hover{border-color:var(--fg);background:var(--panel-2)}
+.card-link .gpu-img{margin-top:2px}
+
+/* ===== comparação: escolher placas ===== */
+.slots{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
+@media(min-width:760px){.slots{grid-template-columns:repeat(3,1fr);gap:16px}}
+.slot{position:relative;min-height:150px;border-radius:var(--r-xl);padding:18px;display:flex;flex-direction:column;text-align:left}
+.slot.filled{background:linear-gradient(170deg,var(--panel-3),var(--panel) 55%);border:1px solid var(--line);box-shadow:var(--card-shadow)}
+.slot.filled h3{font-size:20px;margin-top:12px}
+.slot.filled .sm{margin-top:4px}
+.slot-foot{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:auto;padding-top:16px}
+.slot-foot .remove{margin:0;height:42px;padding:0 14px;border-radius:999px;background:transparent;border:1px solid var(--line-2);color:var(--muted);font-size:13px;font-weight:600}
+.slot-foot .remove:hover{color:#f87171;border-color:#f87171}
+.slot.empty{border:1px dashed var(--line-2);background:transparent;color:var(--muted);align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;transition:border-color .2s,color .2s}
+.slot.empty:hover{border-color:var(--fg);color:var(--fg)}
+.slot.empty:disabled{opacity:.5;cursor:default}
+.slot.empty .plus{font-size:28px;line-height:1;font-weight:300}
+.picker{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-xl);padding:14px;margin-bottom:16px;box-shadow:var(--card-shadow)}
+.picker-head{display:flex;gap:8px;align-items:center}
+.picker-head .search{flex:1}
+.pick-list{list-style:none;margin:12px 0 0;padding:0;max-height:380px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.pick-item{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:var(--r-s);background:var(--panel-2);border:1px solid var(--line);color:var(--fg);transition:border-color .2s}
+.pick-item:hover{border-color:var(--fg)}
+.pi-name{font-weight:600}
+.pi-meta{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.pick-empty{padding:16px;color:var(--muted);text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="#/" class="brand"><span class="mark">T</span><span class="brand-name">TechMQX</span></a>
+    <div class="hdr-slot" id="hdr-slot"></div>
+    <nav class="nav" aria-label="Principal" id="nav"></nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main"></main>
+<nav class="tabbar" id="tabbar" aria-label="Navegação"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {"gpus": [{"id": "nv1", "name": "NV1 / Diamond Edge 3D", "year": 1995, "series": "nv1", "arch": "NV1", "chip": "NV1", "process": "500 nm", "units": 0, "unified": false, "tmu": 0, "rop": 0, "core": 75, "shader": null, "boost": null, "vram": 4, "mem": "EDO", "bus": 64, "bw": 0, "tdp": null, "iface": "PCI", "api": "API proprietária", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "Primeiro chip gráfico da NVIDIA. Usava texturas quadráticas e perdeu para o modelo de triângulos que virou padrão."}, {"id": "riva-128", "name": "RIVA 128", "year": 1997, "series": "riva", "arch": "NV3", "chip": "NV3", "process": "350 nm", "units": 1, "unified": false, "tmu": 1, "rop": 1, "core": 100, "shader": null, "boost": null, "vram": 4, "mem": "SGRAM", "bus": 128, "bw": 1.6, "tdp": null, "iface": "AGP / PCI", "api": "DirectX 5", "msrp": 199, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "A placa que segurou a NVIDIA depois do fracasso da NV1."}, {"id": "riva-128zx", "name": "RIVA 128ZX", "year": 1998, "series": "riva", "arch": "NV3", "chip": "NV3", "process": "350 nm", "units": 1, "unified": false, "tmu": 1, "rop": 1, "core": 100, "shader": null, "boost": null, "vram": 8, "mem": "SGRAM", "bus": 128, "bw": 1.6, "tdp": null, "iface": "AGP / PCI", "api": "DirectX 5", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Mesma base da RIVA 128, com 8 MB."}, {"id": "riva-tnt", "name": "RIVA TNT", "year": 1998, "series": "riva", "arch": "NV4", "chip": "NV4", "process": "350 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 90, "shader": null, "boost": null, "vram": 16, "mem": "SDR", "bus": 128, "bw": 1.8, "tdp": null, "iface": "AGP 2x", "api": "DirectX 6", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Dois pipelines de pixel. Foi a resposta direta da NVIDIA à 3dfx."}, {"id": "riva-tnt2", "name": "RIVA TNT2", "year": 1999, "series": "riva", "arch": "NV5", "chip": "NV5", "process": "250 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 125, "shader": null, "boost": null, "vram": 32, "mem": "SDR", "bus": 128, "bw": 2.4, "tdp": null, "iface": "AGP 4x", "api": "DirectX 6", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "riva-tnt2-pro", "name": "RIVA TNT2 Pro", "year": 1999, "series": "riva", "arch": "NV5", "chip": "NV5", "process": "250 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 143, "shader": null, "boost": null, "vram": 32, "mem": "SDR", "bus": 128, "bw": 2.7, "tdp": null, "iface": "AGP 4x", "api": "DirectX 6", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "riva-tnt2-ultra", "name": "RIVA TNT2 Ultra", "year": 1999, "series": "riva", "arch": "NV5", "chip": "NV5", "process": "250 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 150, "shader": null, "boost": null, "vram": 32, "mem": "SDR", "bus": 128, "bw": 2.9, "tdp": null, "iface": "AGP 4x", "api": "DirectX 6", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "O topo da família TNT2, logo antes da GeForce 256."}, {"id": "riva-tnt2-m64", "name": "RIVA TNT2 M64", "year": 1999, "series": "riva", "arch": "NV5", "chip": "NV5", "process": "250 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 125, "shader": null, "boost": null, "vram": 32, "mem": "SDR", "bus": 64, "bw": 1.2, "tdp": null, "iface": "AGP 4x", "api": "DirectX 6", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Versão econômica com barramento de 64 bits."}, {"id": "vanta", "name": "Vanta", "year": 1999, "series": "riva", "arch": "NV5", "chip": "NV5", "process": "250 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 100, "shader": null, "boost": null, "vram": 16, "mem": "SDR", "bus": 64, "bw": 1, "tdp": null, "iface": "AGP 4x", "api": "DirectX 6", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "TNT2 ainda mais cortada, para PCs de escritório."}, {"id": "gf256-sdr", "name": "GeForce 256 SDR", "year": 1999, "series": "gf256", "arch": "Celsius", "chip": "NV10", "process": "220 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 120, "shader": null, "boost": null, "vram": 32, "mem": "SDR", "bus": 128, "bw": 2.7, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf256-ddr", "name": "GeForce 256 DDR", "year": 1999, "series": "gf256", "arch": "Celsius", "chip": "NV10", "process": "220 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 120, "shader": null, "boost": null, "vram": 32, "mem": "DDR", "bus": 128, "bw": 4.8, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "A NVIDIA passa a chamar o chip de GPU. Transform & lighting saem da CPU."}, {"id": "gf2-gts", "name": "GeForce2 GTS", "year": 2000, "series": "gf2", "arch": "Celsius", "chip": "NV15", "process": "180 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 200, "shader": null, "boost": null, "vram": 32, "mem": "DDR", "bus": 128, "bw": 5.3, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf2-pro", "name": "GeForce2 Pro", "year": 2000, "series": "gf2", "arch": "Celsius", "chip": "NV15", "process": "180 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 200, "shader": null, "boost": null, "vram": 64, "mem": "DDR", "bus": 128, "bw": 6.4, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf2-ultra", "name": "GeForce2 Ultra", "year": 2000, "series": "gf2", "arch": "Celsius", "chip": "NV15", "process": "180 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 250, "shader": null, "boost": null, "vram": 64, "mem": "DDR", "bus": 128, "bw": 7.4, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf2-ti", "name": "GeForce2 Ti", "year": 2001, "series": "gf2", "arch": "Celsius", "chip": "NV15", "process": "180 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 250, "shader": null, "boost": null, "vram": 64, "mem": "DDR", "bus": 128, "bw": 6.4, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf2-mx", "name": "GeForce2 MX", "year": 2000, "series": "gf2", "arch": "Celsius", "chip": "NV11", "process": "180 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 175, "shader": null, "boost": null, "vram": 32, "mem": "SDR", "bus": 128, "bw": 2.7, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "A MX de entrada. Houve placas de 64 bits no varejo."}, {"id": "gf2-mx200", "name": "GeForce2 MX 200", "year": 2001, "series": "gf2", "arch": "Celsius", "chip": "NV11", "process": "180 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 175, "shader": null, "boost": null, "vram": 32, "mem": "SDR", "bus": 64, "bw": 1.3, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf2-mx400", "name": "GeForce2 MX 400", "year": 2001, "series": "gf2", "arch": "Celsius", "chip": "NV11", "process": "180 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 200, "shader": null, "boost": null, "vram": 64, "mem": "SDR", "bus": 128, "bw": 2.7, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf2-go", "name": "GeForce2 Go", "year": 2001, "series": "gf2", "arch": "Celsius", "chip": "NV11", "process": "180 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 175, "shader": null, "boost": null, "vram": 32, "mem": "DDR", "bus": 64, "bw": 2.7, "tdp": null, "iface": "notebook", "api": "DirectX 7", "msrp": null, "segment": "notebook", "rtCores": null, "tensor": null, "landmark": false, "note": "Clocks variavam conforme o notebook."}, {"id": "gf3", "name": "GeForce3", "year": 2001, "series": "gf3", "arch": "Kelvin", "chip": "NV20", "process": "150 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 200, "shader": null, "boost": null, "vram": 64, "mem": "DDR", "bus": 128, "bw": 7.4, "tdp": null, "iface": "AGP 4x", "api": "DirectX 8.0", "msrp": 499, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "Primeira GeForce com shaders programáveis. A mesma família de chip foi para o Xbox."}, {"id": "gf3-ti200", "name": "GeForce3 Ti 200", "year": 2001, "series": "gf3", "arch": "Kelvin", "chip": "NV20", "process": "150 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 175, "shader": null, "boost": null, "vram": 64, "mem": "DDR", "bus": 128, "bw": 6.4, "tdp": null, "iface": "AGP 4x", "api": "DirectX 8.0", "msrp": 199, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf3-ti500", "name": "GeForce3 Ti 500", "year": 2001, "series": "gf3", "arch": "Kelvin", "chip": "NV20", "process": "150 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 240, "shader": null, "boost": null, "vram": 64, "mem": "DDR", "bus": 128, "bw": 8, "tdp": null, "iface": "AGP 4x", "api": "DirectX 8.0", "msrp": 349, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf4-ti4600", "name": "GeForce4 Ti 4600", "year": 2002, "series": "gf4", "arch": "Kelvin", "chip": "NV25", "process": "150 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 300, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 10.4, "tdp": null, "iface": "AGP 4x", "api": "DirectX 8.1", "msrp": 399, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf4-ti4400", "name": "GeForce4 Ti 4400", "year": 2002, "series": "gf4", "arch": "Kelvin", "chip": "NV25", "process": "150 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 275, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 8.8, "tdp": null, "iface": "AGP 4x", "api": "DirectX 8.1", "msrp": 299, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf4-ti4200", "name": "GeForce4 Ti 4200", "year": 2002, "series": "gf4", "arch": "Kelvin", "chip": "NV25", "process": "150 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 250, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 8, "tdp": null, "iface": "AGP 4x", "api": "DirectX 8.1", "msrp": 199, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "A custo-benefício da geração. Também saiu em 64 MB."}, {"id": "gf4-ti4200-8x", "name": "GeForce4 Ti 4200-8X", "year": 2002, "series": "gf4", "arch": "Kelvin", "chip": "NV28", "process": "150 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 250, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 8, "tdp": null, "iface": "AGP 8x", "api": "DirectX 8.1", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf4-ti4800", "name": "GeForce4 Ti 4800", "year": 2003, "series": "gf4", "arch": "Kelvin", "chip": "NV28", "process": "150 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 300, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 10.4, "tdp": null, "iface": "AGP 8x", "api": "DirectX 8.1", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Ti 4600 atualizada para AGP 8x."}, {"id": "gf4-mx460", "name": "GeForce4 MX 460", "year": 2002, "series": "gf4", "arch": "Celsius", "chip": "NV17", "process": "150 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 300, "shader": null, "boost": null, "vram": 64, "mem": "DDR", "bus": 128, "bw": 8.8, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Não tem os shaders da linha Ti. É DirectX 7 com nome GeForce4."}, {"id": "gf4-mx440", "name": "GeForce4 MX 440", "year": 2002, "series": "gf4", "arch": "Celsius", "chip": "NV17", "process": "150 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 270, "shader": null, "boost": null, "vram": 64, "mem": "DDR", "bus": 128, "bw": 6.4, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf4-mx440-8x", "name": "GeForce4 MX 440-8X", "year": 2002, "series": "gf4", "arch": "Celsius", "chip": "NV18", "process": "150 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 275, "shader": null, "boost": null, "vram": 64, "mem": "DDR", "bus": 128, "bw": 6.4, "tdp": null, "iface": "AGP 8x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf4-mx420", "name": "GeForce4 MX 420", "year": 2002, "series": "gf4", "arch": "Celsius", "chip": "NV17", "process": "150 nm", "units": 2, "unified": false, "tmu": 4, "rop": 2, "core": 250, "shader": null, "boost": null, "vram": 64, "mem": "SDR", "bus": 128, "bw": 2.7, "tdp": null, "iface": "AGP 4x", "api": "DirectX 7", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "fx-5200", "name": "GeForce FX 5200", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV34", "process": "150 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 250, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 6.4, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Muitas placas de parceiro usavam barramento de 64 bits."}, {"id": "fx-5200-ultra", "name": "GeForce FX 5200 Ultra", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV34", "process": "150 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 325, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 6.4, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "fx-5500", "name": "GeForce FX 5500", "year": 2004, "series": "fx", "arch": "Rankine", "chip": "NV34", "process": "150 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 270, "shader": null, "boost": null, "vram": 256, "mem": "DDR", "bus": 128, "bw": 8, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Atualização tardia da 5200."}, {"id": "fx-5600", "name": "GeForce FX 5600", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV31", "process": "130 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 325, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 8, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "fx-5600-ultra", "name": "GeForce FX 5600 Ultra", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV31", "process": "130 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 400, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 12.8, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "fx-5700-le", "name": "GeForce FX 5700 LE", "year": 2004, "series": "fx", "arch": "Rankine", "chip": "NV36", "process": "130 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 250, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 5.6, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "fx-5700", "name": "GeForce FX 5700", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV36", "process": "130 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 425, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 8.8, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": 149, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "fx-5700-ultra", "name": "GeForce FX 5700 Ultra", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV36", "process": "130 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 475, "shader": null, "boost": null, "vram": 128, "mem": "GDDR2", "bus": 128, "bw": 14.4, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": 199, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "fx-5800", "name": "GeForce FX 5800", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV30", "process": "130 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 400, "shader": null, "boost": null, "vram": 128, "mem": "GDDR2", "bus": 128, "bw": 12.8, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": 299, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "fx-5800-ultra", "name": "GeForce FX 5800 Ultra", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV30", "process": "130 nm", "units": 4, "unified": false, "tmu": 8, "rop": 4, "core": 500, "shader": null, "boost": null, "vram": 128, "mem": "GDDR2", "bus": 128, "bw": 16, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": 499, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "O cooler em formato de aspirador ficou mais famoso que o desempenho."}, {"id": "fx-5900", "name": "GeForce FX 5900", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV35", "process": "130 nm", "units": 8, "unified": false, "tmu": 8, "rop": 8, "core": 400, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 256, "bw": 22.4, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "fx-5900-xt", "name": "GeForce FX 5900 XT", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV35", "process": "130 nm", "units": 8, "unified": false, "tmu": 8, "rop": 8, "core": 400, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 256, "bw": 22.4, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "fx-5900-ultra", "name": "GeForce FX 5900 Ultra", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV35", "process": "130 nm", "units": 8, "unified": false, "tmu": 8, "rop": 8, "core": 450, "shader": null, "boost": null, "vram": 256, "mem": "DDR", "bus": 256, "bw": 27.2, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": 499, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Corrigiu o barramento estreito da 5800 Ultra."}, {"id": "fx-5950-ultra", "name": "GeForce FX 5950 Ultra", "year": 2003, "series": "fx", "arch": "Rankine", "chip": "NV38", "process": "130 nm", "units": 8, "unified": false, "tmu": 8, "rop": 8, "core": 475, "shader": null, "boost": null, "vram": 256, "mem": "DDR", "bus": 256, "bw": 30.4, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-6800-ultra", "name": "GeForce 6800 Ultra", "year": 2004, "series": "gf6", "arch": "Curie", "chip": "NV40", "process": "130 nm", "units": 16, "unified": false, "tmu": 16, "rop": 16, "core": 400, "shader": null, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 256, "bw": 35.2, "tdp": 110, "iface": "AGP 8x / PCIe", "api": "DirectX 9.0c", "msrp": 499, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "Shader Model 3.0, PCI Express e SLI. Saiu em AGP e em PCIe."}, {"id": "gf-6800-gt", "name": "GeForce 6800 GT", "year": 2004, "series": "gf6", "arch": "Curie", "chip": "NV40", "process": "130 nm", "units": 16, "unified": false, "tmu": 16, "rop": 16, "core": 350, "shader": null, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 256, "bw": 32, "tdp": null, "iface": "AGP 8x / PCIe", "api": "DirectX 9.0c", "msrp": 399, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-6800", "name": "GeForce 6800", "year": 2004, "series": "gf6", "arch": "Curie", "chip": "NV40", "process": "130 nm", "units": 12, "unified": false, "tmu": 12, "rop": 12, "core": 325, "shader": null, "boost": null, "vram": 128, "mem": "GDDR3", "bus": 256, "bw": 22.4, "tdp": null, "iface": "AGP 8x / PCIe", "api": "DirectX 9.0c", "msrp": 299, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-6800-le", "name": "GeForce 6800 LE", "year": 2004, "series": "gf6", "arch": "Curie", "chip": "NV40", "process": "130 nm", "units": 8, "unified": false, "tmu": 8, "rop": 8, "core": 320, "shader": null, "boost": null, "vram": 128, "mem": "GDDR3", "bus": 256, "bw": 22.4, "tdp": null, "iface": "AGP 8x / PCIe", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-6800-gs", "name": "GeForce 6800 GS", "year": 2005, "series": "gf6", "arch": "Curie", "chip": "NV42", "process": "110 nm", "units": 12, "unified": false, "tmu": 12, "rop": 12, "core": 425, "shader": null, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 256, "bw": 32, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-6600-gt", "name": "GeForce 6600 GT", "year": 2004, "series": "gf6", "arch": "Curie", "chip": "NV43", "process": "110 nm", "units": 8, "unified": false, "tmu": 8, "rop": 8, "core": 500, "shader": null, "boost": null, "vram": 128, "mem": "GDDR3", "bus": 128, "bw": 16, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": 199, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "A placa intermediária que popularizou SLI e o PCI Express."}, {"id": "gf-6600", "name": "GeForce 6600", "year": 2004, "series": "gf6", "arch": "Curie", "chip": "NV43", "process": "110 nm", "units": 8, "unified": false, "tmu": 8, "rop": 8, "core": 300, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 6.4, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-6600-le", "name": "GeForce 6600 LE", "year": 2005, "series": "gf6", "arch": "Curie", "chip": "NV43", "process": "110 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 300, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 5.6, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-6200", "name": "GeForce 6200", "year": 2004, "series": "gf6", "arch": "Curie", "chip": "NV44", "process": "110 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 300, "shader": null, "boost": null, "vram": 128, "mem": "DDR", "bus": 128, "bw": 5.6, "tdp": null, "iface": "PCIe / AGP", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-6200-tc", "name": "GeForce 6200 TurboCache", "year": 2004, "series": "gf6", "arch": "Curie", "chip": "NV44", "process": "110 nm", "units": 4, "unified": false, "tmu": 4, "rop": 4, "core": 350, "shader": null, "boost": null, "vram": 64, "mem": "DDR", "bus": 32, "bw": 2.8, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Parte da memória vinha da RAM do sistema. A quantidade na placa variava."}, {"id": "gf-7800-gtx", "name": "GeForce 7800 GTX", "year": 2005, "series": "gf7", "arch": "Curie", "chip": "G70", "process": "110 nm", "units": 24, "unified": false, "tmu": 24, "rop": 16, "core": 430, "shader": null, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 256, "bw": 38.4, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": 599, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-7800-gtx-512", "name": "GeForce 7800 GTX 512", "year": 2005, "series": "gf7", "arch": "Curie", "chip": "G70", "process": "110 nm", "units": 24, "unified": false, "tmu": 24, "rop": 16, "core": 550, "shader": null, "boost": null, "vram": 512, "mem": "GDDR3", "bus": 256, "bw": 54.4, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": 649, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-7800-gt", "name": "GeForce 7800 GT", "year": 2005, "series": "gf7", "arch": "Curie", "chip": "G70", "process": "110 nm", "units": 20, "unified": false, "tmu": 20, "rop": 16, "core": 400, "shader": null, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 256, "bw": 32, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": 449, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-7800-gs", "name": "GeForce 7800 GS", "year": 2006, "series": "gf7", "arch": "Curie", "chip": "G70", "process": "110 nm", "units": 16, "unified": false, "tmu": 16, "rop": 8, "core": 375, "shader": null, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 256, "bw": 32, "tdp": null, "iface": "AGP 8x", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Uma das últimas GeForce de alto desempenho em AGP."}, {"id": "gf-7900-gtx", "name": "GeForce 7900 GTX", "year": 2006, "series": "gf7", "arch": "Curie", "chip": "G71", "process": "90 nm", "units": 24, "unified": false, "tmu": 24, "rop": 16, "core": 650, "shader": null, "boost": null, "vram": 512, "mem": "GDDR3", "bus": 256, "bw": 51.2, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": 499, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-7900-gt", "name": "GeForce 7900 GT", "year": 2006, "series": "gf7", "arch": "Curie", "chip": "G71", "process": "90 nm", "units": 24, "unified": false, "tmu": 24, "rop": 16, "core": 450, "shader": null, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 256, "bw": 42.2, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": 299, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-7900-gs", "name": "GeForce 7900 GS", "year": 2006, "series": "gf7", "arch": "Curie", "chip": "G71", "process": "90 nm", "units": 20, "unified": false, "tmu": 20, "rop": 16, "core": 450, "shader": null, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 256, "bw": 32, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-7950-gx2", "name": "GeForce 7950 GX2", "year": 2006, "series": "gf7", "arch": "Curie", "chip": "G71", "process": "90 nm", "units": 48, "unified": false, "tmu": 48, "rop": 32, "core": 500, "shader": null, "boost": null, "vram": 1024, "mem": "GDDR3", "bus": 256, "bw": 76.8, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": 599, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Duas GPUs na mesma placa. Núcleos, memória e banda estão somados."}, {"id": "gf-7950-gt", "name": "GeForce 7950 GT", "year": 2006, "series": "gf7", "arch": "Curie", "chip": "G71", "process": "90 nm", "units": 24, "unified": false, "tmu": 24, "rop": 16, "core": 550, "shader": null, "boost": null, "vram": 512, "mem": "GDDR3", "bus": 256, "bw": 44.8, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": 299, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-7600-gt", "name": "GeForce 7600 GT", "year": 2006, "series": "gf7", "arch": "Curie", "chip": "G73", "process": "90 nm", "units": 12, "unified": false, "tmu": 12, "rop": 8, "core": 560, "shader": null, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 128, "bw": 22.4, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": 199, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-7600-gs", "name": "GeForce 7600 GS", "year": 2006, "series": "gf7", "arch": "Curie", "chip": "G73", "process": "90 nm", "units": 12, "unified": false, "tmu": 12, "rop": 8, "core": 400, "shader": null, "boost": null, "vram": 256, "mem": "DDR2", "bus": 128, "bw": 12.8, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-7300-gt", "name": "GeForce 7300 GT", "year": 2006, "series": "gf7", "arch": "Curie", "chip": "G73", "process": "90 nm", "units": 8, "unified": false, "tmu": 8, "rop": 8, "core": 350, "shader": null, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 128, "bw": 10.4, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-7300-gs", "name": "GeForce 7300 GS", "year": 2006, "series": "gf7", "arch": "Curie", "chip": "G72", "process": "90 nm", "units": 4, "unified": false, "tmu": 4, "rop": 2, "core": 550, "shader": null, "boost": null, "vram": 256, "mem": "DDR2", "bus": 64, "bw": 6.4, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-7100-gs", "name": "GeForce 7100 GS", "year": 2006, "series": "gf7", "arch": "Curie", "chip": "G72", "process": "90 nm", "units": 4, "unified": false, "tmu": 4, "rop": 2, "core": 350, "shader": null, "boost": null, "vram": 128, "mem": "DDR2", "bus": 64, "bw": 5.3, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 9.0c", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-8800-ultra", "name": "GeForce 8800 Ultra", "year": 2007, "series": "gf8", "arch": "Tesla", "chip": "G80", "process": "90 nm", "units": 128, "unified": true, "tmu": 64, "rop": 24, "core": 612, "shader": 1500, "boost": null, "vram": 768, "mem": "GDDR3", "bus": 384, "bw": 103.7, "tdp": 175, "iface": "PCIe 1.0 x16", "api": "DirectX 10", "msrp": 829, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-8800-gtx", "name": "GeForce 8800 GTX", "year": 2006, "series": "gf8", "arch": "Tesla", "chip": "G80", "process": "90 nm", "units": 128, "unified": true, "tmu": 64, "rop": 24, "core": 575, "shader": 1350, "boost": null, "vram": 768, "mem": "GDDR3", "bus": 384, "bw": 86.4, "tdp": 155, "iface": "PCIe 1.0 x16", "api": "DirectX 10", "msrp": 599, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "Shaders unificados e o início do que viria a ser CUDA."}, {"id": "gf-8800-gts-640", "name": "GeForce 8800 GTS 640 MB", "year": 2007, "series": "gf8", "arch": "Tesla", "chip": "G80", "process": "90 nm", "units": 96, "unified": true, "tmu": 48, "rop": 20, "core": 500, "shader": 1200, "boost": null, "vram": 640, "mem": "GDDR3", "bus": 320, "bw": 64, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 10", "msrp": 399, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-8800-gts-320", "name": "GeForce 8800 GTS 320 MB", "year": 2007, "series": "gf8", "arch": "Tesla", "chip": "G80", "process": "90 nm", "units": 96, "unified": true, "tmu": 48, "rop": 20, "core": 500, "shader": 1200, "boost": null, "vram": 320, "mem": "GDDR3", "bus": 320, "bw": 64, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 10", "msrp": 299, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-8800-gts-512", "name": "GeForce 8800 GTS 512 MB", "year": 2007, "series": "gf8", "arch": "Tesla", "chip": "G92", "process": "65 nm", "units": 128, "unified": true, "tmu": 64, "rop": 16, "core": 650, "shader": 1625, "boost": null, "vram": 512, "mem": "GDDR3", "bus": 256, "bw": 64, "tdp": null, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": 349, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "G92, não o G80 da GTX. Nome igual, chip diferente."}, {"id": "gf-8800-gt", "name": "GeForce 8800 GT", "year": 2007, "series": "gf8", "arch": "Tesla", "chip": "G92", "process": "65 nm", "units": 112, "unified": true, "tmu": 56, "rop": 16, "core": 600, "shader": 1500, "boost": null, "vram": 512, "mem": "GDDR3", "bus": 256, "bw": 57.6, "tdp": 105, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": 249, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "O melhor custo da geração. Também houve versão de 1 GB."}, {"id": "gf-8800-gs", "name": "GeForce 8800 GS", "year": 2008, "series": "gf8", "arch": "Tesla", "chip": "G92", "process": "65 nm", "units": 96, "unified": true, "tmu": 48, "rop": 12, "core": 550, "shader": 1375, "boost": null, "vram": 384, "mem": "GDDR3", "bus": 192, "bw": 38.4, "tdp": null, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-8600-gts", "name": "GeForce 8600 GTS", "year": 2007, "series": "gf8", "arch": "Tesla", "chip": "G84", "process": "80 nm", "units": 32, "unified": true, "tmu": 16, "rop": 8, "core": 675, "shader": 1450, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 128, "bw": 32, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 10", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-8600-gt", "name": "GeForce 8600 GT", "year": 2007, "series": "gf8", "arch": "Tesla", "chip": "G84", "process": "80 nm", "units": 32, "unified": true, "tmu": 16, "rop": 8, "core": 540, "shader": 1188, "boost": null, "vram": 256, "mem": "GDDR3", "bus": 128, "bw": 22.4, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 10", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-8500-gt", "name": "GeForce 8500 GT", "year": 2007, "series": "gf8", "arch": "Tesla", "chip": "G86", "process": "80 nm", "units": 16, "unified": true, "tmu": 8, "rop": 4, "core": 450, "shader": 900, "boost": null, "vram": 256, "mem": "DDR2", "bus": 128, "bw": 12.8, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 10", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-8400-gs", "name": "GeForce 8400 GS", "year": 2007, "series": "gf8", "arch": "Tesla", "chip": "G86", "process": "80 nm", "units": 16, "unified": true, "tmu": 8, "rop": 4, "core": 450, "shader": 900, "boost": null, "vram": 256, "mem": "DDR2", "bus": 64, "bw": 6.4, "tdp": null, "iface": "PCIe 1.0 x16", "api": "DirectX 10", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Houve várias revisões, inclusive em 40 nm, anos depois."}, {"id": "gf-8600m-gt", "name": "GeForce 8600M GT", "year": 2007, "series": "gf8", "arch": "Tesla", "chip": "G84M", "process": "80 nm", "units": 32, "unified": true, "tmu": 16, "rop": 8, "core": 475, "shader": 950, "boost": null, "vram": 512, "mem": "GDDR3", "bus": 128, "bw": 22.4, "tdp": null, "iface": "notebook", "api": "DirectX 10", "msrp": null, "segment": "notebook", "rtCores": null, "tensor": null, "landmark": false, "note": "Comum em notebooks da época. Memória de 256 ou 512 MB."}, {"id": "gf-9800-gx2", "name": "GeForce 9800 GX2", "year": 2008, "series": "gf9", "arch": "Tesla", "chip": "G92", "process": "65 nm", "units": 256, "unified": true, "tmu": 128, "rop": 32, "core": 600, "shader": 1500, "boost": null, "vram": 1024, "mem": "GDDR3", "bus": 256, "bw": 128, "tdp": 197, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": 599, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Duas GPUs. Núcleos, memória e banda estão somados."}, {"id": "gf-9800-gtx-plus", "name": "GeForce 9800 GTX+", "year": 2008, "series": "gf9", "arch": "Tesla", "chip": "G92", "process": "55 nm", "units": 128, "unified": true, "tmu": 64, "rop": 16, "core": 738, "shader": 1836, "boost": null, "vram": 512, "mem": "GDDR3", "bus": 256, "bw": 70.4, "tdp": null, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": 229, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-9800-gtx", "name": "GeForce 9800 GTX", "year": 2008, "series": "gf9", "arch": "Tesla", "chip": "G92", "process": "65 nm", "units": 128, "unified": true, "tmu": 64, "rop": 16, "core": 675, "shader": 1688, "boost": null, "vram": 512, "mem": "GDDR3", "bus": 256, "bw": 64, "tdp": null, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-9800-gt", "name": "GeForce 9800 GT", "year": 2008, "series": "gf9", "arch": "Tesla", "chip": "G92", "process": "55 nm", "units": 112, "unified": true, "tmu": 56, "rop": 16, "core": 600, "shader": 1500, "boost": null, "vram": 512, "mem": "GDDR3", "bus": 256, "bw": 57.6, "tdp": null, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Na prática, uma 8800 GT com outro nome."}, {"id": "gf-9600-gt", "name": "GeForce 9600 GT", "year": 2008, "series": "gf9", "arch": "Tesla", "chip": "G94", "process": "65 nm", "units": 64, "unified": true, "tmu": 32, "rop": 16, "core": 650, "shader": 1625, "boost": null, "vram": 512, "mem": "GDDR3", "bus": 256, "bw": 57.6, "tdp": 95, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": 169, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-9600-gso", "name": "GeForce 9600 GSO", "year": 2008, "series": "gf9", "arch": "Tesla", "chip": "G92", "process": "65 nm", "units": 96, "unified": true, "tmu": 48, "rop": 12, "core": 550, "shader": 1375, "boost": null, "vram": 384, "mem": "GDDR3", "bus": 192, "bw": 38.4, "tdp": null, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gf-9500-gt", "name": "GeForce 9500 GT", "year": 2008, "series": "gf9", "arch": "Tesla", "chip": "G96", "process": "65 nm", "units": 32, "unified": true, "tmu": 16, "rop": 8, "core": 550, "shader": 1400, "boost": null, "vram": 512, "mem": "DDR2", "bus": 128, "bw": 12.8, "tdp": null, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Também saiu com GDDR3, bem mais rápida."}, {"id": "gf-9400-gt", "name": "GeForce 9400 GT", "year": 2008, "series": "gf9", "arch": "Tesla", "chip": "G96", "process": "55 nm", "units": 16, "unified": true, "tmu": 8, "rop": 4, "core": 550, "shader": 1400, "boost": null, "vram": 512, "mem": "DDR2", "bus": 128, "bw": 12.8, "tdp": null, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-295", "name": "GeForce GTX 295", "year": 2009, "series": "gf200", "arch": "Tesla", "chip": "GT200", "process": "55 nm", "units": 480, "unified": true, "tmu": 160, "rop": 56, "core": 576, "shader": 1242, "boost": null, "vram": 1792, "mem": "GDDR3", "bus": 448, "bw": 223.8, "tdp": 289, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": 499, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Duas GPUs. Núcleos, memória e banda estão somados."}, {"id": "gtx-285", "name": "GeForce GTX 285", "year": 2009, "series": "gf200", "arch": "Tesla", "chip": "GT200b", "process": "55 nm", "units": 240, "unified": true, "tmu": 80, "rop": 32, "core": 648, "shader": 1476, "boost": null, "vram": 1024, "mem": "GDDR3", "bus": 512, "bw": 159, "tdp": 183, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": 349, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-280", "name": "GeForce GTX 280", "year": 2008, "series": "gf200", "arch": "Tesla", "chip": "GT200", "process": "65 nm", "units": 240, "unified": true, "tmu": 80, "rop": 32, "core": 602, "shader": 1296, "boost": null, "vram": 1024, "mem": "GDDR3", "bus": 512, "bw": 141.7, "tdp": 236, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": 649, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "Barramento de 512 bits e a primeira GTX no esquema de nomes que durou uma década."}, {"id": "gtx-275", "name": "GeForce GTX 275", "year": 2009, "series": "gf200", "arch": "Tesla", "chip": "GT200b", "process": "55 nm", "units": 240, "unified": true, "tmu": 80, "rop": 28, "core": 633, "shader": 1404, "boost": null, "vram": 896, "mem": "GDDR3", "bus": 448, "bw": 127, "tdp": 219, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": 249, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-260-216", "name": "GeForce GTX 260 Core 216", "year": 2008, "series": "gf200", "arch": "Tesla", "chip": "GT200", "process": "65 nm", "units": 216, "unified": true, "tmu": 72, "rop": 28, "core": 576, "shader": 1242, "boost": null, "vram": 896, "mem": "GDDR3", "bus": 448, "bw": 111.9, "tdp": 182, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Revisão com 216 shaders, no lugar dos 192 originais."}, {"id": "gtx-260", "name": "GeForce GTX 260", "year": 2008, "series": "gf200", "arch": "Tesla", "chip": "GT200", "process": "65 nm", "units": 192, "unified": true, "tmu": 64, "rop": 28, "core": 576, "shader": 1242, "boost": null, "vram": 896, "mem": "GDDR3", "bus": 448, "bw": 111.9, "tdp": 182, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": 399, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gts-250", "name": "GeForce GTS 250", "year": 2009, "series": "gf200", "arch": "Tesla", "chip": "G92b", "process": "55 nm", "units": 128, "unified": true, "tmu": 64, "rop": 16, "core": 738, "shader": 1836, "boost": null, "vram": 1024, "mem": "GDDR3", "bus": 256, "bw": 70.4, "tdp": 150, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": 149, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "9800 GTX+ reposicionada. Também houve modelo de 512 MB."}, {"id": "gt-240", "name": "GeForce GT 240", "year": 2009, "series": "gf200", "arch": "Tesla", "chip": "GT215", "process": "40 nm", "units": 96, "unified": true, "tmu": 32, "rop": 8, "core": 550, "shader": 1340, "boost": null, "vram": 512, "mem": "GDDR5", "bus": 128, "bw": 54.4, "tdp": 69, "iface": "PCIe 2.0 x16", "api": "DirectX 10.1", "msrp": 99, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Houve versões DDR3 e GDDR5. Esta é a GDDR5."}, {"id": "gt-220", "name": "GeForce GT 220", "year": 2009, "series": "gf200", "arch": "Tesla", "chip": "GT216", "process": "40 nm", "units": 48, "unified": true, "tmu": 16, "rop": 8, "core": 625, "shader": 1360, "boost": null, "vram": 1024, "mem": "DDR3", "bus": 128, "bw": 25.6, "tdp": 58, "iface": "PCIe 2.0 x16", "api": "DirectX 10.1", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "g210", "name": "GeForce 210", "year": 2009, "series": "gf200", "arch": "Tesla", "chip": "GT218", "process": "40 nm", "units": 16, "unified": true, "tmu": 8, "rop": 4, "core": 589, "shader": 1402, "boost": null, "vram": 512, "mem": "DDR2", "bus": 64, "bw": 6.4, "tdp": 31, "iface": "PCIe 2.0 x16", "api": "DirectX 10.1", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Placa de vídeo básica, muito comum em PCs de escritório."}, {"id": "tesla-c1060", "name": "Tesla C1060", "year": 2008, "series": "gf200", "arch": "Tesla", "chip": "GT200", "process": "65 nm", "units": 240, "unified": true, "tmu": 80, "rop": 32, "core": 602, "shader": 1296, "boost": null, "vram": 4096, "mem": "GDDR3", "bus": 512, "bw": 102, "tdp": 188, "iface": "PCIe 2.0 x16", "api": "CUDA", "msrp": null, "segment": "accelerator", "rtCores": null, "tensor": null, "landmark": false, "note": "A GTX 280 voltada a compute, com 4 GB."}, {"id": "quadro-fx-5800", "name": "Quadro FX 5800", "year": 2008, "series": "gf200", "arch": "Tesla", "chip": "GT200", "process": "65 nm", "units": 240, "unified": true, "tmu": 80, "rop": 32, "core": 610, "shader": 1296, "boost": null, "vram": 4096, "mem": "GDDR3", "bus": 512, "bw": 102, "tdp": 189, "iface": "PCIe 2.0 x16", "api": "DirectX 10", "msrp": null, "segment": "workstation", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-480", "name": "GeForce GTX 480", "year": 2010, "series": "gf400", "arch": "Fermi", "chip": "GF100", "process": "40 nm", "units": 480, "unified": true, "tmu": 60, "rop": 48, "core": 700, "shader": 1401, "boost": null, "vram": 1536, "mem": "GDDR5", "bus": 384, "bw": 177.4, "tdp": 250, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 499, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "Fermi no auge: forte, quente e barulhenta."}, {"id": "gtx-470", "name": "GeForce GTX 470", "year": 2010, "series": "gf400", "arch": "Fermi", "chip": "GF100", "process": "40 nm", "units": 448, "unified": true, "tmu": 56, "rop": 40, "core": 607, "shader": 1215, "boost": null, "vram": 1280, "mem": "GDDR5", "bus": 320, "bw": 133.9, "tdp": 215, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 349, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-465", "name": "GeForce GTX 465", "year": 2010, "series": "gf400", "arch": "Fermi", "chip": "GF100", "process": "40 nm", "units": 352, "unified": true, "tmu": 44, "rop": 32, "core": 607, "shader": 1215, "boost": null, "vram": 1024, "mem": "GDDR5", "bus": 256, "bw": 102.6, "tdp": 200, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 279, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-460-1gb", "name": "GeForce GTX 460 1 GB", "year": 2010, "series": "gf400", "arch": "Fermi", "chip": "GF104", "process": "40 nm", "units": 336, "unified": true, "tmu": 56, "rop": 32, "core": 675, "shader": 1350, "boost": null, "vram": 1024, "mem": "GDDR5", "bus": 256, "bw": 115.2, "tdp": 160, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 229, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "A Fermi que valia a compra. A de 768 MB usava barramento de 192 bits."}, {"id": "gtx-460-768", "name": "GeForce GTX 460 768 MB", "year": 2010, "series": "gf400", "arch": "Fermi", "chip": "GF104", "process": "40 nm", "units": 336, "unified": true, "tmu": 56, "rop": 24, "core": 675, "shader": 1350, "boost": null, "vram": 768, "mem": "GDDR5", "bus": 192, "bw": 86.4, "tdp": 150, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 199, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gts-450", "name": "GeForce GTS 450", "year": 2010, "series": "gf400", "arch": "Fermi", "chip": "GF106", "process": "40 nm", "units": 192, "unified": true, "tmu": 32, "rop": 16, "core": 783, "shader": 1566, "boost": null, "vram": 1024, "mem": "GDDR5", "bus": 128, "bw": 57.7, "tdp": 106, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 129, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gt-430", "name": "GeForce GT 430", "year": 2010, "series": "gf400", "arch": "Fermi", "chip": "GF108", "process": "40 nm", "units": 96, "unified": true, "tmu": 16, "rop": 4, "core": 700, "shader": 1400, "boost": null, "vram": 1024, "mem": "DDR3", "bus": 128, "bw": 25.6, "tdp": 49, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-590", "name": "GeForce GTX 590", "year": 2011, "series": "gf500", "arch": "Fermi", "chip": "GF110", "process": "40 nm", "units": 1024, "unified": true, "tmu": 128, "rop": 96, "core": 607, "shader": 1215, "boost": null, "vram": 3072, "mem": "GDDR5", "bus": 384, "bw": 327.7, "tdp": 365, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 699, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Duas GF110. Núcleos, memória e banda estão somados."}, {"id": "gtx-580", "name": "GeForce GTX 580", "year": 2010, "series": "gf500", "arch": "Fermi", "chip": "GF110", "process": "40 nm", "units": 512, "unified": true, "tmu": 64, "rop": 48, "core": 772, "shader": 1544, "boost": null, "vram": 1536, "mem": "GDDR5", "bus": 384, "bw": 192.4, "tdp": 244, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 499, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Fermi completa: os 512 CUDA que a GTX 480 não tinha."}, {"id": "gtx-570", "name": "GeForce GTX 570", "year": 2010, "series": "gf500", "arch": "Fermi", "chip": "GF110", "process": "40 nm", "units": 480, "unified": true, "tmu": 60, "rop": 40, "core": 732, "shader": 1464, "boost": null, "vram": 1280, "mem": "GDDR5", "bus": 320, "bw": 152, "tdp": 219, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 349, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-560-ti", "name": "GeForce GTX 560 Ti", "year": 2011, "series": "gf500", "arch": "Fermi", "chip": "GF114", "process": "40 nm", "units": 384, "unified": true, "tmu": 64, "rop": 32, "core": 822, "shader": 1645, "boost": null, "vram": 1024, "mem": "GDDR5", "bus": 256, "bw": 128.3, "tdp": 170, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 249, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-560", "name": "GeForce GTX 560", "year": 2011, "series": "gf500", "arch": "Fermi", "chip": "GF114", "process": "40 nm", "units": 336, "unified": true, "tmu": 56, "rop": 32, "core": 810, "shader": 1620, "boost": null, "vram": 1024, "mem": "GDDR5", "bus": 256, "bw": 128, "tdp": 150, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 199, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-550-ti", "name": "GeForce GTX 550 Ti", "year": 2011, "series": "gf500", "arch": "Fermi", "chip": "GF116", "process": "40 nm", "units": 192, "unified": true, "tmu": 32, "rop": 24, "core": 900, "shader": 1800, "boost": null, "vram": 1024, "mem": "GDDR5", "bus": 192, "bw": 98.4, "tdp": 116, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": 149, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gt-520", "name": "GeForce GT 520", "year": 2011, "series": "gf500", "arch": "Fermi", "chip": "GF119", "process": "40 nm", "units": 48, "unified": true, "tmu": 8, "rop": 4, "core": 810, "shader": 1620, "boost": null, "vram": 1024, "mem": "DDR3", "bus": 64, "bw": 14.4, "tdp": 29, "iface": "PCIe 2.0 x16", "api": "DirectX 11", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-690", "name": "GeForce GTX 690", "year": 2012, "series": "gf600", "arch": "Kepler", "chip": "GK104", "process": "28 nm", "units": 3072, "unified": true, "tmu": 256, "rop": 64, "core": 915, "shader": null, "boost": 1019, "vram": 4096, "mem": "GDDR5", "bus": 256, "bw": 384, "tdp": 300, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 999, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Duas GK104. Núcleos, memória e banda estão somados."}, {"id": "gtx-680", "name": "GeForce GTX 680", "year": 2012, "series": "gf600", "arch": "Kepler", "chip": "GK104", "process": "28 nm", "units": 1536, "unified": true, "tmu": 128, "rop": 32, "core": 1006, "shader": null, "boost": 1058, "vram": 2048, "mem": "GDDR5", "bus": 256, "bw": 192.2, "tdp": 195, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 499, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "Kepler chegou ao topo gastando menos que a Fermi."}, {"id": "gtx-670", "name": "GeForce GTX 670", "year": 2012, "series": "gf600", "arch": "Kepler", "chip": "GK104", "process": "28 nm", "units": 1344, "unified": true, "tmu": 112, "rop": 32, "core": 915, "shader": null, "boost": 980, "vram": 2048, "mem": "GDDR5", "bus": 256, "bw": 192.2, "tdp": 170, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 399, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-660-ti", "name": "GeForce GTX 660 Ti", "year": 2012, "series": "gf600", "arch": "Kepler", "chip": "GK104", "process": "28 nm", "units": 1344, "unified": true, "tmu": 112, "rop": 24, "core": 915, "shader": null, "boost": 980, "vram": 2048, "mem": "GDDR5", "bus": 192, "bw": 144.2, "tdp": 150, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 299, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-660", "name": "GeForce GTX 660", "year": 2012, "series": "gf600", "arch": "Kepler", "chip": "GK106", "process": "28 nm", "units": 960, "unified": true, "tmu": 80, "rop": 24, "core": 980, "shader": null, "boost": 1033, "vram": 2048, "mem": "GDDR5", "bus": 192, "bw": 144.2, "tdp": 140, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 229, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-650-ti-boost", "name": "GeForce GTX 650 Ti Boost", "year": 2013, "series": "gf600", "arch": "Kepler", "chip": "GK106", "process": "28 nm", "units": 768, "unified": true, "tmu": 64, "rop": 24, "core": 980, "shader": null, "boost": 1033, "vram": 2048, "mem": "GDDR5", "bus": 192, "bw": 144.2, "tdp": 134, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 169, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-650-ti", "name": "GeForce GTX 650 Ti", "year": 2012, "series": "gf600", "arch": "Kepler", "chip": "GK106", "process": "28 nm", "units": 768, "unified": true, "tmu": 64, "rop": 16, "core": 925, "shader": null, "boost": null, "vram": 1024, "mem": "GDDR5", "bus": 128, "bw": 86.4, "tdp": 110, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 149, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-650", "name": "GeForce GTX 650", "year": 2012, "series": "gf600", "arch": "Kepler", "chip": "GK107", "process": "28 nm", "units": 384, "unified": true, "tmu": 32, "rop": 16, "core": 1058, "shader": null, "boost": null, "vram": 1024, "mem": "GDDR5", "bus": 128, "bw": 80, "tdp": 64, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 109, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gt-640", "name": "GeForce GT 640", "year": 2012, "series": "gf600", "arch": "Kepler", "chip": "GK107", "process": "28 nm", "units": 384, "unified": true, "tmu": 32, "rop": 16, "core": 900, "shader": null, "boost": null, "vram": 2048, "mem": "DDR3", "bus": 128, "bw": 28.5, "tdp": 65, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 99, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "A de varejo mais comum era DDR3. Existiu GDDR5."}, {"id": "gtx-680m", "name": "GeForce GTX 680M", "year": 2012, "series": "gf600", "arch": "Kepler", "chip": "GK104", "process": "28 nm", "units": 1344, "unified": true, "tmu": 112, "rop": 32, "core": 720, "shader": null, "boost": 758, "vram": 4096, "mem": "GDDR5", "bus": 256, "bw": 115.2, "tdp": 100, "iface": "notebook", "api": "DirectX 11.1", "msrp": null, "segment": "notebook", "rtCores": null, "tensor": null, "landmark": false, "note": "Topo de notebook da Kepler. O clock depende do chassi."}, {"id": "titan-z", "name": "GeForce GTX Titan Z", "year": 2014, "series": "gf700", "arch": "Kepler", "chip": "GK110", "process": "28 nm", "units": 5760, "unified": true, "tmu": 480, "rop": 96, "core": 705, "shader": null, "boost": 876, "vram": 12288, "mem": "GDDR5", "bus": 384, "bw": 672, "tdp": 375, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 2999, "segment": "titan", "rtCores": null, "tensor": null, "landmark": false, "note": "Duas GK110. Núcleos, memória e banda estão somados."}, {"id": "titan-black", "name": "GeForce GTX Titan Black", "year": 2014, "series": "gf700", "arch": "Kepler", "chip": "GK110", "process": "28 nm", "units": 2880, "unified": true, "tmu": 240, "rop": 48, "core": 889, "shader": null, "boost": 980, "vram": 6144, "mem": "GDDR5", "bus": 384, "bw": 336, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 999, "segment": "titan", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "titan", "name": "GeForce GTX Titan", "year": 2013, "series": "gf700", "arch": "Kepler", "chip": "GK110", "process": "28 nm", "units": 2688, "unified": true, "tmu": 224, "rop": 48, "core": 837, "shader": null, "boost": 876, "vram": 6144, "mem": "GDDR5", "bus": 384, "bw": 288.4, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 999, "segment": "titan", "rtCores": null, "tensor": null, "landmark": true, "note": "A primeira Titan. 6 GB numa época em que o topo GeForce tinha 3."}, {"id": "gtx-780-ti", "name": "GeForce GTX 780 Ti", "year": 2013, "series": "gf700", "arch": "Kepler", "chip": "GK110", "process": "28 nm", "units": 2880, "unified": true, "tmu": 240, "rop": 48, "core": 875, "shader": null, "boost": 928, "vram": 3072, "mem": "GDDR5", "bus": 384, "bw": 336, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 699, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-780", "name": "GeForce GTX 780", "year": 2013, "series": "gf700", "arch": "Kepler", "chip": "GK110", "process": "28 nm", "units": 2304, "unified": true, "tmu": 192, "rop": 48, "core": 863, "shader": null, "boost": 900, "vram": 3072, "mem": "GDDR5", "bus": 384, "bw": 288.4, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 649, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-770", "name": "GeForce GTX 770", "year": 2013, "series": "gf700", "arch": "Kepler", "chip": "GK104", "process": "28 nm", "units": 1536, "unified": true, "tmu": 128, "rop": 32, "core": 1046, "shader": null, "boost": 1085, "vram": 2048, "mem": "GDDR5", "bus": 256, "bw": 224.3, "tdp": 230, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 399, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Também houve versão de 4 GB."}, {"id": "gtx-760", "name": "GeForce GTX 760", "year": 2013, "series": "gf700", "arch": "Kepler", "chip": "GK104", "process": "28 nm", "units": 1152, "unified": true, "tmu": 96, "rop": 32, "core": 980, "shader": null, "boost": 1033, "vram": 2048, "mem": "GDDR5", "bus": 256, "bw": 192.3, "tdp": 170, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": 249, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-750-ti", "name": "GeForce GTX 750 Ti", "year": 2014, "series": "gf700", "arch": "Maxwell", "chip": "GM107", "process": "28 nm", "units": 640, "unified": true, "tmu": 40, "rop": 16, "core": 1020, "shader": null, "boost": 1085, "vram": 2048, "mem": "GDDR5", "bus": 128, "bw": 86.4, "tdp": 60, "iface": "PCIe 3.0 x16", "api": "DirectX 11.2", "msrp": 149, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "Primeira Maxwell. 60 W e, na referência, sem conector de energia extra."}, {"id": "gtx-750", "name": "GeForce GTX 750", "year": 2014, "series": "gf700", "arch": "Maxwell", "chip": "GM107", "process": "28 nm", "units": 512, "unified": true, "tmu": 32, "rop": 16, "core": 1020, "shader": null, "boost": 1085, "vram": 1024, "mem": "GDDR5", "bus": 128, "bw": 80, "tdp": 55, "iface": "PCIe 3.0 x16", "api": "DirectX 11.2", "msrp": 119, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gt-740", "name": "GeForce GT 740", "year": 2014, "series": "gf700", "arch": "Kepler", "chip": "GK107", "process": "28 nm", "units": 384, "unified": true, "tmu": 32, "rop": 16, "core": 993, "shader": null, "boost": null, "vram": 2048, "mem": "GDDR5", "bus": 128, "bw": 80, "tdp": 64, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Houve GDDR5 e DDR3. Esta é a GDDR5."}, {"id": "gt-730", "name": "GeForce GT 730", "year": 2014, "series": "gf700", "arch": "Kepler", "chip": "GK208", "process": "28 nm", "units": 384, "unified": true, "tmu": 32, "rop": 8, "core": 902, "shader": null, "boost": null, "vram": 2048, "mem": "DDR3", "bus": 64, "bw": 14.4, "tdp": 25, "iface": "PCIe 2.0 x8", "api": "DirectX 11.1", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "O nome GT 730 também foi usado em chips Fermi. Confira o chip."}, {"id": "gt-710", "name": "GeForce GT 710", "year": 2014, "series": "gf700", "arch": "Kepler", "chip": "GK208", "process": "28 nm", "units": 192, "unified": true, "tmu": 16, "rop": 8, "core": 954, "shader": null, "boost": null, "vram": 1024, "mem": "DDR3", "bus": 64, "bw": 12.8, "tdp": 19, "iface": "PCIe 2.0 x8", "api": "DirectX 11.1", "msrp": 35, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Placa de vídeo para dar imagem. Houve revisão Fermi com o mesmo nome."}, {"id": "gtx-780m", "name": "GeForce GTX 780M", "year": 2013, "series": "gf700", "arch": "Kepler", "chip": "GK104", "process": "28 nm", "units": 1536, "unified": true, "tmu": 128, "rop": 32, "core": 823, "shader": null, "boost": null, "vram": 4096, "mem": "GDDR5", "bus": 256, "bw": 160, "tdp": 122, "iface": "notebook", "api": "DirectX 11.1", "msrp": null, "segment": "notebook", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "quadro-k6000", "name": "Quadro K6000", "year": 2013, "series": "gf700", "arch": "Kepler", "chip": "GK110", "process": "28 nm", "units": 2880, "unified": true, "tmu": 240, "rop": 48, "core": 902, "shader": null, "boost": null, "vram": 12288, "mem": "GDDR5", "bus": 384, "bw": 288, "tdp": 225, "iface": "PCIe 3.0 x16", "api": "DirectX 11.1", "msrp": null, "segment": "workstation", "rtCores": null, "tensor": null, "landmark": false, "note": "12 GB numa GK110 completa, para estações de trabalho."}, {"id": "titan-x-maxwell", "name": "GeForce GTX Titan X", "year": 2015, "series": "gf900", "arch": "Maxwell", "chip": "GM200", "process": "28 nm", "units": 3072, "unified": true, "tmu": 192, "rop": 96, "core": 1000, "shader": null, "boost": 1075, "vram": 12288, "mem": "GDDR5", "bus": 384, "bw": 336.5, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 999, "segment": "titan", "rtCores": null, "tensor": null, "landmark": false, "note": "A Titan da Maxwell, com 12 GB. Não confundir com a Titan X Pascal."}, {"id": "gtx-980-ti", "name": "GeForce GTX 980 Ti", "year": 2015, "series": "gf900", "arch": "Maxwell", "chip": "GM200", "process": "28 nm", "units": 2816, "unified": true, "tmu": 176, "rop": 96, "core": 1000, "shader": null, "boost": 1075, "vram": 6144, "mem": "GDDR5", "bus": 384, "bw": 336.5, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 649, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-980", "name": "GeForce GTX 980", "year": 2014, "series": "gf900", "arch": "Maxwell", "chip": "GM204", "process": "28 nm", "units": 2048, "unified": true, "tmu": 128, "rop": 64, "core": 1126, "shader": null, "boost": 1216, "vram": 4096, "mem": "GDDR5", "bus": 256, "bw": 224, "tdp": 165, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 549, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-970", "name": "GeForce GTX 970", "year": 2014, "series": "gf900", "arch": "Maxwell", "chip": "GM204", "process": "28 nm", "units": 1664, "unified": true, "tmu": 104, "rop": 56, "core": 1050, "shader": null, "boost": 1178, "vram": 4096, "mem": "GDDR5", "bus": 256, "bw": 224, "tdp": 145, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 329, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "4 GB anunciados: 3,5 GB em alta velocidade e 0,5 GB num segmento mais lento."}, {"id": "gtx-960", "name": "GeForce GTX 960", "year": 2015, "series": "gf900", "arch": "Maxwell", "chip": "GM206", "process": "28 nm", "units": 1024, "unified": true, "tmu": 64, "rop": 32, "core": 1127, "shader": null, "boost": 1178, "vram": 2048, "mem": "GDDR5", "bus": 128, "bw": 112, "tdp": 120, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 199, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "O lançamento foi de 2 GB. Depois chegou uma versão de 4 GB."}, {"id": "gtx-950", "name": "GeForce GTX 950", "year": 2015, "series": "gf900", "arch": "Maxwell", "chip": "GM206", "process": "28 nm", "units": 768, "unified": true, "tmu": 48, "rop": 32, "core": 1024, "shader": null, "boost": 1188, "vram": 2048, "mem": "GDDR5", "bus": 128, "bw": 105.6, "tdp": 90, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 159, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-980m", "name": "GeForce GTX 980M", "year": 2014, "series": "gf900", "arch": "Maxwell", "chip": "GM204", "process": "28 nm", "units": 1536, "unified": true, "tmu": 96, "rop": 64, "core": 1038, "shader": null, "boost": 1127, "vram": 8192, "mem": "GDDR5", "bus": 256, "bw": 160, "tdp": 100, "iface": "notebook", "api": "DirectX 12", "msrp": null, "segment": "notebook", "rtCores": null, "tensor": null, "landmark": false, "note": "Houve configurações de 4 e 8 GB."}, {"id": "quadro-m6000", "name": "Quadro M6000 24 GB", "year": 2016, "series": "gf900", "arch": "Maxwell", "chip": "GM200", "process": "28 nm", "units": 3072, "unified": true, "tmu": 192, "rop": 96, "core": 988, "shader": null, "boost": null, "vram": 24576, "mem": "GDDR5", "bus": 384, "bw": 317, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": null, "segment": "workstation", "rtCores": null, "tensor": null, "landmark": false, "note": "A primeira leva da M6000 tinha 12 GB."}, {"id": "titan-xp", "name": "NVIDIA Titan Xp", "year": 2017, "series": "gf10", "arch": "Pascal", "chip": "GP102", "process": "16 nm", "units": 3840, "unified": true, "tmu": 240, "rop": 96, "core": 1405, "shader": null, "boost": 1582, "vram": 12288, "mem": "GDDR5X", "bus": 384, "bw": 547.7, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 1200, "segment": "titan", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "titan-x-pascal", "name": "NVIDIA Titan X", "year": 2016, "series": "gf10", "arch": "Pascal", "chip": "GP102", "process": "16 nm", "units": 3584, "unified": true, "tmu": 224, "rop": 96, "core": 1417, "shader": null, "boost": 1531, "vram": 12288, "mem": "GDDR5X", "bus": 384, "bw": 480, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 1200, "segment": "titan", "rtCores": null, "tensor": null, "landmark": false, "note": "A Titan X de 2016 é Pascal. A de 2015 é Maxwell."}, {"id": "gtx-1080-ti", "name": "GeForce GTX 1080 Ti", "year": 2017, "series": "gf10", "arch": "Pascal", "chip": "GP102", "process": "16 nm", "units": 3584, "unified": true, "tmu": 224, "rop": 88, "core": 1480, "shader": null, "boost": 1582, "vram": 11264, "mem": "GDDR5X", "bus": 352, "bw": 484, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 699, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "11 GB e o último topo da era GTX sem ray tracing."}, {"id": "gtx-1080", "name": "GeForce GTX 1080", "year": 2016, "series": "gf10", "arch": "Pascal", "chip": "GP104", "process": "16 nm", "units": 2560, "unified": true, "tmu": 160, "rop": 64, "core": 1607, "shader": null, "boost": 1733, "vram": 8192, "mem": "GDDR5X", "bus": 256, "bw": 320, "tdp": 180, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 599, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "O lançamento da Pascal. Depois o preço de tabela caiu."}, {"id": "gtx-1070-ti", "name": "GeForce GTX 1070 Ti", "year": 2017, "series": "gf10", "arch": "Pascal", "chip": "GP104", "process": "16 nm", "units": 2432, "unified": true, "tmu": 152, "rop": 64, "core": 1607, "shader": null, "boost": 1683, "vram": 8192, "mem": "GDDR5", "bus": 256, "bw": 256, "tdp": 180, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 449, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-1070", "name": "GeForce GTX 1070", "year": 2016, "series": "gf10", "arch": "Pascal", "chip": "GP104", "process": "16 nm", "units": 1920, "unified": true, "tmu": 120, "rop": 64, "core": 1506, "shader": null, "boost": 1683, "vram": 8192, "mem": "GDDR5", "bus": 256, "bw": 256, "tdp": 150, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 379, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-1060-6", "name": "GeForce GTX 1060 6 GB", "year": 2016, "series": "gf10", "arch": "Pascal", "chip": "GP106", "process": "16 nm", "units": 1280, "unified": true, "tmu": 80, "rop": 48, "core": 1506, "shader": null, "boost": 1708, "vram": 6144, "mem": "GDDR5", "bus": 192, "bw": 192, "tdp": 120, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 249, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": true, "note": "A placa mais comum da geração. Não é a mesma coisa que a de 3 GB."}, {"id": "gtx-1060-3", "name": "GeForce GTX 1060 3 GB", "year": 2016, "series": "gf10", "arch": "Pascal", "chip": "GP106", "process": "16 nm", "units": 1152, "unified": true, "tmu": 72, "rop": 48, "core": 1506, "shader": null, "boost": 1708, "vram": 3072, "mem": "GDDR5", "bus": 192, "bw": 192, "tdp": 120, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 199, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Menos CUDA que a de 6 GB, não só menos memória."}, {"id": "gtx-1050-ti", "name": "GeForce GTX 1050 Ti", "year": 2016, "series": "gf10", "arch": "Pascal", "chip": "GP107", "process": "14 nm", "units": 768, "unified": true, "tmu": 48, "rop": 32, "core": 1290, "shader": null, "boost": 1392, "vram": 4096, "mem": "GDDR5", "bus": 128, "bw": 112, "tdp": 75, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 139, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "4 GB sem precisar de conector de energia na referência."}, {"id": "gtx-1050-3", "name": "GeForce GTX 1050 3 GB", "year": 2018, "series": "gf10", "arch": "Pascal", "chip": "GP107", "process": "14 nm", "units": 768, "unified": true, "tmu": 48, "rop": 24, "core": 1392, "shader": null, "boost": 1518, "vram": 3072, "mem": "GDDR5", "bus": 96, "bw": 84, "tdp": 75, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Mais CUDA que a 1050 de 2 GB, mas barramento de 96 bits."}, {"id": "gtx-1050", "name": "GeForce GTX 1050", "year": 2016, "series": "gf10", "arch": "Pascal", "chip": "GP107", "process": "14 nm", "units": 640, "unified": true, "tmu": 40, "rop": 32, "core": 1354, "shader": null, "boost": 1455, "vram": 2048, "mem": "GDDR5", "bus": 128, "bw": 112, "tdp": 75, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 109, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gt-1030", "name": "GeForce GT 1030 GDDR5", "year": 2017, "series": "gf10", "arch": "Pascal", "chip": "GP108", "process": "14 nm", "units": 384, "unified": true, "tmu": 24, "rop": 16, "core": 1227, "shader": null, "boost": 1468, "vram": 2048, "mem": "GDDR5", "bus": 64, "bw": 48, "tdp": 30, "iface": "PCIe 3.0 x4", "api": "DirectX 12", "msrp": 80, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gt-1030-ddr4", "name": "GeForce GT 1030 DDR4", "year": 2018, "series": "gf10", "arch": "Pascal", "chip": "GP108", "process": "14 nm", "units": 384, "unified": true, "tmu": 24, "rop": 16, "core": 1152, "shader": null, "boost": 1379, "vram": 2048, "mem": "DDR4", "bus": 64, "bw": 16.8, "tdp": 20, "iface": "PCIe 3.0 x4", "api": "DirectX 12", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Mesmo nome da GT 1030, banda muito menor. Vale checar antes de comprar usada."}, {"id": "gtx-1080-mobile", "name": "GeForce GTX 1080 (notebook)", "year": 2016, "series": "gf10", "arch": "Pascal", "chip": "GP104", "process": "16 nm", "units": 2560, "unified": true, "tmu": 160, "rop": 64, "core": 1556, "shader": null, "boost": 1733, "vram": 8192, "mem": "GDDR5X", "bus": 256, "bw": 320, "tdp": 150, "iface": "notebook", "api": "DirectX 12", "msrp": null, "segment": "notebook", "rtCores": null, "tensor": null, "landmark": false, "note": "Um dos raros topos de notebook quase iguais ao desktop."}, {"id": "quadro-p6000", "name": "Quadro P6000", "year": 2016, "series": "gf10", "arch": "Pascal", "chip": "GP102", "process": "16 nm", "units": 3840, "unified": true, "tmu": 240, "rop": 96, "core": 1506, "shader": null, "boost": 1645, "vram": 24576, "mem": "GDDR5X", "bus": 384, "bw": 432, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": null, "segment": "workstation", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "tesla-p100", "name": "Tesla P100 SXM2", "year": 2016, "series": "gf10", "arch": "Pascal", "chip": "GP100", "process": "16 nm", "units": 3584, "unified": true, "tmu": 224, "rop": 0, "core": 1328, "shader": null, "boost": 1480, "vram": 16384, "mem": "HBM2", "bus": 4096, "bw": 732, "tdp": 300, "iface": "SXM2", "api": "CUDA", "msrp": null, "segment": "accelerator", "rtCores": null, "tensor": null, "landmark": false, "note": "HBM2 e foco em compute. Houve versão PCIe de 250 W."}, {"id": "titan-v", "name": "NVIDIA Titan V", "year": 2017, "series": "volta", "arch": "Volta", "chip": "GV100", "process": "12 nm", "units": 5120, "unified": true, "tmu": 320, "rop": 96, "core": 1200, "shader": null, "boost": 1455, "vram": 12288, "mem": "HBM2", "bus": 3072, "bw": 653, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 2999, "segment": "titan", "rtCores": null, "tensor": 640, "landmark": true, "note": "A única Titan Volta. 12 GB de HBM2 e Tensor Cores de primeira geração."}, {"id": "v100", "name": "Tesla V100 SXM2 16 GB", "year": 2017, "series": "volta", "arch": "Volta", "chip": "GV100", "process": "12 nm", "units": 5120, "unified": true, "tmu": 320, "rop": 0, "core": 1312, "shader": null, "boost": 1530, "vram": 16384, "mem": "HBM2", "bus": 4096, "bw": 900, "tdp": 300, "iface": "SXM2", "api": "CUDA", "msrp": null, "segment": "accelerator", "rtCores": null, "tensor": 640, "landmark": true, "note": "O acelerador que levou Tensor Cores ao data center. Depois veio a versão de 32 GB."}, {"id": "quadro-gv100", "name": "Quadro GV100", "year": 2018, "series": "volta", "arch": "Volta", "chip": "GV100", "process": "12 nm", "units": 5120, "unified": true, "tmu": 320, "rop": 128, "core": 1200, "shader": null, "boost": 1627, "vram": 32768, "mem": "HBM2", "bus": 4096, "bw": 870, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": null, "segment": "workstation", "rtCores": null, "tensor": 640, "landmark": false, "note": null}, {"id": "titan-rtx", "name": "NVIDIA Titan RTX", "year": 2018, "series": "gf20", "arch": "Turing", "chip": "TU102", "process": "12 nm", "units": 4608, "unified": true, "tmu": 288, "rop": 96, "core": 1350, "shader": null, "boost": 1770, "vram": 24576, "mem": "GDDR6", "bus": 384, "bw": 672, "tdp": 280, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 2499, "segment": "titan", "rtCores": 72, "tensor": 576, "landmark": false, "note": null}, {"id": "rtx-2080-ti", "name": "GeForce RTX 2080 Ti", "year": 2018, "series": "gf20", "arch": "Turing", "chip": "TU102", "process": "12 nm", "units": 4352, "unified": true, "tmu": 272, "rop": 88, "core": 1350, "shader": null, "boost": 1545, "vram": 11264, "mem": "GDDR6", "bus": 352, "bw": 616, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 999, "segment": "desktop", "rtCores": 68, "tensor": 544, "landmark": true, "note": "Primeira GeForce com RT Core e DLSS. A Founders Edition saiu por US$ 1.199."}, {"id": "rtx-2080-super", "name": "GeForce RTX 2080 Super", "year": 2019, "series": "gf20", "arch": "Turing", "chip": "TU104", "process": "12 nm", "units": 3072, "unified": true, "tmu": 192, "rop": 64, "core": 1650, "shader": null, "boost": 1815, "vram": 8192, "mem": "GDDR6", "bus": 256, "bw": 496, "tdp": 250, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 699, "segment": "desktop", "rtCores": 48, "tensor": 384, "landmark": false, "note": null}, {"id": "rtx-2080", "name": "GeForce RTX 2080", "year": 2018, "series": "gf20", "arch": "Turing", "chip": "TU104", "process": "12 nm", "units": 2944, "unified": true, "tmu": 184, "rop": 64, "core": 1515, "shader": null, "boost": 1710, "vram": 8192, "mem": "GDDR6", "bus": 256, "bw": 448, "tdp": 215, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 699, "segment": "desktop", "rtCores": 46, "tensor": 368, "landmark": false, "note": null}, {"id": "rtx-2070-super", "name": "GeForce RTX 2070 Super", "year": 2019, "series": "gf20", "arch": "Turing", "chip": "TU104", "process": "12 nm", "units": 2560, "unified": true, "tmu": 160, "rop": 64, "core": 1605, "shader": null, "boost": 1770, "vram": 8192, "mem": "GDDR6", "bus": 256, "bw": 448, "tdp": 215, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 499, "segment": "desktop", "rtCores": 40, "tensor": 320, "landmark": false, "note": null}, {"id": "rtx-2070", "name": "GeForce RTX 2070", "year": 2018, "series": "gf20", "arch": "Turing", "chip": "TU106", "process": "12 nm", "units": 2304, "unified": true, "tmu": 144, "rop": 64, "core": 1410, "shader": null, "boost": 1620, "vram": 8192, "mem": "GDDR6", "bus": 256, "bw": 448, "tdp": 175, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 499, "segment": "desktop", "rtCores": 36, "tensor": 288, "landmark": false, "note": null}, {"id": "rtx-2060-super", "name": "GeForce RTX 2060 Super", "year": 2019, "series": "gf20", "arch": "Turing", "chip": "TU106", "process": "12 nm", "units": 2176, "unified": true, "tmu": 136, "rop": 64, "core": 1470, "shader": null, "boost": 1650, "vram": 8192, "mem": "GDDR6", "bus": 256, "bw": 448, "tdp": 175, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 399, "segment": "desktop", "rtCores": 34, "tensor": 272, "landmark": false, "note": null}, {"id": "rtx-2060-12", "name": "GeForce RTX 2060 12 GB", "year": 2021, "series": "gf20", "arch": "Turing", "chip": "TU106", "process": "12 nm", "units": 2176, "unified": true, "tmu": 136, "rop": 48, "core": 1470, "shader": null, "boost": 1650, "vram": 12288, "mem": "GDDR6", "bus": 192, "bw": 336, "tdp": 185, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": null, "segment": "desktop", "rtCores": 34, "tensor": 272, "landmark": false, "note": "Relançamento com 12 GB e o mesmo barramento de 192 bits da 2060 original."}, {"id": "rtx-2060", "name": "GeForce RTX 2060", "year": 2019, "series": "gf20", "arch": "Turing", "chip": "TU106", "process": "12 nm", "units": 1920, "unified": true, "tmu": 120, "rop": 48, "core": 1365, "shader": null, "boost": 1680, "vram": 6144, "mem": "GDDR6", "bus": 192, "bw": 336, "tdp": 160, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 349, "segment": "desktop", "rtCores": 30, "tensor": 240, "landmark": false, "note": null}, {"id": "rtx-2080-mobile", "name": "GeForce RTX 2080 (notebook)", "year": 2019, "series": "gf20", "arch": "Turing", "chip": "TU104", "process": "12 nm", "units": 2944, "unified": true, "tmu": 184, "rop": 64, "core": 1380, "shader": null, "boost": 1590, "vram": 8192, "mem": "GDDR6", "bus": 256, "bw": 448, "tdp": 150, "iface": "notebook", "api": "DirectX 12", "msrp": null, "segment": "notebook", "rtCores": 46, "tensor": 368, "landmark": false, "note": "TGP de referência até cerca de 150 W, mais Dynamic Boost."}, {"id": "quadro-rtx-8000", "name": "Quadro RTX 8000", "year": 2018, "series": "gf20", "arch": "Turing", "chip": "TU102", "process": "12 nm", "units": 4608, "unified": true, "tmu": 288, "rop": 96, "core": 1395, "shader": null, "boost": 1770, "vram": 49152, "mem": "GDDR6", "bus": 384, "bw": 672, "tdp": 295, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 5500, "segment": "workstation", "rtCores": 72, "tensor": 576, "landmark": false, "note": "48 GB com NVLink para somar memória entre duas placas."}, {"id": "tesla-t4", "name": "Tesla T4", "year": 2018, "series": "gf20", "arch": "Turing", "chip": "TU104", "process": "12 nm", "units": 2560, "unified": true, "tmu": 160, "rop": 64, "core": 585, "shader": null, "boost": 1590, "vram": 16384, "mem": "GDDR6", "bus": 256, "bw": 320, "tdp": 70, "iface": "PCIe 3.0 x16", "api": "CUDA", "msrp": null, "segment": "accelerator", "rtCores": 40, "tensor": 320, "landmark": true, "note": "Inferência em 70 W. Uma das placas mais instaladas em servidores."}, {"id": "gtx-1660-ti", "name": "GeForce GTX 1660 Ti", "year": 2019, "series": "gf16", "arch": "Turing", "chip": "TU116", "process": "12 nm", "units": 1536, "unified": true, "tmu": 96, "rop": 48, "core": 1500, "shader": null, "boost": 1770, "vram": 6144, "mem": "GDDR6", "bus": 192, "bw": 288, "tdp": 120, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 279, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Turing sem RT Core."}, {"id": "gtx-1660-super", "name": "GeForce GTX 1660 Super", "year": 2019, "series": "gf16", "arch": "Turing", "chip": "TU116", "process": "12 nm", "units": 1408, "unified": true, "tmu": 88, "rop": 48, "core": 1530, "shader": null, "boost": 1785, "vram": 6144, "mem": "GDDR6", "bus": 192, "bw": 336, "tdp": 125, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 229, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Os mesmos CUDA da 1660, com GDDR6 no lugar de GDDR5."}, {"id": "gtx-1660", "name": "GeForce GTX 1660", "year": 2019, "series": "gf16", "arch": "Turing", "chip": "TU116", "process": "12 nm", "units": 1408, "unified": true, "tmu": 88, "rop": 48, "core": 1530, "shader": null, "boost": 1785, "vram": 6144, "mem": "GDDR5", "bus": 192, "bw": 192, "tdp": 120, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 219, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-1650-super", "name": "GeForce GTX 1650 Super", "year": 2019, "series": "gf16", "arch": "Turing", "chip": "TU116", "process": "12 nm", "units": 1280, "unified": true, "tmu": 80, "rop": 32, "core": 1530, "shader": null, "boost": 1725, "vram": 4096, "mem": "GDDR6", "bus": 128, "bw": 192, "tdp": 100, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 159, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-1650-g6", "name": "GeForce GTX 1650 GDDR6", "year": 2020, "series": "gf16", "arch": "Turing", "chip": "TU117", "process": "12 nm", "units": 896, "unified": true, "tmu": 56, "rop": 32, "core": 1410, "shader": null, "boost": 1590, "vram": 4096, "mem": "GDDR6", "bus": 128, "bw": 192, "tdp": 75, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Revisão da 1650. O chip continua TU117."}, {"id": "gtx-1650", "name": "GeForce GTX 1650", "year": 2019, "series": "gf16", "arch": "Turing", "chip": "TU117", "process": "12 nm", "units": 896, "unified": true, "tmu": 56, "rop": 32, "core": 1485, "shader": null, "boost": 1665, "vram": 4096, "mem": "GDDR5", "bus": 128, "bw": 128, "tdp": 75, "iface": "PCIe 3.0 x16", "api": "DirectX 12", "msrp": 149, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": null}, {"id": "gtx-1630", "name": "GeForce GTX 1630", "year": 2022, "series": "gf16", "arch": "Turing", "chip": "TU117", "process": "12 nm", "units": 512, "unified": true, "tmu": 32, "rop": 16, "core": 1740, "shader": null, "boost": 1785, "vram": 4096, "mem": "GDDR6", "bus": 64, "bw": 96, "tdp": 75, "iface": "PCIe 3.0 x8", "api": "DirectX 12", "msrp": null, "segment": "desktop", "rtCores": null, "tensor": null, "landmark": false, "note": "Lançamento tardio, com barramento de 64 bits."}, {"id": "rtx-3090-ti", "name": "GeForce RTX 3090 Ti", "year": 2022, "series": "gf30", "arch": "Ampere", "chip": "GA102", "process": "8 nm", "units": 10752, "unified": true, "tmu": 336, "rop": 112, "core": 1560, "shader": null, "boost": 1860, "vram": 24576, "mem": "GDDR6X", "bus": 384, "bw": 1008, "tdp": 450, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 1999, "segment": "desktop", "rtCores": 84, "tensor": 336, "landmark": false, "note": null}, {"id": "rtx-3090", "name": "GeForce RTX 3090", "year": 2020, "series": "gf30", "arch": "Ampere", "chip": "GA102", "process": "8 nm", "units": 10496, "unified": true, "tmu": 328, "rop": 112, "core": 1395, "shader": null, "boost": 1695, "vram": 24576, "mem": "GDDR6X", "bus": 384, "bw": 936, "tdp": 350, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 1499, "segment": "desktop", "rtCores": 82, "tensor": 328, "landmark": false, "note": "24 GB pensados também para criação, não só para jogo."}, {"id": "rtx-3080-ti", "name": "GeForce RTX 3080 Ti", "year": 2021, "series": "gf30", "arch": "Ampere", "chip": "GA102", "process": "8 nm", "units": 10240, "unified": true, "tmu": 320, "rop": 112, "core": 1365, "shader": null, "boost": 1665, "vram": 12288, "mem": "GDDR6X", "bus": 384, "bw": 912, "tdp": 350, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 1199, "segment": "desktop", "rtCores": 80, "tensor": 320, "landmark": false, "note": null}, {"id": "rtx-3080-12", "name": "GeForce RTX 3080 12 GB", "year": 2022, "series": "gf30", "arch": "Ampere", "chip": "GA102", "process": "8 nm", "units": 8960, "unified": true, "tmu": 280, "rop": 112, "core": 1260, "shader": null, "boost": 1710, "vram": 12288, "mem": "GDDR6X", "bus": 384, "bw": 912, "tdp": 350, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": null, "segment": "desktop", "rtCores": 70, "tensor": 280, "landmark": false, "note": "Mais CUDA e barramento de 384 bits em relação à 3080 de 10 GB."}, {"id": "rtx-3080", "name": "GeForce RTX 3080 10 GB", "year": 2020, "series": "gf30", "arch": "Ampere", "chip": "GA102", "process": "8 nm", "units": 8704, "unified": true, "tmu": 272, "rop": 96, "core": 1440, "shader": null, "boost": 1710, "vram": 10240, "mem": "GDDR6X", "bus": 320, "bw": 760, "tdp": 320, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 699, "segment": "desktop", "rtCores": 68, "tensor": 272, "landmark": true, "note": "O lançamento da Ampere para jogos, em meio à escassez."}, {"id": "rtx-3070-ti", "name": "GeForce RTX 3070 Ti", "year": 2021, "series": "gf30", "arch": "Ampere", "chip": "GA104", "process": "8 nm", "units": 6144, "unified": true, "tmu": 192, "rop": 96, "core": 1575, "shader": null, "boost": 1770, "vram": 8192, "mem": "GDDR6X", "bus": 256, "bw": 608, "tdp": 290, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 599, "segment": "desktop", "rtCores": 48, "tensor": 192, "landmark": false, "note": null}, {"id": "rtx-3070", "name": "GeForce RTX 3070", "year": 2020, "series": "gf30", "arch": "Ampere", "chip": "GA104", "process": "8 nm", "units": 5888, "unified": true, "tmu": 184, "rop": 96, "core": 1500, "shader": null, "boost": 1725, "vram": 8192, "mem": "GDDR6", "bus": 256, "bw": 448, "tdp": 220, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 499, "segment": "desktop", "rtCores": 46, "tensor": 184, "landmark": false, "note": null}, {"id": "rtx-3060-ti-g6x", "name": "GeForce RTX 3060 Ti GDDR6X", "year": 2022, "series": "gf30", "arch": "Ampere", "chip": "GA104", "process": "8 nm", "units": 4864, "unified": true, "tmu": 152, "rop": 80, "core": 1410, "shader": null, "boost": 1665, "vram": 8192, "mem": "GDDR6X", "bus": 256, "bw": 608, "tdp": 200, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": null, "segment": "desktop", "rtCores": 38, "tensor": 152, "landmark": false, "note": "Mesmos CUDA da 3060 Ti, memória mais rápida."}, {"id": "rtx-3060-ti", "name": "GeForce RTX 3060 Ti", "year": 2020, "series": "gf30", "arch": "Ampere", "chip": "GA104", "process": "8 nm", "units": 4864, "unified": true, "tmu": 152, "rop": 80, "core": 1410, "shader": null, "boost": 1665, "vram": 8192, "mem": "GDDR6", "bus": 256, "bw": 448, "tdp": 200, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 399, "segment": "desktop", "rtCores": 38, "tensor": 152, "landmark": false, "note": null}, {"id": "rtx-3060-12", "name": "GeForce RTX 3060 12 GB", "year": 2021, "series": "gf30", "arch": "Ampere", "chip": "GA106", "process": "8 nm", "units": 3584, "unified": true, "tmu": 112, "rop": 48, "core": 1320, "shader": null, "boost": 1777, "vram": 12288, "mem": "GDDR6", "bus": 192, "bw": 360, "tdp": 170, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 329, "segment": "desktop", "rtCores": 28, "tensor": 112, "landmark": true, "note": "12 GB num intermediário. A de 8 GB, posterior, é mais lenta na memória."}, {"id": "rtx-3060-8", "name": "GeForce RTX 3060 8 GB", "year": 2022, "series": "gf30", "arch": "Ampere", "chip": "GA106", "process": "8 nm", "units": 3584, "unified": true, "tmu": 112, "rop": 48, "core": 1320, "shader": null, "boost": 1777, "vram": 8192, "mem": "GDDR6", "bus": 128, "bw": 240, "tdp": 170, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": null, "segment": "desktop", "rtCores": 28, "tensor": 112, "landmark": false, "note": "Barramento de 128 bits. Não troca de lugar com a de 12 GB."}, {"id": "rtx-3050", "name": "GeForce RTX 3050 8 GB", "year": 2022, "series": "gf30", "arch": "Ampere", "chip": "GA106", "process": "8 nm", "units": 2560, "unified": true, "tmu": 80, "rop": 32, "core": 1552, "shader": null, "boost": 1777, "vram": 8192, "mem": "GDDR6", "bus": 128, "bw": 224, "tdp": 130, "iface": "PCIe 4.0 x8", "api": "DirectX 12", "msrp": 249, "segment": "desktop", "rtCores": 20, "tensor": 80, "landmark": false, "note": null}, {"id": "rtx-3050-6", "name": "GeForce RTX 3050 6 GB", "year": 2024, "series": "gf30", "arch": "Ampere", "chip": "GA107", "process": "8 nm", "units": 2304, "unified": true, "tmu": 72, "rop": 32, "core": 1042, "shader": null, "boost": 1470, "vram": 6144, "mem": "GDDR6", "bus": 96, "bw": 168, "tdp": 70, "iface": "PCIe 4.0 x8", "api": "DirectX 12", "msrp": null, "segment": "desktop", "rtCores": 18, "tensor": 72, "landmark": false, "note": "Menos CUDA e barramento de 96 bits em relação à 3050 de 8 GB."}, {"id": "rtx-3080-mobile", "name": "GeForce RTX 3080 (notebook)", "year": 2021, "series": "gf30", "arch": "Ampere", "chip": "GA104", "process": "8 nm", "units": 6144, "unified": true, "tmu": 192, "rop": 96, "core": 1230, "shader": null, "boost": 1710, "vram": 16384, "mem": "GDDR6", "bus": 256, "bw": 448, "tdp": 150, "iface": "notebook", "api": "DirectX 12", "msrp": null, "segment": "notebook", "rtCores": 48, "tensor": 192, "landmark": false, "note": "Não é a GA102 do desktop. TGP varia; havia também versão de 8 GB."}, {"id": "rtx-a6000", "name": "RTX A6000", "year": 2020, "series": "gf30", "arch": "Ampere", "chip": "GA102", "process": "8 nm", "units": 10752, "unified": true, "tmu": 336, "rop": 112, "core": 1455, "shader": null, "boost": 1860, "vram": 49152, "mem": "GDDR6", "bus": 384, "bw": 768, "tdp": 300, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": null, "segment": "workstation", "rtCores": 84, "tensor": 336, "landmark": false, "note": "48 GB GDDR6 com ECC."}, {"id": "a100-80", "name": "A100 80 GB SXM", "year": 2020, "series": "gf30", "arch": "Ampere", "chip": "GA100", "process": "7 nm", "units": 6912, "unified": true, "tmu": 432, "rop": 0, "core": 1275, "shader": null, "boost": 1410, "vram": 81920, "mem": "HBM2e", "bus": 5120, "bw": 2039, "tdp": 400, "iface": "SXM4", "api": "CUDA", "msrp": null, "segment": "accelerator", "rtCores": null, "tensor": 432, "landmark": true, "note": "Compute, não GeForce. A contagem de CUDA da GA100 não segue a lógica da GA102."}, {"id": "a40", "name": "NVIDIA A40", "year": 2020, "series": "gf30", "arch": "Ampere", "chip": "GA102", "process": "8 nm", "units": 10752, "unified": true, "tmu": 336, "rop": 112, "core": 1305, "shader": null, "boost": 1740, "vram": 49152, "mem": "GDDR6", "bus": 384, "bw": 696, "tdp": 300, "iface": "PCIe 4.0 x16", "api": "CUDA", "msrp": null, "segment": "accelerator", "rtCores": 84, "tensor": 336, "landmark": false, "note": "Parente de servidor da RTX A6000."}, {"id": "h100", "name": "H100 SXM", "year": 2022, "series": "hopper", "arch": "Hopper", "chip": "GH100", "process": "4 nm (4N)", "units": 16896, "unified": true, "tmu": 528, "rop": 0, "core": 1590, "shader": null, "boost": 1980, "vram": 81920, "mem": "HBM3", "bus": 5120, "bw": 3350, "tdp": 700, "iface": "SXM5", "api": "CUDA", "msrp": null, "segment": "accelerator", "rtCores": null, "tensor": 528, "landmark": true, "note": "O acelerador que definiu a corrida de IA. A versão PCIe é de 350 W."}, {"id": "h200", "name": "H200 SXM", "year": 2024, "series": "hopper", "arch": "Hopper", "chip": "GH100", "process": "4 nm (4N)", "units": 16896, "unified": true, "tmu": 528, "rop": 0, "core": 1590, "shader": null, "boost": 1980, "vram": 144384, "mem": "HBM3e", "bus": 5120, "bw": 4800, "tdp": 700, "iface": "SXM5", "api": "CUDA", "msrp": null, "segment": "accelerator", "rtCores": null, "tensor": 528, "landmark": false, "note": "141 GB de HBM3e. O chip é o mesmo GH100 da H100."}, {"id": "l40s", "name": "NVIDIA L40S", "year": 2023, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD102", "process": "5 nm (4N)", "units": 18176, "unified": true, "tmu": 568, "rop": 192, "core": 1110, "shader": null, "boost": 2520, "vram": 49152, "mem": "GDDR6", "bus": 384, "bw": 864, "tdp": 350, "iface": "PCIe 4.0 x16", "api": "CUDA", "msrp": null, "segment": "accelerator", "rtCores": 142, "tensor": 568, "landmark": false, "note": "Servidor Ada, sem display. 48 GB."}, {"id": "rtx-4090", "name": "GeForce RTX 4090", "year": 2022, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD102", "process": "5 nm (4N)", "units": 16384, "unified": true, "tmu": 512, "rop": 176, "core": 2235, "shader": null, "boost": 2520, "vram": 24576, "mem": "GDDR6X", "bus": 384, "bw": 1008, "tdp": 450, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 1599, "segment": "desktop", "rtCores": 128, "tensor": 512, "landmark": true, "note": "Ada Lovelace. 24 GB e, por dois anos, o topo isolado da linha GeForce."}, {"id": "rtx-4080-super", "name": "GeForce RTX 4080 Super", "year": 2024, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD103", "process": "5 nm (4N)", "units": 10240, "unified": true, "tmu": 320, "rop": 112, "core": 2295, "shader": null, "boost": 2550, "vram": 16384, "mem": "GDDR6X", "bus": 256, "bw": 736, "tdp": 320, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 999, "segment": "desktop", "rtCores": 80, "tensor": 320, "landmark": false, "note": null}, {"id": "rtx-4080", "name": "GeForce RTX 4080", "year": 2022, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD103", "process": "5 nm (4N)", "units": 9728, "unified": true, "tmu": 304, "rop": 112, "core": 2205, "shader": null, "boost": 2505, "vram": 16384, "mem": "GDDR6X", "bus": 256, "bw": 716.8, "tdp": 320, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 1199, "segment": "desktop", "rtCores": 76, "tensor": 304, "landmark": false, "note": null}, {"id": "rtx-4070-ti-super", "name": "GeForce RTX 4070 Ti Super", "year": 2024, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD103", "process": "5 nm (4N)", "units": 8448, "unified": true, "tmu": 264, "rop": 96, "core": 2340, "shader": null, "boost": 2610, "vram": 16384, "mem": "GDDR6X", "bus": 256, "bw": 672, "tdp": 285, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 799, "segment": "desktop", "rtCores": 66, "tensor": 264, "landmark": false, "note": "16 GB e barramento de 256 bits, acima da 4070 Ti original."}, {"id": "rtx-4070-ti", "name": "GeForce RTX 4070 Ti", "year": 2023, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD104", "process": "5 nm (4N)", "units": 7680, "unified": true, "tmu": 240, "rop": 80, "core": 2310, "shader": null, "boost": 2610, "vram": 12288, "mem": "GDDR6X", "bus": 192, "bw": 504, "tdp": 285, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 799, "segment": "desktop", "rtCores": 60, "tensor": 240, "landmark": false, "note": "Nasceu como 4080 12 GB e foi relançada com este nome."}, {"id": "rtx-4070-super", "name": "GeForce RTX 4070 Super", "year": 2024, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD104", "process": "5 nm (4N)", "units": 7168, "unified": true, "tmu": 224, "rop": 80, "core": 1980, "shader": null, "boost": 2475, "vram": 12288, "mem": "GDDR6X", "bus": 192, "bw": 504, "tdp": 220, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 599, "segment": "desktop", "rtCores": 56, "tensor": 224, "landmark": false, "note": null}, {"id": "rtx-4070", "name": "GeForce RTX 4070", "year": 2023, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD104", "process": "5 nm (4N)", "units": 5888, "unified": true, "tmu": 184, "rop": 64, "core": 1920, "shader": null, "boost": 2475, "vram": 12288, "mem": "GDDR6X", "bus": 192, "bw": 504, "tdp": 200, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 599, "segment": "desktop", "rtCores": 46, "tensor": 184, "landmark": false, "note": null}, {"id": "rtx-4060-ti-16", "name": "GeForce RTX 4060 Ti 16 GB", "year": 2023, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD106", "process": "5 nm (4N)", "units": 4352, "unified": true, "tmu": 136, "rop": 48, "core": 2310, "shader": null, "boost": 2535, "vram": 16384, "mem": "GDDR6", "bus": 128, "bw": 288, "tdp": 165, "iface": "PCIe 4.0 x8", "api": "DirectX 12", "msrp": 499, "segment": "desktop", "rtCores": 34, "tensor": 136, "landmark": false, "note": "Mesmo chip e o mesmo barramento da versão de 8 GB."}, {"id": "rtx-4060-ti", "name": "GeForce RTX 4060 Ti 8 GB", "year": 2023, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD106", "process": "5 nm (4N)", "units": 4352, "unified": true, "tmu": 136, "rop": 48, "core": 2310, "shader": null, "boost": 2535, "vram": 8192, "mem": "GDDR6", "bus": 128, "bw": 288, "tdp": 160, "iface": "PCIe 4.0 x8", "api": "DirectX 12", "msrp": 399, "segment": "desktop", "rtCores": 34, "tensor": 136, "landmark": false, "note": null}, {"id": "rtx-4060", "name": "GeForce RTX 4060", "year": 2023, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD107", "process": "5 nm (4N)", "units": 3072, "unified": true, "tmu": 96, "rop": 48, "core": 1830, "shader": null, "boost": 2460, "vram": 8192, "mem": "GDDR6", "bus": 128, "bw": 272, "tdp": 115, "iface": "PCIe 4.0 x8", "api": "DirectX 12", "msrp": 299, "segment": "desktop", "rtCores": 24, "tensor": 96, "landmark": false, "note": null}, {"id": "rtx-4090-mobile", "name": "GeForce RTX 4090 (notebook)", "year": 2023, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD103", "process": "5 nm (4N)", "units": 9728, "unified": true, "tmu": 304, "rop": 112, "core": 1455, "shader": null, "boost": 2040, "vram": 16384, "mem": "GDDR6", "bus": 256, "bw": 576, "tdp": 150, "iface": "notebook", "api": "DirectX 12", "msrp": null, "segment": "notebook", "rtCores": 76, "tensor": 304, "landmark": false, "note": "AD103, a mesma família da 4080 de desktop. TGP até 150 W."}, {"id": "rtx-6000-ada", "name": "RTX 6000 Ada", "year": 2022, "series": "gf40", "arch": "Ada Lovelace", "chip": "AD102", "process": "5 nm (4N)", "units": 18176, "unified": true, "tmu": 568, "rop": 192, "core": 915, "shader": null, "boost": 2505, "vram": 49152, "mem": "GDDR6", "bus": 384, "bw": 960, "tdp": 300, "iface": "PCIe 4.0 x16", "api": "DirectX 12", "msrp": 6800, "segment": "workstation", "rtCores": 142, "tensor": 568, "landmark": false, "note": "48 GB e mais CUDA que a RTX 4090."}, {"id": "rtx-5090", "name": "GeForce RTX 5090", "year": 2025, "series": "gf50", "arch": "Blackwell", "chip": "GB202", "process": "4 nm (4NP)", "units": 21760, "unified": true, "tmu": 680, "rop": 176, "core": 2017, "shader": null, "boost": 2407, "vram": 32768, "mem": "GDDR7", "bus": 512, "bw": 1792, "tdp": 575, "iface": "PCIe 5.0 x16", "api": "DirectX 12", "msrp": 1999, "segment": "desktop", "rtCores": 170, "tensor": 680, "landmark": true, "note": "Blackwell de mesa. 32 GB GDDR7, barramento de 512 bits e 575 W."}, {"id": "rtx-5090d", "name": "GeForce RTX 5090 D", "year": 2025, "series": "gf50", "arch": "Blackwell", "chip": "GB202", "process": "4 nm (4NP)", "units": 21760, "unified": true, "tmu": 680, "rop": 176, "core": 2017, "shader": null, "boost": 2407, "vram": 32768, "mem": "GDDR7", "bus": 512, "bw": 1792, "tdp": 575, "iface": "PCIe 5.0 x16", "api": "DirectX 12", "msrp": null, "segment": "desktop", "rtCores": 170, "tensor": 680, "landmark": false, "note": "Variante para a China, com limite no desempenho de IA."}, {"id": "rtx-5080", "name": "GeForce RTX 5080", "year": 2025, "series": "gf50", "arch": "Blackwell", "chip": "GB203", "process": "4 nm (4NP)", "units": 10752, "unified": true, "tmu": 336, "rop": 112, "core": 2295, "shader": null, "boost": 2617, "vram": 16384, "mem": "GDDR7", "bus": 256, "bw": 960, "tdp": 360, "iface": "PCIe 5.0 x16", "api": "DirectX 12", "msrp": 999, "segment": "desktop", "rtCores": 84, "tensor": 336, "landmark": false, "note": null}, {"id": "rtx-5070-ti", "name": "GeForce RTX 5070 Ti", "year": 2025, "series": "gf50", "arch": "Blackwell", "chip": "GB203", "process": "4 nm (4NP)", "units": 8960, "unified": true, "tmu": 280, "rop": 96, "core": 2295, "shader": null, "boost": 2452, "vram": 16384, "mem": "GDDR7", "bus": 256, "bw": 896, "tdp": 300, "iface": "PCIe 5.0 x16", "api": "DirectX 12", "msrp": 749, "segment": "desktop", "rtCores": 70, "tensor": 280, "landmark": false, "note": null}, {"id": "rtx-5070", "name": "GeForce RTX 5070", "year": 2025, "series": "gf50", "arch": "Blackwell", "chip": "GB205", "process": "4 nm (4NP)", "units": 6144, "unified": true, "tmu": 192, "rop": 80, "core": 2325, "shader": null, "boost": 2512, "vram": 12288, "mem": "GDDR7", "bus": 192, "bw": 672, "tdp": 250, "iface": "PCIe 5.0 x16", "api": "DirectX 12", "msrp": 549, "segment": "desktop", "rtCores": 48, "tensor": 192, "landmark": false, "note": null}, {"id": "rtx-5060-ti-16", "name": "GeForce RTX 5060 Ti 16 GB", "year": 2025, "series": "gf50", "arch": "Blackwell", "chip": "GB206", "process": "4 nm (4NP)", "units": 4608, "unified": true, "tmu": 144, "rop": 48, "core": 2407, "shader": null, "boost": 2572, "vram": 16384, "mem": "GDDR7", "bus": 128, "bw": 448, "tdp": 180, "iface": "PCIe 5.0 x8", "api": "DirectX 12", "msrp": 429, "segment": "desktop", "rtCores": 36, "tensor": 144, "landmark": false, "note": null}, {"id": "rtx-5060-ti", "name": "GeForce RTX 5060 Ti 8 GB", "year": 2025, "series": "gf50", "arch": "Blackwell", "chip": "GB206", "process": "4 nm (4NP)", "units": 4608, "unified": true, "tmu": 144, "rop": 48, "core": 2407, "shader": null, "boost": 2572, "vram": 8192, "mem": "GDDR7", "bus": 128, "bw": 448, "tdp": 180, "iface": "PCIe 5.0 x8", "api": "DirectX 12", "msrp": 379, "segment": "desktop", "rtCores": 36, "tensor": 144, "landmark": false, "note": "Mesmo chip da versão de 16 GB."}, {"id": "rtx-5060", "name": "GeForce RTX 5060", "year": 2025, "series": "gf50", "arch": "Blackwell", "chip": "GB206", "process": "4 nm (4NP)", "units": 3840, "unified": true, "tmu": 120, "rop": 48, "core": 2280, "shader": null, "boost": 2497, "vram": 8192, "mem": "GDDR7", "bus": 128, "bw": 448, "tdp": 145, "iface": "PCIe 5.0 x8", "api": "DirectX 12", "msrp": 299, "segment": "desktop", "rtCores": 30, "tensor": 120, "landmark": false, "note": null}, {"id": "rtx-5050", "name": "GeForce RTX 5050", "year": 2025, "series": "gf50", "arch": "Blackwell", "chip": "GB207", "process": "4 nm (4NP)", "units": 2560, "unified": true, "tmu": 80, "rop": 32, "core": 2317, "shader": null, "boost": 2572, "vram": 8192, "mem": "GDDR6", "bus": 128, "bw": 320, "tdp": 130, "iface": "PCIe 5.0 x8", "api": "DirectX 12", "msrp": 249, "segment": "desktop", "rtCores": 20, "tensor": 80, "landmark": false, "note": "A única desktop da série 50 com GDDR6, não GDDR7."}, {"id": "rtx-5090-mobile", "name": "GeForce RTX 5090 (notebook)", "year": 2025, "series": "gf50", "arch": "Blackwell", "chip": "GB203", "process": "4 nm (4NP)", "units": 10496, "unified": true, "tmu": 328, "rop": 112, "core": 1590, "shader": null, "boost": 2160, "vram": 24576, "mem": "GDDR7", "bus": 256, "bw": 896, "tdp": 150, "iface": "notebook", "api": "DirectX 12", "msrp": null, "segment": "notebook", "rtCores": 82, "tensor": 328, "landmark": false, "note": "GB203, não a GB202 do desktop. TGP de 95 a 150 W, mais Dynamic Boost."}], "series": [{"id": "nv1", "label": "NV1", "years": "1995", "arch": "NV1", "lede": "O primeiro chip da NVIDIA. Texturas quadráticas, num mercado que escolheu triângulos."}, {"id": "riva", "label": "RIVA", "years": "1997–1999", "arch": "NV3–NV5", "lede": "A família que segurou a empresa. A RIVA 128 vendeu; a TNT enfrentou a Voodoo."}, {"id": "gf256", "label": "GeForce 256", "years": "1999", "arch": "Celsius", "lede": "Aqui a NVIDIA passa a chamar o chip de GPU, com transform & lighting no hardware."}, {"id": "gf2", "label": "GeForce 2", "years": "2000–2001", "arch": "Celsius", "lede": "A geração que popularizou a marca, da Ultra até a MX de entrada."}, {"id": "gf3", "label": "GeForce 3", "years": "2001", "arch": "Kelvin", "lede": "Primeiros shaders programáveis em uma GeForce. Também foi o chip do Xbox original."}, {"id": "gf4", "label": "GeForce 4", "years": "2002", "arch": "Kelvin", "lede": "A linha Ti era DirectX 8.1. A MX, vendida ao lado, ainda era DirectX 7."}, {"id": "fx", "label": "GeForce FX", "years": "2003–2004", "arch": "Rankine", "lede": "DirectX 9 com um lançamento difícil: a 5800 Ultra ficou famosa pelo cooler barulhento."}, {"id": "gf6", "label": "GeForce 6", "years": "2004–2005", "arch": "Curie", "lede": "Shader Model 3.0, PCI Express e SLI. A 6600 GT foi a queridinha de muita gente."}, {"id": "gf7", "label": "GeForce 7", "years": "2005–2006", "arch": "Curie", "lede": "O auge da arquitetura anterior aos shaders unificados, incluindo a dual 7950 GX2."}, {"id": "gf8", "label": "GeForce 8", "years": "2006–2007", "arch": "Tesla", "lede": "Shaders unificados, DirectX 10 e o começo do CUDA. A 8800 GTX redefiniu o topo."}, {"id": "gf9", "label": "GeForce 9", "years": "2008", "arch": "Tesla", "lede": "Em grande parte uma reorganização da série 8, com a 9800 GTX+ e a dual GX2."}, {"id": "gf200", "label": "GeForce 200", "years": "2008–2009", "arch": "Tesla", "lede": "GT200 no topo, com barramento largo, e a primeira leva séria de Tesla para compute."}, {"id": "gf400", "label": "GeForce 400", "years": "2010", "arch": "Fermi", "lede": "DirectX 11 e muito calor. A GTX 480 era forte e famosa pelo consumo."}, {"id": "gf500", "label": "GeForce 500", "years": "2010–2011", "arch": "Fermi", "lede": "Fermi amadurecida. A GTX 580 corrigiu parte do temperamento da 480."}, {"id": "gf600", "label": "GeForce 600", "years": "2012", "arch": "Kepler", "lede": "Eficiência virou argumento. A GTX 680 entregava o topo sem os 250 W da Fermi."}, {"id": "gf700", "label": "GeForce 700", "years": "2013–2014", "arch": "Kepler / Maxwell", "lede": "Kepler no topo e a primeira Maxwell logo abaixo: a GTX 750 Ti, de 60 W."}, {"id": "gf900", "label": "GeForce 900", "years": "2014–2015", "arch": "Maxwell", "lede": "Maxwell no alto desempenho. A GTX 970 carregou uma polêmica de memória."}, {"id": "gf10", "label": "GeForce 10", "years": "2016–2018", "arch": "Pascal", "lede": "16 nm e um salto claro de eficiência. A GTX 1060 de 6 GB durou anos como padrão."}, {"id": "volta", "label": "Volta", "years": "2017", "arch": "Volta", "lede": "Quase não houve GeForce. Volta foi Titan V e o acelerador V100."}, {"id": "gf20", "label": "GeForce 20", "years": "2018–2020", "arch": "Turing", "lede": "Ray tracing em hardware, Tensor Cores e DLSS. O preço do topo subiu junto."}, {"id": "gf16", "label": "GeForce 16", "years": "2019–2022", "arch": "Turing", "lede": "Turing sem RT Core. A ponte para quem não queria pagar a série 20."}, {"id": "gf30", "label": "GeForce 30", "years": "2020–2022", "arch": "Ampere", "lede": "O salto da Ampere, lançado em escassez. A 3060 de 12 GB ainda aparece muito."}, {"id": "hopper", "label": "Hopper", "years": "2022–2024", "arch": "Hopper", "lede": "Não é placa de jogo. H100 e H200 são o centro de gravidade da NVIDIA em IA."}, {"id": "gf40", "label": "GeForce 40", "years": "2022–2024", "arch": "Ada Lovelace", "lede": "DLSS 3 com geração de quadros e um 4090 que ficou sozinho no topo por um bom tempo."}, {"id": "gf50", "label": "GeForce 50", "years": "2025", "arch": "Blackwell", "lede": "GDDR7, DLSS 4 e a RTX 5090 com 32 GB e barramento de 512 bits."}]};
+</script>
+<script>
+/* ---------- dados e formatação ---------- */
+const GPUS = DATA.gpus, SERIES = DATA.series;
+const GPU_BY_ID = new Map(GPUS.map(g => [g.id, g]));
+const SERIES_BY_ID = new Map(SERIES.map(s => [s.id, s]));
+const SEG = {desktop:"Desktop",titan:"Titan",notebook:"Notebook",workstation:"Workstation",accelerator:"Acelerador"};
+const SEGMENTS = Object.keys(SEG);
+const DECADES = [["all","Todos os anos"],["1990","1995–1999"],["2000","2000–2009"],["2010","2010–2019"],["2020","2020–2025"]];
+const SORTS = [["new","Mais recentes"],["old","Mais antigas"],["name","Nome"],["vram","Memória"],["units","Núcleos"],["bw","Largura de banda"],["tdp","Consumo"],["price","Preço de lançamento"]];
+const HERO_IDS = ["riva-128","gf-8800-gtx","gtx-750-ti","rtx-2080-ti","rtx-5090"];
+const NUM = new Intl.NumberFormat("pt-BR");
+const DEC = new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1});
+const fmt = v => NUM.format(v);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"");
+
+function vram(mb){
+  if (mb <= 0) return "—";
+  if (mb < 1024) return `${fmt(mb)} MB`;
+  const gb = mb / 1024;
+  const d = Number.isInteger(gb) || gb >= 10 ? 0 : 2;
+  return `${new Intl.NumberFormat("pt-BR",{maximumFractionDigits:d}).format(gb)} GB`;
+}
+function clocks(g){
+  if (g.core <= 0) return "—";
+  if (g.boost) return `${fmt(g.core)}–${fmt(g.boost)} MHz`;
+  if (g.shader) return `${fmt(g.core)} MHz · shaders ${fmt(g.shader)}`;
+  return `${fmt(g.core)} MHz`;
+}
+const bwFmt = v => v <= 0 ? "—" : `${DEC.format(v)} GB/s`;
+const tdpFmt = w => !w ? "—" : `${fmt(w)} W`;
+const priceFmt = u => !u ? "—" : `US$ ${fmt(u)}`;
+const busFmt = b => b <= 0 ? "—" : `${fmt(b)} bits`;
+const units = g => g.units <= 0 ? "—" : fmt(g.units);
+function fp32(g){
+  if (!g.unified || g.units <= 0) return null;
+  const mhz = g.boost ?? g.shader ?? g.core;
+  return mhz ? (g.units * 2 * mhz) / 1e6 : null;
+}
+function fp32Fmt(g){
+  const v = fp32(g);
+  if (v == null){
+    if (!g.unified && g.rop > 0 && g.core > 0) return `${fmt(g.rop * g.core)} Mpix/s`;
+    return "—";
+  }
+  return v >= 1 ? `${DEC.format(v)} TFLOPS` : `${fmt(Math.round(v * 1000))} GFLOPS`;
+}
+const seriesOf = g => SERIES_BY_ID.get(g.series);
+const inDecade = (y, d) => d === "all" ? true
+  : d === "1990" ? y < 2000
+  : d === "2000" ? y >= 2000 && y < 2010
+  : d === "2010" ? y >= 2010 && y < 2020
+  : y >= 2020;
+function sortList(list, s){
+  const byName = (a,b) => a.name.localeCompare(b.name,"pt-BR");
+  return [...list].sort((a,b) => {
+    let d;
+    switch (s){
+      case "new": d = b.year - a.year; break;
+      case "old": d = a.year - b.year; break;
+      case "name": d = byName(a,b); break;
+      case "vram": d = b.vram - a.vram; break;
+      case "units": d = b.units - a.units; break;
+      case "bw": d = b.bw - a.bw; break;
+      case "tdp": d = (b.tdp ?? -1) - (a.tdp ?? -1); break;
+      case "price": d = (b.msrp ?? -1) - (a.msrp ?? -1); break;
+    }
+    return d || byName(a,b);
+  });
+}
+
+/* ---------- estado salvo no navegador ---------- */
+const KEY = "atlas-verde-v2";
+const store = {favorites:[], compare:[]};
+try{
+  const p = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (p){
+    store.favorites = Array.isArray(p.favorites) ? p.favorites : [];
+    store.compare = Array.isArray(p.compare) ? p.compare.slice(0,3) : [];
+  }
+}catch(e){}
+function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+function toggleFav(id){
+  store.favorites = store.favorites.includes(id) ? store.favorites.filter(x => x !== id) : [...store.favorites, id];
+  persist();
+}
+function toggleCmp(id){
+  if (store.compare.includes(id)){ store.compare = store.compare.filter(x => x !== id); persist(); return true; }
+  if (store.compare.length >= 3){ toast("A comparação aceita até três placas."); return false; }
+  store.compare = [...store.compare, id]; persist(); return true;
+}
+
+/* ---------- interface ---------- */
+const ICON = {
+  search:`<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+  sliders:`<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>`,
+  library:`<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+  timeline:`<svg viewBox="0 0 24 24"><path d="M4 12h16"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="12" r="2.5"/></svg>`,
+  compare:`<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>`,
+  bookmark:`<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`,
+  back:`<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`,
+};
+const PAGES = [
+  {key:"home", to:"#/", label:"Arquivo", short:"Arquivo", icon:ICON.library},
+  {key:"linha", to:"#/linha", label:"Linha do tempo", short:"Linha", icon:ICON.timeline},
+  {key:"comparar", to:"#/comparar", label:"Comparar", short:"Comparar", icon:ICON.compare},
+  {key:"salvos", to:"#/salvos", label:"Salvos", short:"Salvos", icon:ICON.bookmark},
+];
+function currentKey(){
+  const p = (location.hash.replace(/^#/,"") || "/").split("?")[0];
+  if (p.startsWith("/placa/")) return "home";
+  if (p === "/linha") return "linha";
+  if (p === "/comparar") return "comparar";
+  if (p === "/salvos") return "salvos";
+  return "home";
+}
+function renderNav(){
+  const cur = currentKey();
+  const link = (p, cls, label) => {
+    const badge = p.key === "comparar" && store.compare.length ? `<span class="count">${store.compare.length}</span>` : "";
+    return `<a href="${p.to}" class="${cls}" ${p.key===cur?'aria-current="page"':''}>${p.icon}<span>${label}</span>${badge}</a>`;
+  };
+  document.getElementById("nav").innerHTML = PAGES.map(p => link(p, "", p.label)).join("");
+  document.getElementById("tabbar").innerHTML = PAGES.map(p => link(p, "tab", p.short)).join("");
+}
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+function disclaimer(){
+  return `<p class="note">Números de lançamento das versões de referência. Placas de parceiro, revisões OEM e BIOS regionais mudam clock, memória e consumo. O arquivo cobre as GeForce de desktop, as Titans, marcos de notebook e as profissionais que definiram cada geração. Em placas duplas, núcleos, memória e banda estão somados. O FP32 usa 2 operações por núcleo CUDA por clock.</p>`;
+}
+
+/* imagem da placa: usa img/<id>.jpg (ou .png) se existir; se não, mostra a ilustração */
+function gpuIllustration(g){
+  const fans = g.segment === "workstation" || g.segment === "accelerator" ? 0 : (g.segment === "notebook" ? 0 : 2);
+  let body = "";
+  if (fans === 2){
+    body = `<circle class="fan" cx="96" cy="72" r="38"/><circle class="hub" cx="96" cy="72" r="12"/>
+      <circle class="fan" cx="224" cy="72" r="38"/><circle class="hub" cx="224" cy="72" r="12"/>`;
+  } else if (g.segment === "workstation"){
+    body = `<rect class="block" x="70" y="30" width="180" height="84" rx="8"/><circle class="hub" cx="236" cy="72" r="20"/>`;
+  } else if (g.segment === "accelerator"){
+    body = Array.from({length:12}, (_,i) => `<rect class="fin" x="${56 + i*19}" y="28" width="7" height="88" rx="2"/>`).join("");
+  } else {
+    body = `<rect class="block" x="60" y="36" width="200" height="72" rx="6"/>`;
+  }
+  return `<svg class="gpu-svg" viewBox="0 0 320 180" aria-hidden="true">
+    <rect class="pcb" x="14" y="110" width="292" height="44" rx="6"/>
+    <rect class="bracket" x="6" y="20" width="18" height="136" rx="3"/>
+    ${body}
+    <rect class="edge" x="128" y="140" width="84" height="12" rx="2"/>
+  </svg>`;
+}
+function gpuImg(g){
+  const id = esc(g.id);
+  return `<div class="gpu-img">
+    ${gpuIllustration(g)}
+    <img src="img/${id}.jpg" alt="${esc(g.name)}" loading="lazy"
+      onerror="if(!this.dataset.t){this.dataset.t=1;this.src='img/${id}.png'}else{this.remove()}">
+  </div>`;
+}
+
+/* ---------- cartão ---------- */
+const STAR_ICON = `<svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>`;
+function card(g){
+  const saved = store.favorites.includes(g.id);
+  return `<article class="card">
+    <button type="button" class="star ${saved?'on':''}" data-act="fav" data-id="${g.id}" aria-pressed="${saved}"
+      aria-label="${saved ? 'Remover dos salvos' : 'Salvar'}: ${esc(g.name)}" title="${saved ? 'Remover dos salvos' : 'Salvar'}">${STAR_ICON}</button>
+    <a class="card-link" href="#/placa/${g.id}">
+      ${gpuImg(g)}
+      <div class="card-top"><span class="badge-year">${g.year}</span><span class="seg">${SEG[g.segment]}</span></div>
+      <h3>${esc(g.name)}</h3>
+      <p class="sm">${esc(g.chip)} · ${esc(seriesOf(g)?.label ?? g.arch)}</p>
+      <dl class="mini">
+        <div><dt>${g.unified ? "CUDA" : "Pipelines"}</dt><dd>${units(g)}</dd></div>
+        <div><dt>Memória</dt><dd>${vram(g.vram)} ${esc(g.mem)}</dd></div>
+        <div><dt>Clock</dt><dd>${clocks(g)}</dd></div>
+        <div><dt>${g.unified ? "Interface" : "API"}</dt><dd>${esc(g.unified ? g.iface : g.api)}</dd></div>
+      </dl>
+      ${g.landmark ? '<span class="tag">Marco</span>' : ''}
+    </a>
+    <div class="card-foot"><a class="card-btn" href="#/placa/${g.id}">Detalhes</a></div>
+  </article>`;
+}
+
+/* ---------- início: busca, filtros e resultados ---------- */
+const hs = {q:"", decade:"all", series:"all", segments:[...SEGMENTS], rt:false, sort:"new", open:false};
+function filtered(){
+  const q = norm(hs.q.trim());
+  return sortList(GPUS.filter(g => {
+    if (!hs.segments.includes(g.segment)) return false;
+    if (hs.series !== "all" && g.series !== hs.series) return false;
+    if (!inDecade(g.year, hs.decade)) return false;
+    if (hs.rt && !g.rtCores) return false;
+    if (!q) return true;
+    return norm([g.name, g.chip, g.arch, g.mem, g.iface, String(g.year), g.note ?? ""].join(" ")).includes(q);
+  }), hs.sort);
+}
+function activeFilters(){
+  return (hs.decade !== "all" ? 1 : 0) + (hs.segments.length < SEGMENTS.length ? 1 : 0)
+    + (hs.rt ? 1 : 0) + (hs.series !== "all" ? 1 : 0);
+}
+function updateFilterBtn(){
+  const b = document.getElementById("toggle-filters");
+  if (!b) return;
+  const n = activeFilters();
+  b.classList.toggle("active", hs.open || n > 0);
+  b.setAttribute("aria-expanded", String(hs.open));
+  b.innerHTML = `${ICON.sliders}<span>Filtros</span>${n ? `<span class="count">${n}</span>` : ""}`;
+}
+function renderFilters(){
+  const n = activeFilters();
+  document.getElementById("chips").innerHTML = `
+    <div class="fhead">
+      <h4>Filtrar placas</h4>
+      ${n ? `<button type="button" class="link-btn" data-act="reset-filters">Limpar tudo</button>` : `<span class="muted" style="font-size:13px">Nenhum ativo</span>`}
+    </div>
+    <div class="fgroup">
+      <h5>Década</h5>
+      <div class="pills pills-scroll">${DECADES.map(([id,l]) =>
+        `<button type="button" class="pill solid" data-decade="${id}" aria-pressed="${hs.decade===id}">${l}</button>`).join("")}</div>
+    </div>
+    <div class="fgroup">
+      <h5>Segmento</h5>
+      <div class="pills">${SEGMENTS.map(s =>
+        `<button type="button" class="pill" data-seg="${s}" aria-pressed="${hs.segments.includes(s)}">${SEG[s]}</button>`).join("")}</div>
+    </div>
+    <div class="fgroup">
+      <h5>Recursos</h5>
+      <div class="pills"><button type="button" class="pill" data-rt="1" aria-pressed="${hs.rt}">Com ray tracing</button></div>
+    </div>`;
+  updateFilterBtn();
+}
+function renderResults(){
+  const list = filtered();
+  document.getElementById("resultline").innerHTML =
+    `<span><b>${fmt(list.length)}</b> ${list.length === 1 ? "placa" : "placas"}</span>`;
+  document.getElementById("results").innerHTML = list.length
+    ? list.map(card).join("")
+    : `<div class="empty">Nenhuma placa com esses filtros. Abra outra geração ou limpe a busca.</div>`;
+  updateFilterBtn();
+}
+/* barra de busca: no PC fica no cabeçalho, junto da marca; no celular, fixa no topo da lista */
+function searchBarHTML(){
+  return `<div class="toolbar"><div class="wrap">
+      <label class="search">
+        <span class="sr">Buscar placa</span>
+        ${ICON.search}
+        <input id="q" type="search" value="${esc(hs.q)}" placeholder="Buscar" autocomplete="off">
+      </label>
+      <button type="button" class="btn" id="toggle-filters" aria-expanded="${hs.open}" aria-controls="filters">${ICON.sliders}Filtros</button>
+    </div></div>`;
+}
+const WIDE = window.matchMedia("(min-width: 960px)");
+function placeSearch(){
+  const slot = document.getElementById("hdr-slot");
+  if (slot) slot.innerHTML = searchBarHTML();
+}
+function renderHome(){
+  document.title = "TechMQX — placas NVIDIA 1995–2025";
+  const heroes = HERO_IDS.map(id => GPU_BY_ID.get(id)).filter(Boolean);
+  document.getElementById("main").innerHTML = `
+    <section class="wrap intro">
+      <p class="eyebrow">Arquivo de referência</p>
+      <h1>Trinta anos de <span class="grad">silício verde</span></h1>
+      <p class="lede">Especificações das placas NVIDIA que saíram como referência, da NV1 à RTX 5090, com Titans, marcos de notebook e as profissionais que mudaram estação e data center.</p>
+      <dl class="stats">
+        <div class="stat"><dt>Placas</dt><dd>${fmt(GPUS.length)}</dd></div>
+        <div class="stat"><dt>Gerações</dt><dd>${fmt(SERIES.length)}</dd></div>
+        <div class="stat"><dt>Arquiteturas</dt><dd>${fmt(new Set(GPUS.map(g => g.arch)).size)}</dd></div>
+        <div class="stat"><dt>Período</dt><dd>1995–2025</dd></div>
+      </dl>
+    </section>
+    <section class="browse">
+      <div id="search-host" class="search-host"></div>
+      <div class="wrap">
+        <div class="filters ${hs.open ? 'open' : ''}" id="filters">
+          <div id="chips" style="display:flex;flex-direction:column;gap:12px"></div>
+          <div class="selects">
+            <label class="field">Geração
+              <select id="fseries">
+                <option value="all">Todas as gerações</option>
+                ${SERIES.map(s => `<option value="${s.id}" ${hs.series===s.id?'selected':''}>${esc(s.label)} · ${esc(s.years)}</option>`).join("")}
+              </select>
+            </label>
+            <label class="field">Ordenar por
+              <select id="fsort">
+                ${SORTS.map(([v,l]) => `<option value="${v}" ${hs.sort===v?'selected':''}>${l}</option>`).join("")}
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="resultline" id="resultline"></div>
+        <div class="grid" id="results"></div>
+        ${disclaimer()}
+      </div>
+    </section>`;
+  renderFilters();
+  renderResults();
+  placeSearch();
+}
+
+/* ---------- detalhe ---------- */
+function renderDetail(id){
+  const g = GPU_BY_ID.get(id);
+  if (!g){
+    document.title = "Placa não encontrada — TechMQX";
+    document.getElementById("main").innerHTML = `<section class="wrap page"><h1>Placa não encontrada</h1><p class="muted" style="margin-top:10px">Esse nome não está no arquivo.</p><a class="btn" href="#/" style="margin-top:20px">Voltar ao arquivo</a></section>`;
+    return;
+  }
+  document.title = `${g.name} — TechMQX`;
+  const s = seriesOf(g);
+  const sibs = GPUS.filter(x => x.series === g.series && x.id !== g.id);
+  const saved = store.favorites.includes(g.id), picked = store.compare.includes(g.id);
+  const facts = [
+    [g.unified ? "Núcleos CUDA" : "Pipelines de pixel", units(g)],
+    ["TMUs", g.tmu ? fmt(g.tmu) : "—"],
+    ["ROPs", g.rop ? fmt(g.rop) : "—"],
+    ["RT Cores", g.rtCores ? fmt(g.rtCores) : "—"],
+    ["Tensor Cores", g.tensor ? fmt(g.tensor) : "—"],
+    ["Clock", clocks(g)],
+    [g.unified ? "FP32 teórico" : "Fillrate", fp32Fmt(g)],
+    ["Memória", `${vram(g.vram)} ${g.mem}`],
+    ["Barramento", busFmt(g.bus)],
+    ["Banda", bwFmt(g.bw)],
+    ["Consumo", tdpFmt(g.tdp)],
+    ["Interface", g.iface],
+    ["API", g.api],
+    ["Processo", g.process],
+    ["Lançamento", priceFmt(g.msrp)],
+  ];
+  document.getElementById("main").innerHTML = `
+    <section class="wrap page">
+      <a href="#/" class="back">${ICON.back}Voltar ao arquivo</a>
+      <div class="gpu-img gpu-img-lg">${gpuIllustration(g)}<img src="img/${esc(g.id)}.jpg" alt="${esc(g.name)}" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='img/${esc(g.id)}.png'}else{this.remove()}"></div>
+      <div class="hero-card">
+        <p class="eyebrow">${g.year} · ${SEG[g.segment]}${g.landmark ? " · Marco" : ""}</p>
+        <h1>${esc(g.name)}</h1>
+        <p class="sub">${esc(g.chip)} · ${esc(g.arch)}${s ? ` · ${esc(s.label)}` : ""}</p>
+      </div>
+      ${g.note ? `<p class="note-box">${esc(g.note)}</p>` : ""}
+      <div class="detail-actions">
+        <button type="button" class="btn ${saved?'solid':''}" data-act="fav" data-id="${g.id}" aria-pressed="${saved}">${saved ? "Salva" : "Salvar"}</button>
+        <button type="button" class="btn ${picked?'solid':''}" data-act="cmp" data-id="${g.id}" aria-pressed="${picked}">${picked ? "Na comparação" : "Comparar"}</button>
+      </div>
+      <dl class="spec">${facts.map(([l,v]) => `<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      ${s ? `<p class="gen-desc">${esc(s.lede)}</p>` : ""}
+      ${sibs.length ? `<h2 class="section-title">Na mesma geração</h2>
+        <ul class="list">${sibs.map(x => `<li><a href="#/placa/${x.id}"><span>${esc(x.name)}</span><span class="meta">${vram(x.vram)} · ${x.year}</span></a></li>`).join("")}</ul>` : ""}
+      ${disclaimer()}
+    </section>`;
+}
+
+/* ---------- linha do tempo ---------- */
+function renderTimeline(){
+  document.title = "Linha do tempo — TechMQX";
+  document.getElementById("main").innerHTML = `
+    <section class="wrap page">
+      <div class="page-head"><div><p class="eyebrow">Linha do tempo</p><h1 style="margin-top:10px">De 1995 a 2025</h1></div>
+      <p class="muted" style="max-width:44ch">Cada geração com as placas deste arquivo, na ordem em que o silício foi chegando.</p></div>
+      <ol class="timeline">
+        ${SERIES.map(s => {
+          const cards = GPUS.filter(g => g.series === s.id);
+          return `<li>
+            <p class="tl-years">${esc(s.years)} · ${esc(s.arch)}</p>
+            <h2>${esc(s.label)}</h2>
+            <p class="gen-desc">${esc(s.lede)}</p>
+            <ul class="list">${cards.map(g => `<li><a href="#/placa/${g.id}"><span>${esc(g.name)}<span class="sm" style="display:block;margin:2px 0 0">${SEG[g.segment]} · ${vram(g.vram)} ${esc(g.mem)}</span></span><span class="meta">${g.year}</span></a></li>`).join("")}</ul>
+          </li>`;
+        }).join("")}
+      </ol>
+    </section>`;
+}
+
+/* ---------- comparar ---------- */
+const CMP = [
+  {label:"Ano", v:g => String(g.year)},
+  {label:"Segmento", v:g => SEG[g.segment]},
+  {label:"Arquitetura", v:g => g.arch},
+  {label:"Chip", v:g => g.chip},
+  {label:"Processo", v:g => g.process},
+  {label:"Geração", v:g => seriesOf(g)?.label ?? g.series},
+  {label:"Núcleos", v:g => `${units(g)} ${g.unified ? "CUDA" : "pipes"}`, s:g => g.units || null, m:"max", k:g => g.unified},
+  {label:"TMUs", v:g => g.tmu ? fmt(g.tmu) : "—", s:g => g.tmu || null, m:"max"},
+  {label:"ROPs", v:g => g.rop ? fmt(g.rop) : "—", s:g => g.rop || null, m:"max"},
+  {label:"RT Cores", v:g => g.rtCores ? fmt(g.rtCores) : "—", s:g => g.rtCores || null, m:"max"},
+  {label:"Tensor Cores", v:g => g.tensor ? fmt(g.tensor) : "—", s:g => g.tensor || null, m:"max"},
+  {label:"Clock", v:g => clocks(g)},
+  {label:"FP32 ou fillrate", v:g => fp32Fmt(g), s:g => fp32(g) ?? (!g.unified && g.rop && g.core ? g.rop * g.core : null), m:"max", k:g => g.unified},
+  {label:"Memória", v:g => `${vram(g.vram)} ${g.mem}`, s:g => g.vram || null, m:"max"},
+  {label:"Barramento", v:g => busFmt(g.bus), s:g => g.bus || null, m:"max"},
+  {label:"Banda", v:g => bwFmt(g.bw), s:g => g.bw || null, m:"max"},
+  {label:"Consumo", v:g => tdpFmt(g.tdp), s:g => g.tdp || null, m:"min", ex:true},
+  {label:"Interface", v:g => g.iface},
+  {label:"API", v:g => g.api},
+  {label:"Lançamento", v:g => priceFmt(g.msrp), s:g => g.msrp || null, m:"min", ex:true},
+];
+/* avalia a comparação: uma linha só tem vencedor se todas as placas têm dado
+   e são da mesma família (CUDA com CUDA, pipelines com pipelines) */
+function evaluate(gpus){
+  const wins = Object.fromEntries(gpus.map(g => [g.id, 0]));
+  const rows = CMP.map(r => {
+    if (!r.m) return {r, ok:false, why:null, scores:[], winIds:[]};
+    const scores = gpus.map(g => r.s(g) ?? null);
+    const missing = scores.some(x => x == null);
+    const mixed = !!r.k && gpus.some(g => !!r.k(g) !== !!r.k(gpus[0]));
+    if (missing || mixed || gpus.length < 2) {
+      return {r, ok:false, why: mixed ? "tipos diferentes" : "dado ausente", scores, winIds:[]};
+    }
+    const best = r.m === "max" ? Math.max(...scores) : Math.min(...scores);
+    const winIds = gpus.filter((g,i) => scores[i] === best).map(g => g.id);
+    winIds.forEach(id => wins[id]++);
+    return {r, ok:true, scores, winIds};
+  });
+  const comparable = rows.filter(x => x.ok).length;
+  const max = Math.max(...Object.values(wins));
+  const topIds = gpus.map(g => g.id).filter(id => wins[id] === max);
+  return {rows, wins, comparable, max, topIds};
+}
+const cmpPick = {open:false, q:""};
+function pickCandidates(){
+  const q = norm(cmpPick.q.trim());
+  const inCmp = new Set(store.compare);
+  return sortList(GPUS.filter(g => !inCmp.has(g.id) &&
+    (!q || norm([g.name, g.chip, g.arch, String(g.year)].join(" ")).includes(q))), "new").slice(0, 40);
+}
+function renderPickList(){
+  const el = document.getElementById("pick-list");
+  if (!el) return;
+  const list = pickCandidates();
+  el.innerHTML = list.length
+    ? list.map(g => `<li><button type="button" class="pick-item" data-act="cmp-add" data-id="${g.id}">
+        <span class="pi-name">${esc(g.name)}</span><span class="pi-meta">${g.year} · ${esc(g.chip)}</span></button></li>`).join("")
+    : `<li class="pick-empty">Nenhuma placa encontrada com essa busca.</li>`;
+}
+function verdictAndTables(gpus){
+  const ev = evaluate(gpus);
+  const total = ev.comparable;
+  const nameOf = id => GPU_BY_ID.get(id).name;
+  let vTitle, vSub;
+  if (total === 0){
+    vTitle = "Sem critério comparável";
+    vSub = "Os dados dessas placas não permitem comparar nenhuma característica.";
+  } else if (ev.topIds.length === gpus.length){
+    vTitle = "Empate geral";
+    vSub = `Nenhuma placa venceu mais critérios que as outras, em ${total} comparáveis.`;
+  } else if (ev.topIds.length > 1){
+    vTitle = "Empate entre " + ev.topIds.map(nameOf).join(" e ");
+    vSub = `${ev.max} de ${total} critérios comparáveis para cada uma.`;
+  } else {
+    vTitle = nameOf(ev.topIds[0]);
+    vSub = `Venceu ${ev.max} de ${total} critérios comparáveis.`;
+  }
+  const bars = gpus.map(g => {
+    const n = ev.wins[g.id];
+    const pct = total ? Math.round((n / total) * 100) : 0;
+    return `<div class="vd-row ${ev.topIds.length === 1 && ev.topIds[0] === g.id ? 'top' : ''}">
+      <span class="nm">${esc(g.name)}</span><span class="n">${n} de ${total}</span>
+      <div class="vd-track"><div class="vd-fill" style="width:${pct}%"></div></div></div>`;
+  }).join("");
+  const skipped = ev.rows.filter(x => x.r.m && !x.ok).map(x => `${x.r.label}${x.why ? ` (${x.why})` : ""}`);
+  const note = skipped.length
+    ? `Não entraram na conta: ${skipped.join(", ")}.`
+    : "Todos os critérios de desempenho e especificação entraram na conta.";
+  const rowsDesk = CMP.map(r => {
+    const row = ev.rows.find(x => x.r === r);
+    return `<tr><th scope="row">${r.label}</th>${gpus.map((g,i) => `<td class="${row.ok && row.winIds.includes(g.id) ? 'best' : ''}">${esc(r.v(g))}</td>`).join("")}</tr>`;
+  }).join("");
+  const sectionsMob = CMP.map(r => {
+    const row = ev.rows.find(x => x.r === r);
+    return `<section class="cmp-sec"><h3>${r.label}</h3>${gpus.map(g => `
+      <div class="cmp-row ${row.ok && row.winIds.includes(g.id) ? 'best' : ''}"><span class="cmp-name">${esc(g.name)}</span><span class="cmp-val">${esc(r.v(g))}</span></div>`).join("")}</section>`;
+  }).join("");
+  return `
+    <div class="verdict">
+      <span class="vd-label">Melhor geral</span>
+      <h2>${esc(vTitle)}</h2>
+      <div class="vd-sub"><p class="vd-txt">${vSub}</p></div>
+      <div class="vd-bars">${bars}</div>
+      <p class="vd-note">${note}</p>
+    </div>
+    <div class="tbl cmp-desk"><table>
+      <thead><tr><th></th>${gpus.map(g => `<th><a href="#/placa/${g.id}">${esc(g.name)}</a></th>`).join("")}</tr></thead>
+      <tbody>${rowsDesk}</tbody>
+    </table></div>
+    <div class="cmp-mob">${sectionsMob}</div>
+    <p class="note">Em cada linha, o valor destacado é o melhor entre as placas: maior, ou menor em consumo e preço. Linhas com dado faltando ou tipos diferentes não têm vencedor. Preço de lançamento em dólar da época, nos EUA.</p>`;
+}
+function renderCompare(){
+  document.title = "Comparar — TechMQX";
+  const gpus = store.compare.map(id => GPU_BY_ID.get(id)).filter(Boolean);
+  const full = gpus.length >= 3;
+  if (full) cmpPick.open = false;
+  const slots = [0,1,2].map(i => {
+    const g = gpus[i];
+    if (g) return `<div class="slot filled">
+        <span class="badge-year">${g.year}</span>
+        <h3>${esc(g.name)}</h3>
+        <p class="sm">${esc(g.chip)} · ${SEG[g.segment]}</p>
+        <div class="slot-foot">
+          <a class="card-btn" href="#/placa/${g.id}">Detalhes</a>
+          <button type="button" class="remove" data-act="untake" data-id="${g.id}">Remover</button>
+        </div>
+      </div>`;
+    return `<button type="button" class="slot empty" data-act="cmp-open" ${full ? 'disabled' : ''}>
+        <span class="plus">+</span><span>Adicionar placa</span></button>`;
+  }).join("");
+  const picker = cmpPick.open && !full ? `
+    <div class="picker">
+      <div class="picker-head">
+        <label class="search">
+          <span class="sr">Buscar placa para comparar</span>
+          ${ICON.search}
+          <input id="cmp-q" type="search" value="${esc(cmpPick.q)}" placeholder="Buscar placa para comparar" autocomplete="off">
+        </label>
+        <button type="button" class="btn" data-act="cmp-close">Fechar</button>
+      </div>
+      <ul class="pick-list" id="pick-list"></ul>
+    </div>` : "";
+  const body = gpus.length >= 2
+    ? verdictAndTables(gpus)
+    : `<div class="empty">${gpus.length ? "Adicione mais uma placa para ver o veredito geral." : "Escolha de uma a três placas para comparar."}</div>`;
+  document.getElementById("main").innerHTML = `
+    <section class="wrap page">
+      <div class="page-head">
+        <div><p class="eyebrow">Comparar</p><h1>Lado a lado</h1>
+          <p class="muted" style="margin-top:8px">Até três placas. Use “Adicionar placa” para escolher.</p></div>
+        ${gpus.length ? '<button type="button" class="btn" data-act="clear">Limpar comparação</button>' : ''}
+      </div>
+      <div class="slots">${slots}</div>
+      ${picker}
+      ${body}
+    </section>`;
+  if (cmpPick.open && !full){
+    renderPickList();
+    const q = document.getElementById("cmp-q"); if (q) q.focus();
+  }
+}
+
+/* ---------- salvos ---------- */
+function renderSaved(){
+  document.title = "Salvos — TechMQX";
+  const gpus = store.favorites.map(id => GPU_BY_ID.get(id)).filter(Boolean);
+  document.getElementById("main").innerHTML = `
+    <section class="wrap page">
+      <div class="page-head"><div><p class="eyebrow">Salvos</p><h1 style="margin-top:10px">Suas placas</h1></div>
+      <p class="muted" style="max-width:44ch">Ficam neste aparelho. Nada de conta, é só uma lista local.</p></div>
+      <div class="grid">${gpus.length ? gpus.map(card).join("") : `<div class="empty">Nenhuma placa salva ainda. Use “Salvar” nos cartões do arquivo.</div>`}</div>
+    </section>`;
+}
+
+/* ---------- roteador ---------- */
+function render(){
+  document.getElementById("hdr-slot").innerHTML = "";
+  const path = (location.hash.replace(/^#/,"") || "/").split("?")[0];
+  if (path.startsWith("/placa/")) renderDetail(decodeURIComponent(path.split("/")[2] || ""));
+  else if (path === "/linha") renderTimeline();
+  else if (path === "/comparar") renderCompare();
+  else if (path === "/salvos") renderSaved();
+  else renderHome();
+  renderNav();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", render);
+
+/* acoes: um único listener */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act],[data-decade],[data-seg],[data-rt]");
+  if (!el) return;
+  if (el.dataset.decade){ hs.decade = el.dataset.decade; renderFilters(); renderResults(); return; }
+  if (el.dataset.seg){
+    const s = el.dataset.seg;
+    if (hs.segments.includes(s)){ if (hs.segments.length > 1) hs.segments = hs.segments.filter(x => x !== s); }
+    else hs.segments = [...hs.segments, s];
+    renderFilters(); renderResults(); return;
+  }
+  if (el.dataset.rt){ hs.rt = !hs.rt; renderFilters(); renderResults(); return; }
+  if (el.dataset.act === "cmp-open"){ cmpPick.open = true; cmpPick.q = ""; render(); return; }
+  if (el.dataset.act === "cmp-close"){ cmpPick.open = false; cmpPick.q = ""; render(); return; }
+  if (el.dataset.act === "cmp-add"){
+    if (store.compare.length < 3 && !store.compare.includes(el.dataset.id)){
+      store.compare = [...store.compare, el.dataset.id]; persist();
+    }
+    cmpPick.open = store.compare.length < 3; cmpPick.q = ""; render(); return;
+  }
+  if (el.dataset.act === "reset-filters"){
+    hs.decade = "all"; hs.series = "all"; hs.segments = [...SEGMENTS]; hs.rt = false;
+    const fs = document.getElementById("fseries"); if (fs) fs.value = "all";
+    renderFilters(); renderResults(); return;
+  }
+  refreshAfter(el.dataset.act, el.dataset.id);
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "q"){ hs.q = e.target.value; renderResults(); }
+  if (e.target.id === "cmp-q"){ cmpPick.q = e.target.value; renderPickList(); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "fseries"){ hs.series = e.target.value; renderResults(); }
+  if (e.target.id === "fsort"){ hs.sort = e.target.value; renderResults(); }
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("#toggle-filters");
+  if (!t) return;
+  hs.open = !hs.open;
+  document.getElementById("filters").classList.toggle("open", hs.open);
+  t.setAttribute("aria-expanded", String(hs.open));
+  t.classList.toggle("active", hs.open);
+});
+
+function refreshAfter(act, id){
+  if (act === "fav"){ toggleFav(id); }
+  else if (act === "cmp"){ toggleCmp(id); }
+  else if (act === "untake"){ toggleCmp(id); }
+  else if (act === "clear"){ store.compare = []; persist(); }
+  else return;
+  renderNav();
+  // a página atual é redesenhada; no arquivo só os resultados mudam, para a busca manter o foco
+  if (currentKey() === "home" && !location.hash.startsWith("#/placa/")) renderResults();
+  else render();
+}
+
+/* tema */
+document.getElementById("theme").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", next);
+  document.querySelector('meta[name="theme-color"]').content = next === "light" ? "#f5f7f2" : "#0b0f0b";
+  try{ localStorage.setItem("atlas-verde-tema", next); }catch(e){}
+});
+
+render();
+</script>
+</body>
+</html>
