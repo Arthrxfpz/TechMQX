@@ -478,6 +478,314 @@ body{background:var(--bg)}
 .pi-name{font-weight:600}
 .pi-meta{font-size:12.5px;color:var(--muted);white-space:nowrap}
 .pick-empty{padding:16px;color:var(--muted);text-align:center;font-size:14px}
+
+/* ===== ajustes: início, banners e comparação ===== */
+[hidden]{display:none!important}
+#toggle-filters{display:inline-flex;flex-shrink:0;position:relative;z-index:2}
+.filters{display:none}
+.filters.open{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-xl);padding:18px;margin:0 0 16px;box-shadow:var(--card-shadow)}
+@media(min-width:960px){.filters.open{background:var(--panel);border:1px solid var(--line);padding:18px;margin:0 0 16px}}
+
+/* destaque em carrossel */
+.showcase{padding:24px 0 12px}
+.sc-frame{position:relative}
+.sc-track{display:grid}
+.sc-slide{grid-area:1/1;display:grid;grid-template-columns:1fr;gap:22px;align-items:center;opacity:0;visibility:hidden;transform:translateX(16px);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility .6s}
+.sc-slide.on{opacity:1;visibility:visible;transform:none}
+.sc-media .gpu-img{margin:0;aspect-ratio:16/10;border-radius:var(--r-xl)}
+.sc-cap{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.sc-slide.on .sc-cap>*{animation:capIn .7s var(--ease) both}
+.sc-slide.on .sc-cap>*:nth-child(2){animation-delay:.07s}
+.sc-slide.on .sc-cap>*:nth-child(3){animation-delay:.14s}
+.sc-slide.on .sc-cap>*:nth-child(4){animation-delay:.21s}
+.sc-slide.on .sc-cap>*:nth-child(5){animation-delay:.28s}
+@keyframes capIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sc-kicker{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.sc-cap h2{font-size:clamp(34px,8vw,60px);margin-top:10px;letter-spacing:-.03em;line-height:1;overflow-wrap:anywhere}
+.sc-sub{margin-top:10px;color:var(--muted);font-size:15px}
+.sc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0}
+.sc-stats>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-width:0}
+.sc-stats dt{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.sc-stats dd{margin:4px 0 0;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sc-actions{margin-top:20px;display:flex}
+.sc-actions .btn{height:46px}
+.sc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.sc-dots{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.sc-dot{width:8px;height:8px;border-radius:99px;border:0;background:var(--line-2);padding:0;transition:width .3s,background .3s}
+.sc-dot[aria-current="true"]{width:26px;background:var(--fg)}
+.sc-arrows,.shelf-nav{display:flex;gap:8px}
+.sc-arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel);color:var(--fg);display:grid;place-items:center;flex-shrink:0}
+.sc-arrow:hover{border-color:var(--fg)}
+.sc-arrow svg{width:18px;height:18px}
+@media(min-width:900px){
+  .showcase{padding:36px 0 16px}
+  .sc-slide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;padding:6px 0}
+  .sc-cap h2{font-size:62px}
+  .sc-bar{margin-top:26px}
+}
+
+/* prateleiras de banners */
+.shelves{display:flex;flex-direction:column;gap:40px;margin-top:4px}
+.shelf-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.shelf-head h2{font-size:22px}
+.shelf-count{font-size:13px;color:var(--muted)}
+.shelf-nav{margin-left:auto;display:none}
+@media(min-width:900px){.shelf-nav{display:flex}}
+.shelf-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+@media(min-width:760px){.shelf-track{margin:0 -24px;padding:4px 24px 14px}}
+.shelf-track::-webkit-scrollbar{display:none}
+.banner{position:relative;flex:0 0 72%;max-width:320px;scroll-snap-align:start;background:linear-gradient(170deg,var(--panel-3),var(--panel) 55%);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--card-shadow);transition:transform .25s var(--ease),border-color .25s}
+@media(min-width:760px){.banner{flex-basis:280px}}
+.banner:hover{transform:translateY(-3px);border-color:var(--line-2)}
+.banner-link{display:block;padding:12px 12px 16px}
+.banner-link .gpu-img{margin:0 0 14px}
+.banner-yr{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.banner h3{font-size:20px;margin-top:6px}
+.banner p{font-size:13px;color:var(--muted);margin-top:4px}
+.banner .star{top:22px;right:22px;width:34px;height:34px}
+.banner .star svg{width:16px;height:16px}
+.grid .banner{flex:none;max-width:none;scroll-snap-align:none}
+@media(max-width:599px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .banner h3{font-size:15px}
+  .banner p{font-size:12px}
+  .banner-link{padding:8px 8px 12px}
+  .banner-link .gpu-img{margin-bottom:10px}
+  .banner .star{top:14px;right:14px;width:30px;height:30px}
+  .banner .star svg{width:14px;height:14px}
+}
+
+/* comparação: cartões das placas */
+.cmp-page .page-head{margin-bottom:22px}
+.page-sub{margin-top:8px;max-width:56ch}
+.slots{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
+@media(min-width:760px){.slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.slot{display:flex;flex-direction:column;text-align:left;border-radius:var(--r-xl);min-width:0}
+.slot.filled{padding:14px;background:linear-gradient(170deg,var(--panel-3),var(--panel) 55%);border:1px solid var(--line);box-shadow:var(--card-shadow)}
+.slot-top{display:grid;grid-template-columns:1fr;gap:12px}
+.slot-thumb .gpu-img{margin:0;aspect-ratio:16/9}
+.slot-txt h3{font-size:20px;margin-top:10px;overflow-wrap:anywhere}
+.slot-txt .sm{margin-top:4px}
+.slot-foot{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
+.slot-foot .card-btn{height:42px}
+.slot-foot .remove{height:42px;padding:0 14px;border-radius:999px;background:transparent;border:1px solid var(--line-2);color:var(--muted);font-size:13px;font-weight:600}
+.slot-foot .remove:hover{color:#f87171;border-color:#f87171}
+.slot.empty{min-height:150px;border:1px dashed var(--line-2);background:transparent;color:var(--muted);align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;transition:border-color .2s,color .2s}
+.slot.empty:hover{border-color:var(--fg);color:var(--fg)}
+.slot.empty:disabled{opacity:.45;cursor:default}
+.slot.empty .plus{font-size:30px;line-height:1;font-weight:300}
+.picker{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-xl);padding:18px;margin-bottom:16px;box-shadow:var(--card-shadow)}
+.picker-head{display:flex;gap:8px;align-items:center}
+.picker-head .search{flex:1}
+.picker-hint{font-size:13px;color:var(--muted);margin-top:10px}
+.pick-list{list-style:none;margin:12px 0 0;padding:0;max-height:380px;overflow:auto;display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:760px){.pick-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pick-item{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:var(--r-s);background:var(--panel-2);border:1px solid var(--line);color:var(--fg);transition:border-color .2s}
+.pick-item:hover{border-color:var(--fg)}
+.pi-name{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi-meta{font-size:12.5px;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.pick-empty{padding:16px;color:var(--muted);text-align:center;font-size:14px;grid-column:1/-1}
+.cmp-empty{margin-bottom:16px}
+
+@media(max-width:759px){
+  .slot.filled .slot-top{grid-template-columns:116px minmax(0,1fr);align-items:center;gap:14px}
+  .slot-thumb .gpu-img{aspect-ratio:4/3;border-radius:var(--r)}
+  .slot-txt h3{font-size:16px;margin-top:6px}
+  .slot-txt .sm{font-size:12px}
+  .slot.empty{min-height:62px;flex-direction:row}
+  .slot.empty .plus{font-size:22px}
+  .slot-foot{margin-top:12px}
+  .picker{padding:14px}
+  .page-sub{font-size:14px}
+}
+
+/* comparação no PC: veredito em duas colunas */
+@media(min-width:960px){
+  .verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;row-gap:6px;align-items:center;padding:30px 34px}
+  .verdict h2{font-size:46px}
+  .verdict .vd-bars{grid-column:2;grid-row:1 / span 4;margin-top:0}
+  .vd-bars{gap:16px}
+  .cmp-desk table{font-size:15px}
+  .cmp-desk thead th{padding:22px 22px}
+  .cmp-desk td,.cmp-desk th{padding:15px 22px}
+  .cmp-desk thead th a{font-size:19px}
+  .cmp-desk tbody th{min-width:170px}
+  .cmp-page .page-head h1{font-size:52px}
+}
+
+/* ===== sugestões de busca ===== */
+.search{position:relative}
+.suggest{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:70}
+.suggest[hidden]{display:none}
+.sg-head{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 8px 8px;margin:0}
+.sg-terms{display:flex;flex-wrap:wrap;gap:8px;padding:0 4px 6px}
+.sg-term{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel-2);font-size:14px;font-weight:600;color:var(--fg)}
+.sg-term:hover{border-color:var(--fg)}
+.sg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sg-item{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;border-radius:12px;text-align:left;background:transparent;border:0;color:var(--fg)}
+.sg-item:hover,.sg-item.active{background:var(--panel-3)}
+.sg-name{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sg-meta{font-size:12.5px;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.sg-empty{padding:10px 8px;color:var(--muted);font-size:14px}
+.sg-all{width:100%;margin-top:8px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:transparent;font-weight:600;font-size:14px;color:var(--fg)}
+.sg-all:hover{border-color:var(--fg)}
+.sc-flag{display:inline-flex;align-self:flex-start;margin-bottom:12px;padding:4px 11px;border-radius:999px;background:var(--grad);color:var(--accent-ink);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+
+/* ===== painel Resultados ===== */
+.sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:60}
+.sheet{position:fixed;z-index:61;inset:0;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 16px 16px;border-bottom:1px solid var(--line)}
+.sheet-head h2{font-size:30px;margin-top:6px}
+.sheet-q{font-size:13px;color:var(--muted);margin-top:6px}
+.sheet-x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel);color:var(--fg);display:grid;place-items:center;flex-shrink:0}
+.sheet-x:hover{border-color:var(--fg)}
+.sheet-x svg{width:18px;height:18px}
+.sheet-body{flex:1;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.sheet .grid{margin-top:0}
+body.sheet-open{overflow:hidden}
+@media(min-width:760px){
+  .sheet{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1120px,calc(100% - 64px));height:min(88vh,920px);border-radius:var(--r-xl);border:1px solid var(--line-2);box-shadow:var(--shadow)}
+  .sheet-head{padding:26px 30px 20px}
+  .sheet-body{padding:26px 30px}
+}
+
+/* ===== bandeja de comparação ===== */
+.tray{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:35}
+.tray[hidden]{display:none}
+.tray-in{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:22px;background:var(--glass);border:1px solid var(--line-2);box-shadow:0 18px 40px -18px rgba(0,0,0,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tray-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.tray-count{flex-shrink:0;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:13px;background:var(--fg);color:var(--bg);border-radius:999px;padding:4px 10px}
+.tray-list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.tray-list::-webkit-scrollbar{display:none}
+.tray-chip{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;max-width:180px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:999px;padding:4px 4px 4px 12px;font-size:13px;font-weight:600}
+.tray-chip>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tray-x{width:26px;height:26px;flex-shrink:0;border-radius:50%;border:0;background:var(--panel-3);color:var(--muted);font-size:16px;line-height:1;display:grid;place-items:center}
+.tray-x:hover{color:#f87171}
+.tray-go{flex-shrink:0;height:46px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;background:var(--grad);color:var(--accent-ink);font-weight:700;font-size:14px;box-shadow:var(--glow)}
+.tray-go:hover{filter:brightness(1.06)}
+@media(min-width:960px){
+  .tray{left:50%;right:auto;transform:translateX(-50%);bottom:24px;width:min(760px,calc(100% - 48px))}
+}
+
+/* ===== sugestões no estilo da lista de comparação ===== */
+.suggest{padding:10px;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r-xl);box-shadow:var(--shadow)}
+.suggest .pick-list,.suggest .pick-list.sg-list{margin:0;max-height:none;overflow:visible;display:flex;flex-direction:column;gap:6px;grid-template-columns:none}
+.suggest .pick-item.active{border-color:var(--fg);background:var(--panel-3)}
+.sg-empty{padding:12px 10px;color:var(--muted);font-size:14px}
+.sg-all{width:100%;margin-top:8px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:transparent;font-weight:600;font-size:14px;color:var(--fg)}
+.sg-all:hover{border-color:var(--fg)}
+
+/* ===== pop-up: filtros e adicionar placa ===== */
+.sheet-foot{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.sheet-foot .btn{height:48px;width:100%}
+.fx-group{padding:18px 0;border-bottom:1px solid var(--line)}
+.fx-group:first-child{padding-top:4px}
+.fx-group:last-child{border-bottom:0}
+.fx-group h3{font:700 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 12px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip-row .pill{min-height:40px;font-size:14px;padding:0 16px}
+.fx-select{width:100%;height:48px;border-radius:var(--r-s);border:1px solid var(--line-2);background:var(--panel);padding:0 14px;font-size:15px;color:var(--fg);-webkit-appearance:none;appearance:none}
+.fx-select:focus{outline:none;border-color:var(--fg)}
+.search-big{display:flex;position:relative;margin-bottom:4px}
+.search-big input{width:100%;height:50px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);padding:0 16px 0 46px;font-size:16px;outline:none}
+.search-big input:focus{border-color:var(--fg);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+.search-big svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--muted);width:18px;height:18px;pointer-events:none}
+.pick-list-modal{max-height:none;overflow:visible;margin-top:14px;grid-template-columns:1fr}
+@media(min-width:760px){.pick-list-modal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){.sheet-foot{padding:18px 30px}.fx-group{padding:22px 0}}
+
+/* ===== resultados e salvos em linhas ===== */
+.results-list{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.row-card{position:relative;background:linear-gradient(170deg,var(--panel-3),var(--panel) 60%);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--card-shadow);transition:border-color .2s,transform .2s var(--ease)}
+.row-card:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.row-link{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center;padding:12px 56px 12px 12px;min-width:0}
+.row-thumb .gpu-img{margin:0;aspect-ratio:4/3;border-radius:var(--r)}
+.row-body{min-width:0}
+.row-body h3{font-size:19px;margin-top:6px;overflow-wrap:anywhere;line-height:1.15}
+.row-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.row-specs{display:none}
+.row-card .star{top:50%;right:14px;transform:translateY(-50%)}
+.row-card .star:hover{transform:translateY(-50%) scale(1.06)}
+.saved-empty{text-align:center;padding:40px 20px}
+.saved-empty p{color:var(--muted)}
+@media(min-width:760px){
+  .row-link{grid-template-columns:240px minmax(0,1fr);gap:24px;padding:16px 72px 16px 16px}
+  .row-body h3{font-size:24px}
+  .row-sub{font-size:14px}
+  .row-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  .row-specs>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-s);padding:9px 12px;min-width:0}
+  .row-specs dt{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+  .row-specs dd{margin:3px 0 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .row-card .star{right:20px;width:42px;height:42px}
+}
+@media(min-width:960px){
+  .row-link{grid-template-columns:300px minmax(0,1fr)}
+  .row-body h3{font-size:26px}
+}
+/* sugestões: visíveis por inteiro no celular */
+.suggest{overflow:visible}
+
+/* ===== sugestões no celular: nome inteiro, dados abaixo ===== */
+.suggest{padding:6px;border-radius:20px}
+.suggest .pick-list.sg-list{gap:4px}
+.suggest .pick-item{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:11px 14px;min-height:0;border-radius:14px}
+.suggest .pi-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;font-size:15px;line-height:1.25;max-width:100%}
+.suggest .pi-meta{white-space:normal;font-size:12px}
+@media(max-width:759px){
+  .suggest{left:-4px;right:-4px}
+  .suggest .pick-item{padding:10px 12px}
+}
+
+/* ===== sugestões ocupam a largura da tela no celular ===== */
+@media(max-width:759px){
+  .site-header .search{position:static}
+  .site-header .suggest{top:100%;left:12px;right:12px;margin-top:6px;max-height:none}
+}
+
+/* ===== lupa alinhada no celular ===== */
+.search-field{position:relative;width:100%}
+.search-field svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--fg);opacity:.75;pointer-events:none}
+.search-field input{padding-left:44px}
+@media(max-width:759px){
+  .search-field svg{width:19px;height:19px;left:16px}
+}
+
+/* ===== pop-ups funcionam no PC: a área de conteúdo rola dentro do pop-up ===== */
+.sheet{min-height:0}
+.sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.sheet-head,.sheet-foot{flex-shrink:0}
+@media(min-width:760px){
+  .sheet{width:min(760px,calc(100% - 64px));height:auto;max-height:min(86vh,920px)}
+  .sheet-body{max-height:calc(min(86vh,920px) - 180px)}
+}
+
+/* ===== comparação: desempenho placa a placa ===== */
+.pp-wrap{margin-bottom:16px}
+.pp-title{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:4px 2px 10px}
+.pp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.pp{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-xl);padding:16px 18px;box-shadow:var(--card-shadow)}
+.pp-names{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:12.5px;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+.pp-x{color:var(--accent);font-weight:700}
+.pp-main{margin-top:10px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.pp-win{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.pp-times{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.pp-sub{margin-top:6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.vd-txt strong{color:var(--fg)}
+.pp-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:12px}
+.pp-pct{font:700 34px/1 "Space Grotesk",sans-serif;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pp-lbl{font-size:15px;font-weight:600;color:var(--fg)}
+.pp-big .pp-times{margin-left:0}
+.pp-bars{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.pp-bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;font-size:12.5px}
+.pp-bn{font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.pp-bar.win .pp-bn{color:var(--fg)}
+.pp-bi{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp-bt{height:26px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);overflow:hidden}
+.pp-bf{height:100%;border-radius:999px;background:var(--line-2);display:flex;align-items:center;justify-content:flex-end;min-width:6px;transition:width .5s var(--ease,ease)}
+.pp-bar.win .pp-bf{background:var(--accent)}
+.pp-bf span{padding:0 12px;font-size:12.5px;font-weight:700;color:var(--bg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pp-slow{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(min-width:760px){.pp-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
 </style>
 </head>
 <body>
@@ -495,6 +803,8 @@ body{background:var(--bg)}
 
 <main id="main"></main>
 <nav class="tabbar" id="tabbar" aria-label="Navegação"></nav>
+<div class="tray" id="tray" hidden></div>
+<div id="sheet-root" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -505,6 +815,43 @@ const DATA = {"gpus": [{"id": "nv1", "name": "NV1 / Diamond Edge 3D", "year": 19
 const GPUS = DATA.gpus, SERIES = DATA.series;
 const GPU_BY_ID = new Map(GPUS.map(g => [g.id, g]));
 const SERIES_BY_ID = new Map(SERIES.map(s => [s.id, s]));
+
+/* ---------- desempenho: índice por placa (RTX 4090 = 100), vindo de comparacao_placas.json ---------- */
+const PERF = {"a100-80":36,"a40":50,"fx-5200":0.01,"fx-5200-ultra":0.015,"fx-5500":0.015,"fx-5600":0.025,"fx-5600-ultra":0.032,"fx-5700":0.03,"fx-5700-le":0.025,"fx-5700-ultra":0.04,"fx-5800":0.045,"fx-5800-ultra":0.055,"fx-5900":0.055,"fx-5900-ultra":0.065,"fx-5900-xt":0.055,"fx-5950-ultra":0.07,"g210":0.15,"gf-6200":0.03,"gf-6200-tc":0.025,"gf-6600":0.075,"gf-6600-gt":0.14,"gf-6600-le":0.065,"gf-6800":0.13,"gf-6800-gs":0.16,"gf-6800-gt":0.18,"gf-6800-le":0.1,"gf-6800-ultra":0.2,"gf-7100-gs":0.03,"gf-7300-gs":0.04,"gf-7300-gt":0.1,"gf-7600-gs":0.14,"gf-7600-gt":0.23,"gf-7800-gs":0.25,"gf-7800-gt":0.28,"gf-7800-gtx":0.33,"gf-7800-gtx-512":0.37,"gf-7900-gs":0.33,"gf-7900-gt":0.38,"gf-7900-gtx":0.45,"gf-7950-gt":0.43,"gf-7950-gx2":0.7,"gf-8400-gs":0.08,"gf-8500-gt":0.15,"gf-8600-gt":0.33,"gf-8600-gts":0.4,"gf-8600m-gt":0.22,"gf-8800-gs":0.65,"gf-8800-gt":0.9,"gf-8800-gts-320":0.78,"gf-8800-gts-512":1,"gf-8800-gts-640":0.8,"gf-8800-gtx":0.95,"gf-8800-ultra":1.05,"gf-9400-gt":0.15,"gf-9500-gt":0.25,"gf-9600-gso":0.7,"gf-9600-gt":0.75,"gf-9800-gt":0.8,"gf-9800-gtx":1.05,"gf-9800-gtx-plus":1.15,"gf-9800-gx2":2,"gf2-go":0.004,"gf2-gts":0.0075,"gf2-mx":0.0035,"gf2-mx200":0.002,"gf2-mx400":0.0045,"gf2-pro":0.0085,"gf2-ti":0.011,"gf2-ultra":0.01,"gf256-ddr":0.006,"gf256-sdr":0.005,"gf3":0.019,"gf3-ti200":0.017,"gf3-ti500":0.022,"gf4-mx420":0.008,"gf4-mx440":0.011,"gf4-mx440-8x":0.012,"gf4-mx460":0.016,"gf4-ti4200":0.027,"gf4-ti4200-8x":0.028,"gf4-ti4400":0.033,"gf4-ti4600":0.038,"gf4-ti4800":0.04,"gt-1030":2.5,"gt-1030-ddr4":1.3,"gt-220":0.35,"gt-240":0.7,"gt-430":0.7,"gt-520":0.5,"gt-640":1.6,"gt-710":0.6,"gt-730":1,"gt-740":2,"gts-250":1.2,"gts-450":1.4,"gtx-1050":5,"gtx-1050-3":5.3,"gtx-1050-ti":6.2,"gtx-1060-3":10.5,"gtx-1060-6":11.5,"gtx-1070":17.5,"gtx-1070-ti":21,"gtx-1080":22,"gtx-1080-mobile":20,"gtx-1080-ti":27,"gtx-1630":6.5,"gtx-1650":9,"gtx-1650-g6":10,"gtx-1650-super":13,"gtx-1660":14.5,"gtx-1660-super":16,"gtx-1660-ti":16.5,"gtx-260":1.6,"gtx-260-216":1.8,"gtx-275":2.2,"gtx-280":2.1,"gtx-285":2.3,"gtx-295":3.6,"gtx-460-1gb":2.6,"gtx-460-768":2.3,"gtx-465":3,"gtx-470":3.5,"gtx-480":4.4,"gtx-550-ti":1.7,"gtx-560":2.7,"gtx-560-ti":3,"gtx-570":4.2,"gtx-580":5,"gtx-590":6,"gtx-650":2.1,"gtx-650-ti":2.8,"gtx-650-ti-boost":4.2,"gtx-660":4,"gtx-660-ti":5.2,"gtx-670":6.2,"gtx-680":6.8,"gtx-680m":4.5,"gtx-690":9,"gtx-750":3.2,"gtx-750-ti":3.6,"gtx-760":5.2,"gtx-770":6.8,"gtx-780":8.5,"gtx-780-ti":10.5,"gtx-780m":5.5,"gtx-950":5.2,"gtx-960":6.5,"gtx-970":11.5,"gtx-980":14,"gtx-980-ti":19,"gtx-980m":9,"h100":75,"h200":75,"l40s":88,"nv1":0.0002,"quadro-fx-5800":2,"quadro-gv100":36,"quadro-k6000":9,"quadro-m6000":17.5,"quadro-p6000":28,"quadro-rtx-8000":40,"riva-128":0.0008,"riva-128zx":0.001,"riva-tnt":0.0018,"riva-tnt2":0.0028,"riva-tnt2-m64":0.0018,"riva-tnt2-pro":0.0032,"riva-tnt2-ultra":0.0035,"rtx-2060":21,"rtx-2060-12":23,"rtx-2060-super":26,"rtx-2070":27,"rtx-2070-super":31,"rtx-2080":32,"rtx-2080-mobile":29,"rtx-2080-super":34,"rtx-2080-ti":40,"rtx-3050":19,"rtx-3050-6":15,"rtx-3060-12":26,"rtx-3060-8":23,"rtx-3060-ti":36,"rtx-3060-ti-g6x":38,"rtx-3070":40,"rtx-3070-ti":43,"rtx-3080":52,"rtx-3080-12":56,"rtx-3080-mobile":38,"rtx-3080-ti":56,"rtx-3090":57,"rtx-3090-ti":62,"rtx-4060":29,"rtx-4060-ti":35,"rtx-4060-ti-16":36,"rtx-4070":46,"rtx-4070-super":55,"rtx-4070-ti":60,"rtx-4070-ti-super":66,"rtx-4080":76,"rtx-4080-super":78,"rtx-4090":100,"rtx-4090-mobile":66,"rtx-5050":26,"rtx-5060":35,"rtx-5060-ti":40,"rtx-5060-ti-16":42,"rtx-5070":55,"rtx-5070-ti":70,"rtx-5080":85,"rtx-5090":135,"rtx-5090-mobile":80,"rtx-5090d":133,"rtx-6000-ada":94,"rtx-a6000":52,"tesla-c1060":1.9,"tesla-p100":20,"tesla-t4":14,"titan":9,"titan-black":10,"titan-rtx":42,"titan-v":36,"titan-x-maxwell":18,"titan-x-pascal":26,"titan-xp":29,"titan-z":12,"v100":34,"vanta":0.0014};
+const PERF_OVR = {"gf-8800-gtx|gtx-260":{"s":40.62},"gf-8800-gtx|gt-640":{"s":40.62},"gf-8800-gts-320|gtx-750":{"s":75.63},"gtx-750|tesla-c1060":{"s":40.62}};
+const PERF_META = {"metodo": "Cada placa recebe um índice de desempenho gráfico relativo (RTX 4090 = 100), estimado a partir de benchmarks de jogos/raster conhecidos. Placas de datacenter/workstation (Tesla, A100, H100, H200, L40S, A40, Quadro, RTX A/Ada) usam equivalente aproximado por arquitetura e FP32.", "aviso": "Valores aproximados/estimados, não medições oficiais. Entre gerações muito distantes, a comparação é só de ordem de grandeza (APIs e jogos diferentes). Placas de notebook, dual-GPU (GX2, GTX 590/690/295, Titan Z) e de datacenter têm maior margem de erro."};
+/* ---------- desempenho relativo (comparacao_placas.json) ---------- */
+/* arredonda para 2 casas; no meio exato (ex.: 40,625) vai para o par, como o JSON */
+function r2(x){
+  const m = x.toFixed(30).match(/^(\d+)\.(\d\d)5(0*)$/);
+  if (!m) return Number(x.toFixed(2));
+  const cents = Number(m[1] + m[2]);
+  return (cents % 2 === 0 ? cents : cents + 1) / 100;
+}
+const PERF_KEY = (a, b) => [a, b].sort().join("|");
+const perfOf = g => PERF[g.id] ?? null;
+/* compara duas placas: mesmos números do JSON (vantagem, % mais lenta, vezes) */
+function perfPair(g1, g2){
+  const a = perfOf(g1), b = perfOf(g2);
+  if (a == null || b == null) return null;
+  if (a === b) return {tie:true, g1, g2, adv:0, slow:0, times:1, idx:a};
+  const [best, worst, hi, lo] = a > b ? [g1, g2, a, b] : [g2, g1, b, a];
+  const o = PERF_OVR[PERF_KEY(g1.id, g2.id)] || {};
+  return {
+    tie:false, g1, g2, best, worst, hi, lo,
+    adv: o.a ?? r2((hi / lo - 1) * 100),
+    slow: o.s ?? r2((1 - lo / hi) * 100),
+    times: o.x ?? r2(hi / lo)
+  };
+}
+
+const PCT = new Intl.NumberFormat("pt-BR",{maximumFractionDigits:2});
+const timesFmt = x => `${PCT.format(x)}×`;
+const perfFmt = g => {
+  const v = PERF[g.id];
+  if (v == null) return "—";
+  return new Intl.NumberFormat("pt-BR",{maximumFractionDigits: v < 1 ? 4 : 2}).format(v);
+};
 const SEG = {desktop:"Desktop",titan:"Titan",notebook:"Notebook",workstation:"Workstation",accelerator:"Acelerador"};
 const SEGMENTS = Object.keys(SEG);
 const DECADES = [["all","Todos os anos"],["1990","1995–1999"],["2000","2000–2009"],["2010","2010–2019"],["2020","2020–2025"]];
@@ -603,7 +950,7 @@ const ICON = {
   back:`<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`,
 };
 const PAGES = [
-  {key:"home", to:"#/", label:"Arquivo", short:"Arquivo", icon:ICON.library},
+  {key:"home", to:"#/", label:"Início", short:"Início", icon:ICON.library},
   {key:"linha", to:"#/linha", label:"Linha do tempo", short:"Linha", icon:ICON.timeline},
   {key:"comparar", to:"#/comparar", label:"Comparar", short:"Comparar", icon:ICON.compare},
   {key:"salvos", to:"#/salvos", label:"Salvos", short:"Salvos", icon:ICON.bookmark},
@@ -715,45 +1062,274 @@ function updateFilterBtn(){
   b.innerHTML = `${ICON.sliders}<span>Filtros</span>${n ? `<span class="count">${n}</span>` : ""}`;
 }
 function renderFilters(){
-  const n = activeFilters();
-  document.getElementById("chips").innerHTML = `
-    <div class="fhead">
-      <h4>Filtrar placas</h4>
-      ${n ? `<button type="button" class="link-btn" data-act="reset-filters">Limpar tudo</button>` : `<span class="muted" style="font-size:13px">Nenhum ativo</span>`}
-    </div>
-    <div class="fgroup">
-      <h5>Década</h5>
-      <div class="pills pills-scroll">${DECADES.map(([id,l]) =>
-        `<button type="button" class="pill solid" data-decade="${id}" aria-pressed="${hs.decade===id}">${l}</button>`).join("")}</div>
-    </div>
-    <div class="fgroup">
-      <h5>Segmento</h5>
-      <div class="pills">${SEGMENTS.map(s =>
-        `<button type="button" class="pill" data-seg="${s}" aria-pressed="${hs.segments.includes(s)}">${SEG[s]}</button>`).join("")}</div>
-    </div>
-    <div class="fgroup">
-      <h5>Recursos</h5>
-      <div class="pills"><button type="button" class="pill" data-rt="1" aria-pressed="${hs.rt}">Com ray tracing</button></div>
-    </div>`;
   updateFilterBtn();
+  if (currentModal === "filters") renderFilterModal();
+}
+/* ordem aleatória, mas fixa durante a visita (muda ao recarregar a página) */
+const SEED = Math.random().toString(36).slice(2);
+function seeded(id){
+  let h = 0; const s = SEED + id;
+  for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
+  return h;
+}
+const randomOrder = list => [...list].sort((a, b) => seeded(a.id) - seeded(b.id));
+const isSearching = () => hs.q.trim() !== "" || activeFilters() > 0;
+const CHEV_L = `<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>`;
+const CHEV_R = `<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>`;
+
+function rowCard(g){
+  const saved = store.favorites.includes(g.id);
+  return `<article class="row-card">
+    <a class="row-link" href="#/placa/${g.id}">
+      <div class="row-thumb">${gpuImg(g)}</div>
+      <div class="row-body">
+        <span class="banner-yr">${g.year} · ${SEG[g.segment]}</span>
+        <h3>${esc(g.name)}</h3>
+        <p class="row-sub">${esc(g.chip)} · ${esc(seriesOf(g)?.label ?? g.arch)}</p>
+        <dl class="row-specs">
+          <div><dt>Memória</dt><dd>${vram(g.vram)} ${esc(g.mem)}</dd></div>
+          <div><dt>Clock</dt><dd>${clocks(g)}</dd></div>
+          <div><dt>Banda</dt><dd>${bwFmt(g.bw)}</dd></div>
+        </dl>
+      </div>
+    </a>
+    <button type="button" class="star ${saved ? 'on' : ''}" data-act="fav" data-id="${g.id}" aria-pressed="${saved}"
+      aria-label="${saved ? 'Remover dos salvos' : 'Salvar'}: ${esc(g.name)}" title="${saved ? 'Remover dos salvos' : 'Salvar'}">${STAR_ICON}</button>
+  </article>`;
+}
+function bannerCard(g){
+  const saved = store.favorites.includes(g.id);
+  return `<article class="banner">
+    <button type="button" class="star ${saved ? 'on' : ''}" data-act="fav" data-id="${g.id}" aria-pressed="${saved}"
+      aria-label="${saved ? 'Remover dos salvos' : 'Salvar'}: ${esc(g.name)}" title="${saved ? 'Remover dos salvos' : 'Salvar'}">${STAR_ICON}</button>
+    <a class="banner-link" href="#/placa/${g.id}">
+      ${gpuImg(g)}
+      <span class="banner-yr">${g.year} · ${SEG[g.segment]}</span>
+      <h3>${esc(g.name)}</h3>
+      <p>${esc(g.chip)} · ${esc(seriesOf(g)?.label ?? g.arch)}</p>
+    </a>
+  </article>`;
+}
+function shelves(){
+  const groups = [
+    {title: "Marcos da história", list: GPUS.filter(g => g.landmark)},
+    {title: "Anos 1990", list: GPUS.filter(g => g.year < 2000)},
+    {title: "Anos 2000", list: GPUS.filter(g => g.year >= 2000 && g.year < 2010)},
+    {title: "Anos 2010", list: GPUS.filter(g => g.year >= 2010 && g.year < 2020)},
+    {title: "Anos 2020", list: GPUS.filter(g => g.year >= 2020)},
+  ];
+  return groups.filter(x => x.list.length).map(x => `
+    <section class="shelf">
+      <div class="shelf-head">
+        <h2>${x.title}</h2>
+        <span class="shelf-count">${fmt(x.list.length)} placas</span>
+        <div class="shelf-nav">
+          <button type="button" class="sc-arrow" data-scroll="-1" aria-label="Rolar para a esquerda">${CHEV_L}</button>
+          <button type="button" class="sc-arrow" data-scroll="1" aria-label="Rolar para a direita">${CHEV_R}</button>
+        </div>
+      </div>
+      <div class="shelf-track">${randomOrder(x.list).slice(0, 18).map(bannerCard).join("")}</div>
+    </section>`).join("");
 }
 function renderResults(){
-  const list = filtered();
-  document.getElementById("resultline").innerHTML =
-    `<span><b>${fmt(list.length)}</b> ${list.length === 1 ? "placa" : "placas"}</span>`;
-  document.getElementById("results").innerHTML = list.length
-    ? list.map(card).join("")
-    : `<div class="empty">Nenhuma placa com esses filtros. Abra outra geração ou limpe a busca.</div>`;
+  const res = document.getElementById("results"), line = document.getElementById("resultline");
+  if (!res || !line) return;
+  if (isSearching()){
+    const list = filtered();
+    line.hidden = false;
+    line.innerHTML = `<span><b>${fmt(list.length)}</b> ${list.length === 1 ? "placa" : "placas"}</span>
+      <button type="button" class="link-btn" data-act="reset-filters">Limpar busca e filtros</button>`;
+    res.className = "results-list";
+    res.innerHTML = list.length
+      ? list.map(rowCard).join("")
+      : `<div class="empty">Nenhuma placa com esses filtros. Tente outra busca ou limpe os filtros.</div>`;
+  } else {
+    line.hidden = true; line.innerHTML = "";
+    res.className = "shelves";
+    res.innerHTML = shelves();
+  }
   updateFilterBtn();
 }
+
+/* ---------- sugestões da busca ---------- */
+const SUGGEST_TERMS = ["RTX 5090", "RTX 4090", "RTX 3090", "GTX 1080 Ti", "Titan", "Blackwell"];
+let sugIdx = -1;
+const STAR_X = `<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+function matchesSorted(q){
+  const nq = norm(q);
+  const rank = g => { const n = norm(g.name); return n.startsWith(nq) ? 0 : n.includes(nq) ? 1 : 2; };
+  return GPUS.filter(g => norm([g.name, g.chip, g.arch, g.mem, g.iface, String(g.year), g.note ?? ""].join(" ")).includes(nq))
+    .sort((a, b) => rank(a) - rank(b) || b.year - a.year);
+}
+function suggestHTML(){
+  const top = matchesSorted(hs.q.trim()).slice(0, 6);
+  return top.length
+    ? `<ul class="pick-list sg-list">${top.map((g, i) => `<li><button type="button" class="pick-item ${i === sugIdx ? 'active' : ''}" data-go="${g.id}">
+        <span class="pi-name">${esc(shortName(g))}</span><span class="pi-meta">${g.year} · ${esc(g.chip)}</span></button></li>`).join("")}</ul>`
+    : `<p class="sg-empty">Nenhuma placa encontrada.</p>`;
+}
+function renderSuggest(){
+  const el = document.getElementById("suggest");
+  const input = document.getElementById("q");
+  if (!el) return;
+  if (!hs.q.trim()){ el.hidden = true; el.innerHTML = ""; if (input) input.setAttribute("aria-expanded", "false"); return; }
+  el.innerHTML = suggestHTML();
+  el.hidden = false;
+  if (input) input.setAttribute("aria-expanded", "true");
+}
+function hideSuggest(){
+  const el = document.getElementById("suggest");
+  const input = document.getElementById("q");
+  if (el) el.hidden = true;
+  if (input) input.setAttribute("aria-expanded", "false");
+  sugIdx = -1;
+}
+
+/* ---------- pop-up (resultados, filtros e adicionar placa) ---------- */
+let currentModal = null; // "results" | "filters" | "picker"
+const sheetIsOpen = () => { const r = document.getElementById("sheet-root"); return !!r && !r.hidden; };
+function paintSheet({eyebrow, title, sub = "", body, foot = ""}){
+  const root = document.getElementById("sheet-root");
+  root.innerHTML = `
+    <div class="sheet-backdrop" data-act="sheet-close"></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <header class="sheet-head">
+        <div>
+          <p class="eyebrow">${eyebrow}</p>
+          <h2 id="sheet-title">${title}</h2>
+          ${sub ? `<p class="sheet-q">${sub}</p>` : ""}
+        </div>
+        <button type="button" class="sheet-x" data-act="sheet-close" aria-label="Fechar">${STAR_X}</button>
+      </header>
+      <div class="sheet-body">${body}</div>
+      ${foot ? `<footer class="sheet-foot">${foot}</footer>` : ""}
+    </section>`;
+  root.hidden = false;
+  document.body.classList.add("sheet-open");
+}
+function renderSheet(){
+  const q = hs.q.trim();
+  const list = matchesSorted(q);
+  paintSheet({
+    eyebrow: "Busca", title: "Resultados:",
+    sub: `“${esc(q)}” · ${fmt(list.length)} ${list.length === 1 ? "placa" : "placas"}`,
+    body: list.length ? `<div class="grid">${list.map(bannerCard).join("")}</div>`
+      : `<div class="empty">Nenhuma placa encontrada para essa busca.</div>`,
+  });
+  currentModal = "results";
+}
+function openResults(){ hideSuggest(); renderSheet(); }
+
+function filterBodyHTML(){
+  return `
+    <div class="fx-group">
+      <h3>Década</h3>
+      <div class="chip-row">${DECADES.map(([id, l]) =>
+        `<button type="button" class="pill solid" data-decade="${id}" aria-pressed="${hs.decade === id}">${l}</button>`).join("")}</div>
+    </div>
+    <div class="fx-group">
+      <h3>Segmento</h3>
+      <div class="chip-row">${SEGMENTS.map(s =>
+        `<button type="button" class="pill" data-seg="${s}" aria-pressed="${hs.segments.includes(s)}">${SEG[s]}</button>`).join("")}</div>
+    </div>
+    <div class="fx-group">
+      <h3>Recursos</h3>
+      <div class="chip-row"><button type="button" class="pill" data-rt="1" aria-pressed="${hs.rt}">Com ray tracing</button></div>
+    </div>
+    <div class="fx-group">
+      <h3>Geração</h3>
+      <select class="fx-select" id="fseries">
+        <option value="all">Todas as gerações</option>
+        ${SERIES.map(s => `<option value="${s.id}" ${hs.series === s.id ? 'selected' : ''}>${esc(s.label)} · ${esc(s.years)}</option>`).join("")}
+      </select>
+    </div>
+    <div class="fx-group">
+      <h3>Ordenar por</h3>
+      <select class="fx-select" id="fsort">
+        ${SORTS.map(([v, l]) => `<option value="${v}" ${hs.sort === v ? 'selected' : ''}>${l}</option>`).join("")}
+      </select>
+    </div>`;
+}
+function renderFilterModal(){
+  const old = document.querySelector("#sheet-root .sheet-body");
+  const keep = old ? old.scrollTop : 0;
+  const n = filtered().length, a = activeFilters();
+  paintSheet({
+    eyebrow: "Filtrar", title: "Filtros",
+    sub: a ? `${a} ${a === 1 ? "filtro ativo" : "filtros ativos"}` : "Nenhum filtro ativo",
+    body: filterBodyHTML(),
+    foot: `<button type="button" class="btn" data-act="reset-filters">Limpar tudo</button>
+      <button type="button" class="btn solid" data-act="sheet-close">Ver ${fmt(n)} ${n === 1 ? "placa" : "placas"}</button>`,
+  });
+  currentModal = "filters";
+  const body = document.querySelector("#sheet-root .sheet-body");
+  if (body) body.scrollTop = keep;
+}
+function openFilterModal(){ renderFilterModal(); }
+
+function renderPickerModal(){
+  const left = 3 - store.compare.length;
+  paintSheet({
+    eyebrow: "Comparar", title: "Adicionar placa",
+    sub: `Você ainda pode adicionar ${left} ${left === 1 ? "placa" : "placas"}.`,
+    body: `
+      <label class="search search-big">
+        <span class="sr">Buscar placa para comparar</span>
+        ${ICON.search}
+        <input id="cmp-q" type="search" value="${esc(cmpPick.q)}" placeholder="Buscar" autocomplete="off">
+      </label>
+      <ul class="pick-list pick-list-modal" id="pick-list"></ul>`,
+  });
+  currentModal = "picker";
+  renderPickList();
+  const q = document.getElementById("cmp-q"); if (q) q.focus();
+}
+function openPicker(){ cmpPick.open = true; cmpPick.q = ""; renderPickerModal(); }
+function repaintModal(){
+  if (currentModal === "results") renderSheet();
+  else if (currentModal === "filters") renderFilterModal();
+  else if (currentModal === "picker") renderPickerModal();
+}
+function closeSheet(){
+  const root = document.getElementById("sheet-root");
+  if (!root) return;
+  root.hidden = true; root.innerHTML = "";
+  document.body.classList.remove("sheet-open");
+  currentModal = null;
+  cmpPick.open = false;
+}
+
+/* ---------- bandeja de comparação (aparece em todas as abas, menos em Comparar) ---------- */
+const shortName = g => g.name.replace(/^GeForce\s+/, "");
+function renderTray(){
+  const el = document.getElementById("tray");
+  if (!el) return;
+  const gpus = store.compare.map(id => GPU_BY_ID.get(id)).filter(Boolean);
+  if (!gpus.length || currentKey() === "comparar"){ el.hidden = true; el.innerHTML = ""; return; }
+  el.hidden = false;
+  el.innerHTML = `
+    <div class="tray-in" role="region" aria-label="Placas escolhidas para comparar">
+      <div class="tray-info">
+        <span class="tray-count">${gpus.length}/3</span>
+        <div class="tray-list">${gpus.map(g => `<span class="tray-chip"><span>${esc(shortName(g))}</span>
+          <button type="button" class="tray-x" data-act="untake" data-id="${g.id}" aria-label="Tirar ${esc(g.name)} da comparação">×</button></span>`).join("")}</div>
+      </div>
+      <a class="tray-go" href="#/comparar">${gpus.length < 2 ? "Escolher mais" : "Comparar"}</a>
+    </div>`;
+}
+
 /* barra de busca: no PC fica no cabeçalho, junto da marca; no celular, fixa no topo da lista */
 function searchBarHTML(){
   return `<div class="toolbar"><div class="wrap">
-      <label class="search">
-        <span class="sr">Buscar placa</span>
-        ${ICON.search}
-        <input id="q" type="search" value="${esc(hs.q)}" placeholder="Buscar" autocomplete="off">
-      </label>
+      <div class="search" role="search">
+        <div class="search-field">
+          <span class="sr">Buscar placa</span>
+          ${ICON.search}
+          <input id="q" type="search" value="${esc(hs.q)}" placeholder="Buscar" autocomplete="off"
+            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
+        </div>
+        <div class="suggest" id="suggest" hidden></div>
+      </div>
       <button type="button" class="btn" id="toggle-filters" aria-expanded="${hs.open}" aria-controls="filters">${ICON.sliders}Filtros</button>
     </div></div>`;
 }
@@ -762,48 +1338,78 @@ function placeSearch(){
   const slot = document.getElementById("hdr-slot");
   if (slot) slot.innerHTML = searchBarHTML();
 }
-function renderHome(){
-  document.title = "TechMQX — placas NVIDIA 1995–2025";
-  const heroes = HERO_IDS.map(id => GPU_BY_ID.get(id)).filter(Boolean);
-  document.getElementById("main").innerHTML = `
-    <section class="wrap intro">
-      <p class="eyebrow">Arquivo de referência</p>
-      <h1>Trinta anos de <span class="grad">silício verde</span></h1>
-      <p class="lede">Especificações das placas NVIDIA que saíram como referência, da NV1 à RTX 5090, com Titans, marcos de notebook e as profissionais que mudaram estação e data center.</p>
-      <dl class="stats">
-        <div class="stat"><dt>Placas</dt><dd>${fmt(GPUS.length)}</dd></div>
-        <div class="stat"><dt>Gerações</dt><dd>${fmt(SERIES.length)}</dd></div>
-        <div class="stat"><dt>Arquiteturas</dt><dd>${fmt(new Set(GPUS.map(g => g.arch)).size)}</dd></div>
-        <div class="stat"><dt>Período</dt><dd>1995–2025</dd></div>
+function slideHTML(g, i){
+  return `<div class="sc-slide" role="group" aria-roledescription="slide" aria-label="Placa ${i + 1}">
+    <div class="sc-media">${gpuImg(g)}</div>
+    <div class="sc-cap">
+      ${g.id === "rtx-5090" ? '<span class="sc-flag">Destaque</span>' : ""}
+      <p class="sc-kicker">${g.year} · ${SEG[g.segment]}${g.landmark ? " · Marco" : ""}</p>
+      <h2>${esc(g.name)}</h2>
+      <p class="sc-sub">${esc(g.chip)} · ${esc(g.arch)}</p>
+      <dl class="sc-stats">
+        <div><dt>Memória</dt><dd>${vram(g.vram)} ${esc(g.mem)}</dd></div>
+        <div><dt>Clock</dt><dd>${clocks(g)}</dd></div>
+        <div><dt>Banda</dt><dd>${bwFmt(g.bw)}</dd></div>
       </dl>
-    </section>
-    <section class="browse">
-      <div id="search-host" class="search-host"></div>
+      <div class="sc-actions"><a class="btn solid" href="#/placa/${g.id}">Ver detalhes</a></div>
+    </div>
+  </div>`;
+}
+let scIdx = 0, scTimer = null, scHover = false, scStartX = 0;
+function showSlide(i){
+  const slides = document.querySelectorAll(".sc-slide");
+  if (!slides.length) return;
+  scIdx = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle("on", k === scIdx));
+  document.querySelectorAll(".sc-dot").forEach((d, k) => d.setAttribute("aria-current", k === scIdx ? "true" : "false"));
+}
+function startShowcase(){
+  clearInterval(scTimer);
+  scIdx = 0; showSlide(0);
+  const sc = document.getElementById("showcase");
+  if (!sc) return;
+  sc.addEventListener("pointerenter", () => scHover = true);
+  sc.addEventListener("pointerleave", () => scHover = false);
+  sc.addEventListener("touchstart", e => { scStartX = e.touches[0].clientX; }, {passive: true});
+  sc.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - scStartX;
+    if (Math.abs(dx) > 40) showSlide(scIdx + (dx < 0 ? 1 : -1));
+  }, {passive: true});
+  scTimer = setInterval(() => {
+    if (!scHover && document.getElementById("showcase")) showSlide(scIdx + 1);
+  }, 6500);
+}
+function renderHome(){
+  document.title = "TechMQX — Início";
+  const featured = GPU_BY_ID.get("rtx-5090");
+  const rest = randomOrder(GPUS.filter(g => g.id !== "rtx-5090")).slice(0, 7);
+  const slides = [featured, ...rest].filter(Boolean);
+  document.getElementById("main").innerHTML = `
+    <section class="showcase" id="showcase" aria-label="Placas em destaque">
       <div class="wrap">
-        <div class="filters ${hs.open ? 'open' : ''}" id="filters">
-          <div id="chips" style="display:flex;flex-direction:column;gap:12px"></div>
-          <div class="selects">
-            <label class="field">Geração
-              <select id="fseries">
-                <option value="all">Todas as gerações</option>
-                ${SERIES.map(s => `<option value="${s.id}" ${hs.series===s.id?'selected':''}>${esc(s.label)} · ${esc(s.years)}</option>`).join("")}
-              </select>
-            </label>
-            <label class="field">Ordenar por
-              <select id="fsort">
-                ${SORTS.map(([v,l]) => `<option value="${v}" ${hs.sort===v?'selected':''}>${l}</option>`).join("")}
-              </select>
-            </label>
+        <div class="sc-frame">
+          <div class="sc-track">${slides.map(slideHTML).join("")}</div>
+          <div class="sc-bar">
+            <div class="sc-dots">${slides.map((g, i) => `<button type="button" class="sc-dot" data-slide="${i}" aria-label="Ver ${esc(g.name)}"></button>`).join("")}</div>
+            <div class="sc-arrows">
+              <button type="button" class="sc-arrow" data-step="-1" aria-label="Placa anterior">${CHEV_L}</button>
+              <button type="button" class="sc-arrow" data-step="1" aria-label="Próxima placa">${CHEV_R}</button>
+            </div>
           </div>
         </div>
-        <div class="resultline" id="resultline"></div>
-        <div class="grid" id="results"></div>
+      </div>
+    </section>
+    <section class="browse">
+      <div class="wrap">
+          <div class="resultline" id="resultline" hidden></div>
+        <div id="results"></div>
         ${disclaimer()}
       </div>
     </section>`;
+  placeSearch();
   renderFilters();
   renderResults();
-  placeSearch();
+  startShowcase();
 }
 
 /* ---------- detalhe ---------- */
@@ -880,6 +1486,7 @@ function renderTimeline(){
 
 /* ---------- comparar ---------- */
 const CMP = [
+  {label:"Desempenho (RTX 4090 = 100)", v:g => perfFmt(g), s:g => PERF[g.id] ?? null, m:"max"},
   {label:"Ano", v:g => String(g.year)},
   {label:"Segmento", v:g => SEG[g.segment]},
   {label:"Arquitetura", v:g => g.arch},
@@ -940,34 +1547,60 @@ function renderPickList(){
     : `<li class="pick-empty">Nenhuma placa encontrada com essa busca.</li>`;
 }
 function verdictAndTables(gpus){
-  const ev = evaluate(gpus);
-  const total = ev.comparable;
-  const nameOf = id => GPU_BY_ID.get(id).name;
+  const ev = evaluate(gpus);               /* só para destacar o melhor valor de cada linha da tabela */
+  const ranked = [...gpus].sort((a, b) => (perfOf(b) ?? -1) - (perfOf(a) ?? -1));
+  const topIdx = perfOf(ranked[0]);
+  const top = ranked.filter(g => perfOf(g) === topIdx);
+  const last = ranked[ranked.length - 1];
+  const B = s => `<strong>${esc(s)}</strong>`;
   let vTitle, vSub;
-  if (total === 0){
-    vTitle = "Sem critério comparável";
-    vSub = "Os dados dessas placas não permitem comparar nenhuma característica.";
-  } else if (ev.topIds.length === gpus.length){
-    vTitle = "Empate geral";
-    vSub = `Nenhuma placa venceu mais critérios que as outras, em ${total} comparáveis.`;
-  } else if (ev.topIds.length > 1){
-    vTitle = "Empate entre " + ev.topIds.map(nameOf).join(" e ");
-    vSub = `${ev.max} de ${total} critérios comparáveis para cada uma.`;
+  if (topIdx == null){
+    vTitle = "Sem dados de desempenho";
+    vSub = "Não há índice de desempenho para essas placas.";
+  } else if (top.length === gpus.length){
+    vTitle = "Empate técnico";
+    vSub = `${gpus.length === 2 ? "As duas placas têm" : "Todas as placas têm"} o mesmo índice de desempenho (${perfFmt(top[0])}).`;
+  } else if (top.length > 1){
+    vTitle = "Empate entre " + top.map(g => g.name).join(" e ");
+    const p = perfPair(top[0], last);
+    vSub = `${top.map(g => B(g.name)).join(" e ")} lideram, ${PCT.format(p.adv)}% mais rápidas (${timesFmt(p.times)}) que ${B(last.name)}.`;
   } else {
-    vTitle = nameOf(ev.topIds[0]);
-    vSub = `Venceu ${ev.max} de ${total} critérios comparáveis.`;
+    vTitle = top[0].name;
+    const p = perfPair(top[0], last);
+    vSub = gpus.length === 2
+      ? `${B(top[0].name)} é ${PCT.format(p.adv)}% mais rápida (${timesFmt(p.times)}) que ${B(last.name)}, que é ${PCT.format(p.slow)}% mais lenta.`
+      : `${B(top[0].name)} é ${PCT.format(p.adv)}% mais rápida (${timesFmt(p.times)}) que ${B(last.name)}, a mais lenta do grupo.`;
   }
-  const bars = gpus.map(g => {
-    const n = ev.wins[g.id];
-    const pct = total ? Math.round((n / total) * 100) : 0;
-    return `<div class="vd-row ${ev.topIds.length === 1 && ev.topIds[0] === g.id ? 'top' : ''}">
-      <span class="nm">${esc(g.name)}</span><span class="n">${n} de ${total}</span>
+  const bars = ranked.map(g => {
+    const v = perfOf(g) ?? 0;
+    const pct = topIdx ? Math.max(0.8, (v / topIdx) * 100) : 0;
+    return `<div class="vd-row ${top.length === 1 && top[0].id === g.id ? 'top' : ''}">
+      <span class="nm">${esc(g.name)}</span><span class="n">índice ${perfFmt(g)}</span>
       <div class="vd-track"><div class="vd-fill" style="width:${pct}%"></div></div></div>`;
   }).join("");
-  const skipped = ev.rows.filter(x => x.r.m && !x.ok).map(x => `${x.r.label}${x.why ? ` (${x.why})` : ""}`);
-  const note = skipped.length
-    ? `Não entraram na conta: ${skipped.join(", ")}.`
-    : "Todos os critérios de desempenho e especificação entraram na conta.";
+  const pairs = [];
+  for (let i = 0; i < gpus.length; i++) for (let k = i + 1; k < gpus.length; k++) pairs.push(perfPair(gpus[i], gpus[k]));
+  const pairCards = pairs.filter(Boolean).map(p => {
+    if (p.tie) return `<article class="pp">
+        <p class="pp-names"><span>${esc(p.g1.name)}</span><span class="pp-x">×</span><span>${esc(p.g2.name)}</span></p>
+        <div class="pp-big"><span class="pp-pct">0%</span><span class="pp-lbl">Empate técnico</span></div>
+        <div class="pp-bars">${[p.g1, p.g2].map(g => `<div class="pp-bar"><div class="pp-bh"><span class="pp-bn">${esc(g.name)}</span><span class="pp-bi">índice ${perfFmt(g)}</span></div><div class="pp-bt"><div class="pp-bf" style="width:100%"></div></div></div>`).join("")}</div></article>`;
+    const lowPct = Math.max(1.5, (p.lo / p.hi) * 100);
+    return `<article class="pp">
+        <p class="pp-names"><span>${esc(p.g1.name)}</span><span class="pp-x">×</span><span>${esc(p.g2.name)}</span></p>
+        <div class="pp-big"><span class="pp-pct">+${PCT.format(p.adv)}%</span><span class="pp-lbl">mais rápida</span><span class="pp-times">${timesFmt(p.times)}</span></div>
+        <div class="pp-bars">
+          <div class="pp-bar win">
+            <div class="pp-bh"><span class="pp-bn">${esc(p.best.name)}</span><span class="pp-bi">índice ${perfFmt(p.best)}</span></div>
+            <div class="pp-bt"><div class="pp-bf" style="width:100%"><span>+${PCT.format(p.adv)}% mais rápida</span></div></div>
+          </div>
+          <div class="pp-bar">
+            <div class="pp-bh"><span class="pp-bn">${esc(p.worst.name)}</span><span class="pp-bi">índice ${perfFmt(p.worst)}</span></div>
+            <div class="pp-bt"><div class="pp-bf" style="width:${lowPct}%"></div></div>
+            <span class="pp-slow">${PCT.format(p.slow)}% mais lenta</span>
+          </div>
+        </div></article>`;
+  }).join("");
   const rowsDesk = CMP.map(r => {
     const row = ev.rows.find(x => x.r === r);
     return `<tr><th scope="row">${r.label}</th>${gpus.map((g,i) => `<td class="${row.ok && row.winIds.includes(g.id) ? 'best' : ''}">${esc(r.v(g))}</td>`).join("")}</tr>`;
@@ -979,35 +1612,43 @@ function verdictAndTables(gpus){
   }).join("");
   return `
     <div class="verdict">
-      <span class="vd-label">Melhor geral</span>
+      <span class="vd-label">Mais rápida</span>
       <h2>${esc(vTitle)}</h2>
       <div class="vd-sub"><p class="vd-txt">${vSub}</p></div>
       <div class="vd-bars">${bars}</div>
-      <p class="vd-note">${note}</p>
+    </div>
+    <div class="pp-wrap">
+      <h3 class="pp-title">${gpus.length > 2 ? "Placa a placa" : "Diferença de desempenho"}</h3>
+      <div class="pp-grid">${pairCards}</div>
     </div>
     <div class="tbl cmp-desk"><table>
       <thead><tr><th></th>${gpus.map(g => `<th><a href="#/placa/${g.id}">${esc(g.name)}</a></th>`).join("")}</tr></thead>
       <tbody>${rowsDesk}</tbody>
     </table></div>
     <div class="cmp-mob">${sectionsMob}</div>
-    <p class="note">Em cada linha, o valor destacado é o melhor entre as placas: maior, ou menor em consumo e preço. Linhas com dado faltando ou tipos diferentes não têm vencedor. Preço de lançamento em dólar da época, nos EUA.</p>`;
+    <p class="note">Em cada linha, o valor destacado é o melhor entre as placas: maior, ou menor em consumo e preço. Linhas com dado faltando ou tipos diferentes não têm vencedor. O veredito e as diferenças percentuais vêm do índice de desempenho (linha de cima), não da contagem de especificações. Preço de lançamento em dólar da época, nos EUA.</p>`;
 }
 function renderCompare(){
   document.title = "Comparar — TechMQX";
   const gpus = store.compare.map(id => GPU_BY_ID.get(id)).filter(Boolean);
   const full = gpus.length >= 3;
-  if (full) cmpPick.open = false;
-  const slots = [0,1,2].map(i => {
+  cmpPick.open = false;
+  const slots = [0, 1, 2].map(i => {
     const g = gpus[i];
-    if (g) return `<div class="slot filled">
-        <span class="badge-year">${g.year}</span>
-        <h3>${esc(g.name)}</h3>
-        <p class="sm">${esc(g.chip)} · ${SEG[g.segment]}</p>
+    if (g) return `<article class="slot filled">
+        <div class="slot-top">
+          <div class="slot-thumb">${gpuImg(g)}</div>
+          <div class="slot-txt">
+            <span class="badge-year">${g.year}</span>
+            <h3>${esc(g.name)}</h3>
+            <p class="sm">${esc(g.chip)} · ${SEG[g.segment]}</p>
+          </div>
+        </div>
         <div class="slot-foot">
           <a class="card-btn" href="#/placa/${g.id}">Detalhes</a>
-          <button type="button" class="remove" data-act="untake" data-id="${g.id}">Remover</button>
+          <button type="button" class="remove" data-act="untake" data-id="${g.id}" aria-label="Remover ${esc(g.name)}">Remover</button>
         </div>
-      </div>`;
+      </article>`;
     return `<button type="button" class="slot empty" data-act="cmp-open" ${full ? 'disabled' : ''}>
         <span class="plus">+</span><span>Adicionar placa</span></button>`;
   }).join("");
@@ -1017,30 +1658,30 @@ function renderCompare(){
         <label class="search">
           <span class="sr">Buscar placa para comparar</span>
           ${ICON.search}
-          <input id="cmp-q" type="search" value="${esc(cmpPick.q)}" placeholder="Buscar placa para comparar" autocomplete="off">
+          <input id="cmp-q" type="search" value="${esc(cmpPick.q)}" placeholder="Buscar por nome, chip, arquitetura ou ano" autocomplete="off">
         </label>
         <button type="button" class="btn" data-act="cmp-close">Fechar</button>
       </div>
+      <p class="picker-hint">Você ainda pode adicionar ${3 - gpus.length} ${3 - gpus.length === 1 ? "placa" : "placas"}.</p>
       <ul class="pick-list" id="pick-list"></ul>
     </div>` : "";
   const body = gpus.length >= 2
     ? verdictAndTables(gpus)
     : `<div class="empty">${gpus.length ? "Adicione mais uma placa para ver o veredito geral." : "Escolha de uma a três placas para comparar."}</div>`;
   document.getElementById("main").innerHTML = `
-    <section class="wrap page">
-      <div class="page-head">
-        <div><p class="eyebrow">Comparar</p><h1>Lado a lado</h1>
-          <p class="muted" style="margin-top:8px">Até três placas. Use “Adicionar placa” para escolher.</p></div>
+    <section class="wrap page cmp-page">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Comparar</p>
+          <h1>Lado a lado</h1>
+          <p class="muted page-sub">Escolha de uma a três placas. O veredito e a tabela aparecem quando houver duas.</p>
+        </div>
         ${gpus.length ? '<button type="button" class="btn" data-act="clear">Limpar comparação</button>' : ''}
-      </div>
+      </header>
       <div class="slots">${slots}</div>
       ${picker}
       ${body}
     </section>`;
-  if (cmpPick.open && !full){
-    renderPickList();
-    const q = document.getElementById("cmp-q"); if (q) q.focus();
-  }
 }
 
 /* ---------- salvos ---------- */
@@ -1049,14 +1690,27 @@ function renderSaved(){
   const gpus = store.favorites.map(id => GPU_BY_ID.get(id)).filter(Boolean);
   document.getElementById("main").innerHTML = `
     <section class="wrap page">
-      <div class="page-head"><div><p class="eyebrow">Salvos</p><h1 style="margin-top:10px">Suas placas</h1></div>
-      <p class="muted" style="max-width:44ch">Ficam neste aparelho. Nada de conta, é só uma lista local.</p></div>
-      <div class="grid">${gpus.length ? gpus.map(card).join("") : `<div class="empty">Nenhuma placa salva ainda. Use “Salvar” nos cartões do arquivo.</div>`}</div>
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Salvos</p>
+          <h1>Suas placas</h1>
+          <p class="muted page-sub">${gpus.length ? `${fmt(gpus.length)} ${gpus.length === 1 ? "placa salva" : "placas salvas"}.` : "Nenhuma placa salva ainda."} Fica só neste aparelho.</p>
+        </div>
+        ${gpus.length ? '<button type="button" class="btn" data-act="clear-saved">Limpar salvos</button>' : ""}
+      </header>
+      ${gpus.length
+        ? `<div class="results-list">${gpus.map(rowCard).join("")}</div>`
+        : `<div class="empty saved-empty">
+             <p>Toque na estrela de uma placa para guardá-la aqui.</p>
+             <a class="btn solid" href="#/" style="margin-top:16px;display:inline-flex">Ir para o início</a>
+           </div>`}
     </section>`;
 }
 
 /* ---------- roteador ---------- */
 function render(){
+  closeSheet();
+  hideSuggest();
   document.getElementById("hdr-slot").innerHTML = "";
   const path = (location.hash.replace(/^#/,"") || "/").split("?")[0];
   if (path.startsWith("/placa/")) renderDetail(decodeURIComponent(path.split("/")[2] || ""));
@@ -1065,14 +1719,28 @@ function render(){
   else if (path === "/salvos") renderSaved();
   else renderHome();
   renderNav();
+  renderTray();
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", render);
 
 /* acoes: um único listener */
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-act],[data-decade],[data-seg],[data-rt]");
+  const el = e.target.closest("[data-act],[data-decade],[data-seg],[data-rt],[data-step],[data-slide],[data-scroll],[data-go],[data-term],[data-results]");
   if (!el) return;
+  if (el.dataset.act === "sheet-close"){ closeSheet(); return; }
+  if (el.dataset.go){ hideSuggest(); location.hash = "#/placa/" + el.dataset.go; return; }
+  if (el.dataset.term){
+    hs.q = el.dataset.term; const qi = document.getElementById("q"); if (qi) qi.value = hs.q;
+    sugIdx = -1; renderResults(); renderSuggest(); return;
+  }
+  if (el.dataset.step){ showSlide(scIdx + Number(el.dataset.step)); return; }
+  if (el.dataset.slide){ showSlide(Number(el.dataset.slide)); return; }
+  if (el.dataset.scroll){
+    const tr = el.closest(".shelf").querySelector(".shelf-track");
+    tr.scrollBy({left: Number(el.dataset.scroll) * tr.clientWidth * 0.8, behavior: "smooth"});
+    return;
+  }
   if (el.dataset.decade){ hs.decade = el.dataset.decade; renderFilters(); renderResults(); return; }
   if (el.dataset.seg){
     const s = el.dataset.seg;
@@ -1081,36 +1749,68 @@ document.addEventListener("click", e => {
     renderFilters(); renderResults(); return;
   }
   if (el.dataset.rt){ hs.rt = !hs.rt; renderFilters(); renderResults(); return; }
-  if (el.dataset.act === "cmp-open"){ cmpPick.open = true; cmpPick.q = ""; render(); return; }
-  if (el.dataset.act === "cmp-close"){ cmpPick.open = false; cmpPick.q = ""; render(); return; }
+  if (el.dataset.act === "cmp-open"){ openPicker(); return; }
+  if (el.dataset.act === "cmp-close"){ closeSheet(); return; }
   if (el.dataset.act === "cmp-add"){
     if (store.compare.length < 3 && !store.compare.includes(el.dataset.id)){
       store.compare = [...store.compare, el.dataset.id]; persist();
     }
-    cmpPick.open = store.compare.length < 3; cmpPick.q = ""; render(); return;
+    closeSheet(); render(); return;
   }
+  if (el.dataset.act === "clear-saved"){ store.favorites = []; persist(); render(); return; }
   if (el.dataset.act === "reset-filters"){
-    hs.decade = "all"; hs.series = "all"; hs.segments = [...SEGMENTS]; hs.rt = false;
+    hs.q = ""; hs.decade = "all"; hs.series = "all"; hs.segments = [...SEGMENTS]; hs.rt = false;
+    const qi = document.getElementById("q"); if (qi) qi.value = "";
     const fs = document.getElementById("fseries"); if (fs) fs.value = "all";
     renderFilters(); renderResults(); return;
   }
   refreshAfter(el.dataset.act, el.dataset.id);
 });
+document.addEventListener("focusin", e => {
+  if (e.target.id === "q"){ sugIdx = -1; renderSuggest(); }
+});
+document.addEventListener("focusout", e => {
+  if (e.target.id === "q") setTimeout(hideSuggest, 150);
+});
+document.addEventListener("mousedown", e => {
+  // clicar numa sugestão não tira o foco do campo
+  if (e.target.closest && e.target.closest("#suggest")) e.preventDefault();
+});
+document.addEventListener("keydown", e => {
+  if (e.target.id !== "q"){
+    if (e.key === "Escape" && sheetIsOpen()) closeSheet();
+    return;
+  }
+  const list = matchesSorted(hs.q.trim()).slice(0, 6);
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+    if (!list.length) return;
+    e.preventDefault();
+    sugIdx = (sugIdx + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length;
+    renderSuggest();
+  } else if (e.key === "Enter"){
+    e.preventDefault();
+    if (sugIdx >= 0 && list[sugIdx]){
+      hideSuggest(); location.hash = "#/placa/" + list[sugIdx].id;
+    } else {
+      hideSuggest();
+    }
+  } else if (e.key === "Escape"){
+    hideSuggest(); e.target.blur();
+  }
+});
 document.addEventListener("input", e => {
-  if (e.target.id === "q"){ hs.q = e.target.value; renderResults(); }
+  if (e.target.id === "q"){ hs.q = e.target.value; sugIdx = -1; renderResults(); renderSuggest(); }
   if (e.target.id === "cmp-q"){ cmpPick.q = e.target.value; renderPickList(); }
 });
 document.addEventListener("change", e => {
-  if (e.target.id === "fseries"){ hs.series = e.target.value; renderResults(); }
-  if (e.target.id === "fsort"){ hs.sort = e.target.value; renderResults(); }
+  if (e.target.id === "fseries"){ hs.series = e.target.value; renderResults(); renderFilters(); }
+  if (e.target.id === "fsort"){ hs.sort = e.target.value; renderResults(); renderFilters(); }
 });
 document.addEventListener("click", e => {
   const t = e.target.closest("#toggle-filters");
   if (!t) return;
-  hs.open = !hs.open;
-  document.getElementById("filters").classList.toggle("open", hs.open);
-  t.setAttribute("aria-expanded", String(hs.open));
-  t.classList.toggle("active", hs.open);
+  openFilterModal();
+
 });
 
 function refreshAfter(act, id){
@@ -1120,6 +1820,8 @@ function refreshAfter(act, id){
   else if (act === "clear"){ store.compare = []; persist(); }
   else return;
   renderNav();
+  renderTray();
+  if (sheetIsOpen()){ repaintModal(); }
   // a página atual é redesenhada; no arquivo só os resultados mudam, para a busca manter o foco
   if (currentKey() === "home" && !location.hash.startsWith("#/placa/")) renderResults();
   else render();
