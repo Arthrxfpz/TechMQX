@@ -7,6 +7,8 @@
 <meta name="description" content="Arquivo das placas NVIDIA de 1995 a 2025, com especificações, linha do tempo e comparação.">
 <meta name="theme-color" content="#0b0f0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffffff'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23000000'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://tpucdn.com" crossorigin>
+<link rel="preconnect" href="https://encrypted-tbn0.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -192,6 +194,16 @@ svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-wi
 .page h1{font-size:clamp(28px,7vw,44px);margin-top:10px}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;font-weight:600;margin-bottom:16px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line)}
 .back:hover{color:var(--accent);border-color:var(--accent)}
+.back-fixed{position:fixed;z-index:29;left:max(14px,env(safe-area-inset-left));top:calc(var(--hdr,68px) + 10px);display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--glass);color:var(--fg);font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 22px -10px rgba(0,0,0,.55);transition:transform .2s,border-color .2s,color .2s;animation:backIn .35s ease both}
+.back-fixed svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.back-fixed:hover{border-color:var(--accent);color:var(--accent)}
+.back-fixed:hover svg{transform:translateX(-2px)}
+.back-fixed:active{transform:scale(.96)}
+.back-fixed:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page-detail{padding-top:52px}
+@keyframes backIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(min-width:960px){.back-fixed{left:max(24px,calc((100vw - 1180px)/2 - 8px))}}
+@media(prefers-reduced-motion:reduce){.back-fixed{animation:none}}
 .hero-card{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--panel-3),var(--panel) 60%);border:1px solid var(--line);border-radius:var(--r-xl);padding:22px 20px;box-shadow:var(--card-shadow)}
 .hero-card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-soft),transparent)}
 .hero-card h1{font-size:clamp(32px,9vw,58px);margin-top:10px;position:relative;z-index:1}
@@ -356,6 +368,8 @@ body{background:var(--bg)}
 
 /* ===== ajustes: a página não encolhe ao buscar (evita o salto para o topo) ===== */
 .browse{min-height:100vh}
+.searching .showcase,.searching .browse .note{display:none}
+.searching .browse{padding-top:20px}
 
 /* ===== veredito da comparação ===== */
 .verdict{background:linear-gradient(170deg,var(--panel-3),var(--panel) 60%);border:1px solid var(--line-2);border-radius:var(--r-xl);padding:20px 18px;margin-bottom:16px;box-shadow:var(--card-shadow)}
@@ -431,7 +445,8 @@ body{background:var(--bg)}
 
 /* ===== imagem da placa ===== */
 .gpu-img{position:relative;aspect-ratio:16/10;border-radius:var(--r-s);overflow:hidden;background:var(--panel-2);border:1px solid var(--line);margin-bottom:14px}
-.gpu-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;background:var(--panel-2)}
+.gpu-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;background:var(--panel-2);opacity:0;transition:opacity .3s}
+.gpu-img img.ok{opacity:1}
 .gpu-svg{position:absolute;inset:0;width:100%;height:100%;padding:14px}
 .gpu-svg .pcb{fill:#1a1a1a;stroke:var(--line-2);stroke-width:1}
 .gpu-svg .bracket{fill:#2a2a2a;stroke:var(--line-2);stroke-width:1}
@@ -786,6 +801,33 @@ body.sheet-open{overflow:hidden}
 .pp-bf span{padding:0 12px;font-size:12.5px;font-weight:700;color:var(--bg);white-space:nowrap;font-variant-numeric:tabular-nums}
 .pp-slow{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 @media(min-width:760px){.pp-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
+
+/* ===== ajustes mobile ===== */
+@media(max-width:759px){
+  .wrap.page.page-detail{padding-top:68px}
+  .showcase{padding:14px 0 4px}
+  .sc-slide{gap:14px}
+  .sc-media .gpu-img{aspect-ratio:16/9;border-radius:var(--r)}
+  .sc-cap h2{font-size:clamp(26px,8vw,32px);line-height:1.1}
+  .sc-sub{margin-top:2px}
+  .sc-stats{margin:12px 0 !important;gap:8px !important}
+  .sc-stats>div{padding:10px 12px !important}
+  .sc-stats dd{font-size:14px !important}
+  .sc-actions .btn{width:100%;justify-content:center;height:46px}
+  .sc-bar{margin-top:10px}
+  .sc-dot{position:relative}
+  .sc-dot::after{content:"";position:absolute;inset:-14px -6px}
+  .shelf{margin-top:22px}
+  .shelf-head h2{font-size:22px}
+  .banner{flex-basis:74vw;max-width:300px}
+  .star{width:42px;height:42px}
+  .tabbar .tab{min-height:50px}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  .sc-stats dt{font-size:10px}
+  .sc-stats dd{font-size:13px !important}
+}
 </style>
 </head>
 <body>
@@ -982,7 +1024,6 @@ function disclaimer(){
   return `<p class="note">Números de lançamento das versões de referência. Placas de parceiro, revisões OEM e BIOS regionais mudam clock, memória e consumo. O arquivo cobre as GeForce de desktop, as Titans, marcos de notebook e as profissionais que definiram cada geração. Em placas duplas, núcleos, memória e banda estão somados. O FP32 usa 2 operações por núcleo CUDA por clock.</p>`;
 }
 
-/* imagem da placa: usa img/<id>.jpg (ou .png) se existir; se não, mostra a ilustração */
 function gpuIllustration(g){
   const fans = g.segment === "workstation" || g.segment === "accelerator" ? 0 : (g.segment === "notebook" ? 0 : 2);
   let body = "";
@@ -1003,12 +1044,25 @@ function gpuIllustration(g){
     <rect class="edge" x="128" y="140" width="84" height="12" rx="2"/>
   </svg>`;
 }
+/* imagens das placas: mapa compacto id -> código (t = TechPowerUp, g = Google thumb, u = URL completa) */
+const IMG_MAP = {"nv1":"gANd9GcTaSj8scoU1UIs-4jJrC6WqDvuDXz04Tlll_F-HIAY8oZ_rLLRwE8TtJIA","riva-128":"t1306","riva-128zx":"t1311","riva-tnt":"gANd9GcR_E6_2roWz8A5D2Mly93n3njm3NHGGWOUzT9W-oxk56jroH-1VmOWWdYY","riva-tnt2":"t1304","riva-tnt2-pro":"t1303","riva-tnt2-ultra":"gANd9GcSGZhQXT99auQEciEVoQlpq5DnBMa0MbPWGyXmkWYS5471VPnpkIxDX5u4","riva-tnt2-m64":"t1304","vanta":"t1309","gf256-sdr":"gANd9GcS4Hn31QSOruMS5RTqXWbvkHEBy4qAH8zJx_RpB8qQfxo3UIeyftlgt0u0","gf256-ddr":"t734","gf2-gts":"gANd9GcRL-uW3kots-y48QKk85jyDHRQMH--hbbx56NklWkRDC5tAhHJBADNXfC0","gf2-pro":"gANd9GcRt65TVQH8jUlQ60v_qx7sckSOfMBnTD851MoI9S7-dAg","gf2-ultra":"gANd9GcScTIthvWk-wiBOYTyKwQGRwDqZwL6DLjKmm7rF9_jNT2ThGwmPk6mpGtc","gf2-ti":"gANd9GcQx1_5cBvg0X-7-BHOrX8gVwLdf56Br1J03RxnoC4PdgE-coj2y_It5VHM","gf2-mx":"gANd9GcSw8qYfRKlEVizx-YtBlSQFgtJEGfJt04cMW-3pTWWXZg","gf2-mx200":"gANd9GcQIjBktNh_73tz5YXxnFvMaGWDUbXzjZQhrbqTIFmaGQc3rMf20OOK8PQ0","gf2-mx400":"t927","gf2-go":"gANd9GcSeuX5Sz-dY5bMngU8Pce_1YoaQQuFMzS0xADTpURSa9Q","gf3":"gANd9GcROHYYwXYSF9Ez7fyQIKAL-mHIVl0joK3vioApqyolq3ESWCy2r_JMjT-s","gf3-ti200":"gANd9GcTlr0gmiSnkUSVw1XWiBh8XALA1g6DzhRBS6Ahb-2rWHqqx1PqC2taL2dng","gf3-ti500":"gANd9GcQi1cmwytkdRAQi6x0LYMkn_Oy7AlwH-_msIMylIvEYDG6xFXRFNObiwUFl","gf4-ti4600":"gANd9GcTHXpIg0bqB-Cm3Xk7IelXYDy0eaj1e_uRK445ljD0HMQ","gf4-ti4400":"gANd9GcRPtoC5Xh7xUipPtvFzA7rWyWAPL4fzPxbmo5QlflHlyQ","gf4-ti4200":"gANd9GcQ5Vvt0ZavwcAghHBfmLHnInVQ44nv54WeiBDEd-6KuHhISzy75OfzYh1Y","gf4-ti4200-8x":"t182","gf4-ti4800":"gANd9GcQLkQjRNGiuEsHhHk_jvGrUpMFxjtL6aTzPp50DeonUERFGp4szIVal0NCg","gf4-mx460":"gANd9GcQ9LJ6tsAmEQoLqs8iiXRTTf36-twpLGnZI-7-fviJaYQ","gf4-mx440":"t781","gf4-mx440-8x":"t783","gf4-mx420":"gANd9GcSFAzzoteAX1-JjUy2sAH6GAfN73AeeG9tT1GOUmWd1iQ","fx-5200":"gANd9GcS4p9gSsjsU5xlZgYt0nh6BB4Zd4KxfDX1ADjP2XD0gRA4JeFrxnAb4UfU","fx-5200-ultra":"t61","fx-5500":"t926","fx-5600":"gANd9GcTiXazwNyHzE5kQ6Hs01LQGMaaojJwU6GbwVU7EFFqLBSbO7999JhGyD8M","fx-5600-ultra":"gANd9GcRnrcrgG7MspV0mUirQsedqnVBSdhrRoFj21hxCs5-xaSQuMzm6cg9pBiM","fx-5700-le":"gANd9GcSP0f3C00KL5sTGvy0KzNh54Bb6iXYheW0ta4y--sLBqQ","fx-5700":"gANd9GcRt_YKSarsPO4nWIk8w2Sb7hBplzBo-UOp5QvyIJlf07A","fx-5700-ultra":"gANd9GcRuTasEEmmBHQGo-SvlhZP0Wx6QLuA9AA-9cogH4fOe2svYWUuvQin8-Wv_","fx-5800":"t703","fx-5800-ultra":"t74","fx-5900":"gANd9GcRZaE0EO084VE_7MUixCSwn4hwL8gLTm6IsP0xDCyP9gA","fx-5900-xt":"t76","fx-5900-ultra":"t704","fx-5950-ultra":"t79","gf-6800-ultra":"gANd9GcTLj4aLpw7jP_YNp1RtEDbiwB_ou8omQw6xcoYQC_EjF1JPJ6x0aHI7K_ol","gf-6800-gt":"gANd9GcSjd2FJU9GBDk3t72Ly7FE8v67LYhkltPZWAJ0i_EYI0Q","gf-6800":"gANd9GcQ2d8ScsWrokVMzAar6fgy1m0c1HS3QNQdfEK3nnKt-9A","gf-6800-le":"t13","gf-6800-gs":"gANd9GcSR9UWJLSf9FPCyWj7h7wzWmBY6dlwYWRjX_rkYbHeyCIU97YW_sTf1MZIT","gf-6600-gt":"gANd9GcRc3l5E_cKOkWB1XAx6qHvf-DDFcFdAKLFKUx1TvAeBqSgdJrRhURB8J9hu","gf-6600":"gANd9GcQRr6ThCvhCoYATJyG4wT-10N_YWrfypVZMrmm5Ct2hiuC58df6kneeyEs","gf-6600-le":"gANd9GcTsMh1_7InIkuRxiPi7nYqDDzidzNsTtq9nQhHODqIaXg","gf-6200":"t2419","gf-6200-tc":"t909","gf-7800-gtx":"gANd9GcS6muO_1uZ53NH7Z7qsQaKw_eIB_or9dPNs-BaNeVx8xx378U6pY9Beuim_","gf-7800-gtx-512":"gANd9GcTQmez-clgL8MS1XaIrGhzD7FdXvPFMssF_JkOPFPb9BkwOt0WUt31tPXM","gf-7800-gt":"gANd9GcSEbC2Ttcisdtf-EdNkGwm9EAW0A6E4s3wgEvuQLvvUgpdD0viBxLhMTx2J","gf-7800-gs":"gANd9GcTXQIIn9w_kD3vWOGw13sGRtU15zd3HHQbooGJ_nfj0aSSn5cqLUVZihUQG","gf-7900-gtx":"gANd9GcRJwytarMYqYC1xtwg2gRs2BO02B0alKRpuBTPGIvl1SlDmfa4H_IdCpHAv","gf-7900-gt":"gANd9GcQXZ8ZO4075ktpKy5dgEWRD0TDoaCmntc0ImneIqdWpssb8iG5eZ2-RyspE","gf-7900-gs":"gANd9GcTq2v5Dx6iCLz86nO7OfI-Y9sn1sPzrqy7pHCW0KLkCEw","gf-7950-gx2":"t169","gf-7950-gt":"gANd9GcQRlqQhshcQ0o9DGvvybjH5TXQklBqYncs5yuocVAqGoQ","gf-7600-gt":"gANd9GcTqfeOFie0ttKK9yqp7qkgog1YgbATiuPy6Bkpa-ELAwx9qqzcv-vMJ95fO","gf-7600-gs":"gANd9GcRRdOvGRbOxjRhvUY0F7ItKfW0WWNYrebi3Y2wpTsg7-Q","gf-7300-gt":"t175","gf-7300-gs":"gANd9GcQs-YW2N5bS6R-iCtj_p0KuFbWTJcVMcEvo4p2rl0JfFw","gf-7100-gs":"gANd9GcQePSvV0KmQdHNo8pBU_PCJ6_bny27Kj4JWDiKMBU0rb_c__u6u9X6QeGg","gf-8800-ultra":"t195","gf-8800-gtx":"t187","gf-8800-gts-640":"gANd9GcRhDWMV7jGcRUBYGxt2p60gziBVoDTFh3D5K6_jTX8EjUTrkouL4iYI3aY","gf-8800-gts-320":"gANd9GcR_2F1vIyFSTWuD-9SzAxNS_QZaNQvJXv06m-VqWtqDrCQg9F_yhX7So0Jt","gf-8800-gts-512":"t758","gf-8800-gt":"gANd9GcQkizCt0jPl5PqcgUJuf3JpE-WTaCPS0RI49vZ7pE1tnsDPIDQGue-0MxoJ","gf-8800-gs":"gANd9GcT6EW72yvjujbgRYMk7xRNUILeYmkg3Td_XcfRMSP1FumCEB_TkMaFBhzmn","gf-8600-gts":"t764","gf-8600-gt":"t198","gf-8500-gt":"gANd9GcQoefpSiB63g6LVUmA8Zalt50H_nGCqKVFcVilTH_-xOaQKUIzSQfUxCYQ","gf-8400-gs":"t205","gf-8600m-gt":"t938","gf-9800-gx2":"t208","gf-9800-gtx-plus":"gANd9GcR4TDUhx_S6SFvZUL-UWjUcg9t0J9QulpIFTdvsWDeQCG-tW-PpH3MYZzQ","gf-9800-gtx":"uhttps://tpucdn.com/gpu-specs/images-new/c/207-front-thumb-2x.jpg","gf-9800-gt":"t635","gf-9600-gt":"t206","gf-9600-gso":"gANd9GcQeMfHhpzLfqldEYZSO2_HQcSTLhAp6i3ivLs7lZq2brA","gf-9500-gt":"t3373","gf-9400-gt":"gANd9GcSEepkbFz7CsjloylN_qSYoDRKVVPFSMePK6FFl9vD9RaexXw0OpMVZHzI","gtx-295":"t239","gtx-285":"gANd9GcQIMg3rN5457xUh593wsV6XNE2P_Iinabf0BKQhliUJsQJr6wGgpejoeryX","gtx-280":"t216","gtx-275":"t621","gtx-260-216":"gANd9GcReiUQxnc6e67kZIWWD2d4GsiR_4yu56d02FI9ZIn-bXw","gtx-260":"gANd9GcQjwukt7zfQqpWGexm38muu0KvztREARWbsWtjIo7v04Jpsy3HKouaoLYN6","gts-250":"t241","gt-240":"t619","gt-220":"t2246","g210":"t2020","tesla-c1060":"gANd9GcTqTWoeq5yomiS6-a3P-3pL4wtl8w22uJpiGN05gpb3sk3TzggnQwNdn6Q","quadro-fx-5800":"t1319","gtx-480":"t268","gtx-470":"gANd9GcRfr3p4mm-svV3dUK-HpeMI5T4NUdRx6IktSWTB9cGW2YLCpuLshlq2MIbk","gtx-465":"gANd9GcTHqz9lUJv9h4LT-lkJxCDr7rlSyJkn3hvnAia9cnwBft0b5j-Qj2-qvj8","gtx-460-1gb":"t265","gtx-460-768":"gANd9GcRSKqvtbLHZbvfsg1K_LtQZhU5gUfJ5v4-1xoZRDdL9-L9MiJfBrlIshE2e","gts-450":"t1778","gt-430":"gANd9GcTZQ2wN4oI4H2XIgNt0gzofDLyqsPXhEbx_vjNNOWVVeai1P8HIW_5VCQ1v","gtx-590":"t281","gtx-580":"t270","gtx-570":"gANd9GcQg8lOvNbgpRcLDQfGSOauWzP2j3f3XXsby6Uw4AmAW8sffKXpej7M0g7xF","gtx-560-ti":"gANd9GcTXkP3id-uLny-RqgnLm1mG64lJcHHlTtmVGGoT-qioGWlcW2aULbKkBpU","gtx-560":"t287","gtx-550-ti":"t274","gt-520":"t285","gtx-690":"gANd9GcTGg70UVfzhz6WYME-wTATQi4MdCTc7uPAi7m2As27dJ23ZQRBCyG5yynGn","gtx-680":"uhttps://tpucdn.com/gpu-specs/images-new/c/342-front-thumb.jpg","gtx-670":"gANd9GcQ52JVj_KqmxZBFNAB1PJkQM9nlslI3AR0R3mUJKqZhkF8k3UBwk-HVLQkl","gtx-660-ti":"gANd9GcT54NMPxcyKxK4dDdspU7ib8rKTADDLSvtjVpAlOyFBsyZYKIQJjELtw5zQ","gtx-660":"gANd9GcRQtngtlNyPm9ALOcTYl64TzdUOr-pZeEuoyKm-1lvCZw","gtx-650-ti-boost":"gANd9GcQ2CM3j7m7oG9j8MxOyVFJvBX00rACRLGz4TitddgYhGVBuN46FCO3m688","gtx-650-ti":"t1188","gtx-650":"t894","gt-640":"gANd9GcRDhJrZGdB9Ez8D9ngONqIEliQDqUu65oSY1x7ODl9E8zyll5Vk9RUHJv40","gtx-680m":"gANd9GcQV_7Q-_iTHktlt_XdeEHwOpBtzmjPzFzwHD7hYsuM7bAKgjy4KmANk65U","titan-z":"t2575","titan-black":"gANd9GcTXTqChNUqnFcG4j4RO6oQY7hQBoXsdhtPgchjsdxwfvkhfb9Poj-PJE6c","titan":"t1996","gtx-780-ti":"t2512","gtx-780":"gANd9GcS4MUkkLaHY2CJA_FQxqdqFHOv9T0VRteaRbx_0iXIp3iTrt8B3OFqA2Q","gtx-770":"gANd9GcTjMHtqBlAalxD_bkhBmp7rcB5P6Bu7qRw2fqVWydeAxx-5tCcmqcMCnTU","gtx-760":"t1857","gtx-750-ti":"t2548","gtx-750":"gANd9GcQ7CZJnWBFscxeNlr9zPGBvGZ5V_bHi2097OadNaYkEEtKn8Dr9sAdE0lo","gt-740":"uhttps://tpucdn.com/gpu-specs/images-new/c/1987-front-thumb-2x.jpg","gt-730":"uhttps://tpucdn.com/gpu-specs/images-new/c/2590-front-thumb-2x.jpg","gt-710":"uhttps://tpucdn.com/gpu-specs/images-new/c/2614-front-thumb-2x.jpg","gtx-780m":"t2128","quadro-k6000":"gANd9GcReVfXZvLL9X4CwaxYrT5HhrlTF-3btBkNT2f1ElS-ExpDzTSvsH_NvksE","titan-x-maxwell":"t2632","gtx-980-ti":"gANd9GcTV1otun0JWz38rLCPRNwXnB_SZI22ATSBp7oN8Qnp6fQ","gtx-980":"gANd9GcRGrmSHhaLsOooxC2DFLs2axH72XnBkBlnu1EnsEGGVA7FDvYzXs09nZExP","gtx-970":"gANd9GcTQNYZduTXJj5XHZ3Zw0ZsNYF7agByIQ8Fuo5SVcjlS4A_7Dy1PVOAYb-A","gtx-960":"uhttps://tpucdn.com/gpu-specs/images-new/c/2637-front-thumb.jpg","gtx-950":"t2817","gtx-980m":"gANd9GcT1bDu22SGUfgZb9Bru6SoXtL2qgSlvkshoxevWWKO0B3AGeIs4pDa2OAFg","quadro-m6000":"uhttps://m.media-amazon.com/images/I/51Fx0XibbFL.jpg","titan-xp":"t2948","titan-x-pascal":"t2632","gtx-1080-ti":"gANd9GcS1E05X2NuGAHDxq3Z4tfuy0K8ymS73jtOZOASLaRkPgA","gtx-1080":"uhttps://tpucdn.com/gpu-specs/images-new/c/2839-front-thumb.jpg","gtx-1070-ti":"gANd9GcTvjZKa1lfP-vYezVSugD28k62XNwha_E75iOX640-E8C7zesh6VT60LfBC","gtx-1070":"gANd9GcTB-DfMhhMrXHjU6fFawd_gCe-nZeSpxMUUwkDOmlaSVQ","gtx-1060-6":"t2952","gtx-1060-3":"uhttps://tpucdn.com/gpu-specs/images-new/c/2867-front-thumb.jpg","gtx-1050-ti":"uhttps://tpucdn.com/gpu-specs/images-new/c/2885-front-thumb.jpg","gtx-1050-3":"gANd9GcQsBgXvJiZS-6ls10iKmS9GSvPiWKET9t-06m7RMg-cqTaGH1jZrC52aHQb","gtx-1050":"uhttps://tpucdn.com/gpu-specs/images-new/c/2875-front-thumb.jpg","gt-1030":"uhttps://tpucdn.com/gpu-specs/images-new/c/2954-bottom-large.jpg","gt-1030-ddr4":"gANd9GcTFVdGxbmnV1qiaaJEK5760hB-3Vbtp_iQ-yE6_ijBTPXL0OMlv0fReqIA","gtx-1080-mobile":"gANd9GcRr5KipfUhTH1J6XLfqD7ek2rj9bYgPVYTUIUK5pT_-dFGtkKsVXY6NXQAC","quadro-p6000":"gANd9GcSaG80EwA_MaijbF2Lp5UCwevYmcvSLThlPSCjba95x__qkr6Kt4DtGD21F&s=10https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaG80EwA_MaijbF2Lp5UCwevYmcvSLThlPSCjba95x__qkr6Kt4DtGD21F","tesla-p100":"gANd9GcRw6CY5RWbwc9aWDe0FEE4fcz_OMdWEbuHzhbkKp80NUE1z5F7nWU-QgAq8","titan-v":"gANd9GcTAQa-5DYmnnKOt8tJc6SgUeFxiJzZm5qpHwjjtR9DuYu3vtl1o2qPvsa0","v100":"t3018","quadro-gv100":"uhttps://s2-techtudo.glbimg.com/CbcrIN5xLfWiMKEiiHWA77VoVK8=/0x0:695x402/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2018/B/S/hMZA9CRWesBjC5vSYUxQ/27-gv100-gpu.jpg","titan-rtx":"uhttps://www.nvidia.com/content/dam/en-zz/Solutions/titan/titan-rtx/nvidia-titan-rtx-shop-2c50-l@2x.png","rtx-2080-ti":"uhttps://tpucdn.com/gpu-specs/images-new/c/3305-front-thumb.jpg","rtx-2080-super":"gANd9GcQuZUIbJ8peECZOHN6uoan0ZelgXohJLpmuYZFBN6jvgeB5SMljKb-O0sz2","rtx-2080":"gANd9GcQnFf_M9xEVE46Pv4DsS4xExzQb6eweKwVJsjLBWRLAUPJhzK-NCukAynFd","rtx-2070-super":"uhttps://tpucdn.com/gpu-specs/images-new/c/3440-front-thumb.jpg","rtx-2070":"gANd9GcQxLEFt-S8P-DOvguHglaxAiyOk36YvjHXFxMK3F4wRfs0IgCR0ukVLiTA","rtx-2060-super":"gANd9GcSLZqdChYIS5QXLy46FWNsqx4i7ff_EK9kM3d7GGGfmP2RatWeHG243I_Rd","rtx-2060-12":"gANd9GcT8fS1tLguVVfKKPeJB5SBAnpqV4zXboO2E215UNA56RYjwmXLq2X1-C9eY","rtx-2060":"gANd9GcQxKiMhmTvszu8i3ZfFiryl3i5zT_6ejU-mXYM5X5xJ5OA5qE6MIFwwMJpP","rtx-2080-mobile":"gANd9GcQopZ-jsszKjq4R1eUTdlDgGNCNQtidagRVn9M-v_NuN-zW60L0ws0oLWRj","quadro-rtx-8000":"uhttps://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/v2/nvidia-quadro-rtx-8000-4c25-p@2x.png","tesla-t4":"gANd9GcSTkI3KEbpQxsy71JtxVePnl7O_gdMNjYkuVAINgGR4A67B7lUh1HO_RHt6","gtx-1660-ti":"uhttps://tpucdn.com/gpu-specs/images-new/c/3364-front-thumb.jpg","gtx-1660-super":"uhttps://tpucdn.com/gpu-specs/images-new/c/3458-front-thumb.jpg","gtx-1660":"gANd9GcS-0QQitSYOJqOO-Z9WlZRYEwc_NMPu8iY4YFVEJJQBeZ31vQjSUEU2oc4","gtx-1650-super":"gANd9GcRRQ50AwAItLUBLlMI7uD5NX7CfFpv8_KX-lmGS7WOiUQ","gtx-1650-g6":"gANd9GcRZflnuBooHSDBiE0sbhPqChEGlq8R8wPnCVw23-ajlfqzcor-_QIOEvZMK","gtx-1650":"t3366","gtx-1630":"t3916","rtx-3090-ti":"t3829","rtx-3090":"uhttps://tpucdn.com/gpu-specs/images-new/c/3622-front-thumb-2x.jpg","rtx-3080-ti":"gANd9GcTQjlAyLojqd6SwHvY_ffI3fhttc67uk4zzg_eTtJ4AbtA79BjTRZe_uA0","rtx-3080-12":"gANd9GcRALwpnhjDBWVo4beKaJW5nrKxdb8Ebx3LdnJJ6mou1QETpPDRHYHJESOk","rtx-3080":"gANd9GcSxDyeaITGaaEAZohoQRKlBF59ux4iIropKpjWXIriFIi70wViJS7i6QFo8","rtx-3070-ti":"t3675","rtx-3070":"uhttps://tpucdn.com/gpu-specs/images-new/c/3674-front-thumb.jpg","rtx-3060-ti-g6x":"gANd9GcTMN-fEUcHq9R9o6fMPOKv-nbrH_toa6nmM5iOSp1vCOKuhM1DkI5YU7Vo","rtx-3060-ti":"uhttps://tpucdn.com/gpu-specs/images-new/c/3681-front-thumb.jpg","rtx-3060-12":"gANd9GcRb3SGortIXKQsn9xfAVqo-sTZha7nykx4pinplbiSPXro0mJ3zCvrohQ4","rtx-3060-8":"gANd9GcQ9nKCiQ8VxmLe5GjlOKy7Eh_JaJT0HzTMr5EzvuDTvJyLsiS6Ve4KG47le","rtx-3050":"t3858","rtx-3050-6":"gANd9GcRmw4BMhE2Wcdxpcvam9I0sdKbg6l4h0vzZATJXPxUpTf0nJBf_qpH0ogjA","rtx-3080-mobile":"uhttps://tpucdn.com/gpu-specs/images-new/g/964-default-large.jpg","rtx-a6000":"gANd9GcQq25b0dukXUaOOarDkyLp-PYoNeY6sNyyMK8u2aazaX3kQ4qCUsPElOEUF","a100-80":"uhttps://tpucdn.com/gpu-specs/images-new/c/3746-front-thumb-2x.jpg","a40":"uhttps://tpucdn.com/gpu-specs/images-new/c/3700-front-thumb.jpg","h100":"uhttps://tpucdn.com/gpu-specs/images-new/c/3900-front-thumb-2x.jpg","h200":"uhttps://tpucdn.com/gpu-specs/images-new/c/3900-front-thumb-2x.jpg","l40s":"gANd9GcQx8LBrPUo8Xd_9Rt5sdjk9M27j2K4EUSs2YpFQ_kLigb0M_jgFVdudAbsa","rtx-4090":"gANd9GcTlYwCsSPv-zRamQ52UdIiu45899QwnfWX8Ne1As9ichhmbztIVOUq9Tfs","rtx-4080-super":"gANd9GcTtyYjyKmLhop4zWlY-vSgwFRK0pavcQnc3XlsBkIkm1Yd8N8a7MzaWjUU","rtx-4080":"gANd9GcR-vh-rHQViuMPfQrBxluwx_uD9RzSqby3LWW2CkWr1MA","rtx-4070-ti-super":"gANd9GcQZ8xxsU5MgPKuxv2OyKOKv15YoayHBU5B4Jon8TNCo1A","rtx-4070-ti":"gANd9GcRYtFUA1WOmX-KqiJc6tEQjVX8JiST79yWOQtoEMm7bC33WkSu6VA20xBJH","rtx-4070-super":"gANd9GcTima2VzkI7fWfrZznYVI3GeCe0vXNB6JEITFgr9tKhrWsYuRNZny3lMZ1R","rtx-4070":"gANd9GcQI5E2EZHPrvDJYo-ZGz452A84-BKnD4XfiyToXM1xkH9y98bdGl292yD72","rtx-4060-ti-16":"uhttps://tpucdn.com/gpu-specs/images-new/c/4155-top-large.jpg","rtx-4060-ti":"uhttps://tpucdn.com/gpu-specs/images-new/c/3890-front-thumb.jpg","rtx-4060":"uhttps://tpucdn.com/gpu-specs/images-new/c/4107-front-thumb.jpg","rtx-4090-mobile":"uhttps://tpucdn.com/gpu-specs/images-new/g/1012-default-large.jpg","rtx-6000-ada":"gANd9GcTSJmMCL8uVr--0V0d-ifka7_4a8ERtu4tSpvpStod0qehMSgjdRiUEl7c","rtx-5090":"t4216","rtx-5090d":"gANd9GcSo-zOuOYIYmeFSHVE5N6Cc7pFLjy1O-rXq96pmGFMLoEeIIGp5HXhCSY4","rtx-5080":"gANd9GcRBtQIv14BRjG2T4Byy34oPx_6-gUJSloOOyOnyY4LR10WBaKD2bhksIgo","rtx-5070-ti":"gANd9GcQD31VTKjhTT1onUDzSP4zh9kuiY5l3vonc1w8CRYf9yQ","rtx-5070":"gANd9GcQD31VTKjhTT1onUDzSP4zh9kuiY5l3vonc1w8CRYf9yQ","rtx-5060-ti-16":"gANd9GcSYtKTuW6FNlR6ty2tH8m1Bn-eDxvnoITTA-ef6XVx4cURzuAWJ02hPKg0","rtx-5060-ti":"gANd9GcSk7qIwTMSenWseubB1uv4zEEj0VuNYPjrnJsjCmgPZbw","rtx-5060":"gANd9GcSUKTaM9cqezI1U1kCenZmQkW2V3KS91M_IOCLVMlEllg","rtx-5050":"uhttps://tpucdn.com/gpu-specs/images-new/c/4220-front-thumb-2x.jpg","rtx-5090-mobile":"t4216-pcb"};
+function imgUrl(id){
+  const v = IMG_MAP[id];
+  if(!v) return "";
+  const k = v[0], r = v.slice(1);
+  if(k==="t") return "https://tpucdn.com/gpu-specs/images-new/c/"+r+"-front-large.jpg";
+  if(k==="g") return "https://encrypted-tbn0.gstatic.com/images?q=tbn:"+r+"&s=10";
+  return r;
+}
+function imgTag(g, eager){
+  const src = imgUrl(g.id);
+  if(!src) return "";
+  return `<img src="${src}" alt="${esc(g.name)}" width="640" height="400" decoding="async" referrerpolicy="no-referrer" ${eager?'fetchpriority="high"':'loading="lazy"'} onload="this.classList.add('ok')" onerror="this.remove()">`;
+}
 function gpuImg(g){
-  const id = esc(g.id);
   return `<div class="gpu-img">
     ${gpuIllustration(g)}
-    <img src="img/${id}.jpg" alt="${esc(g.name)}" loading="lazy"
-      onerror="if(!this.dataset.t){this.dataset.t=1;this.src='img/${id}.png'}else{this.remove()}">
+    ${imgTag(g,false)}
   </div>`;
 }
 
@@ -1112,11 +1166,11 @@ function bannerCard(g){
 }
 function shelves(){
   const groups = [
-    {title: "Marcos da história", list: GPUS.filter(g => g.landmark)},
-    {title: "Anos 1990", list: GPUS.filter(g => g.year < 2000)},
-    {title: "Anos 2000", list: GPUS.filter(g => g.year >= 2000 && g.year < 2010)},
-    {title: "Anos 2010", list: GPUS.filter(g => g.year >= 2010 && g.year < 2020)},
     {title: "Anos 2020", list: GPUS.filter(g => g.year >= 2020)},
+    {title: "Anos 2010", list: GPUS.filter(g => g.year >= 2010 && g.year < 2020)},
+    {title: "Anos 2000", list: GPUS.filter(g => g.year >= 2000 && g.year < 2010)},
+    {title: "Anos 1990", list: GPUS.filter(g => g.year < 2000)},
+    {title: "Marcos da história", list: GPUS.filter(g => g.landmark)},
   ];
   return groups.filter(x => x.list.length).map(x => `
     <section class="shelf">
@@ -1128,12 +1182,13 @@ function shelves(){
           <button type="button" class="sc-arrow" data-scroll="1" aria-label="Rolar para a direita">${CHEV_R}</button>
         </div>
       </div>
-      <div class="shelf-track">${randomOrder(x.list).slice(0, 18).map(bannerCard).join("")}</div>
+      <div class="shelf-track">${randomOrder(x.list).slice(0, 18).sort((a, b) => b.year - a.year).map(bannerCard).join("")}</div>
     </section>`).join("");
 }
 function renderResults(){
   const res = document.getElementById("results"), line = document.getElementById("resultline");
   if (!res || !line) return;
+  document.body.classList.toggle("searching", isSearching());
   if (isSearching()){
     const list = filtered();
     line.hidden = false;
@@ -1383,7 +1438,7 @@ function renderHome(){
   document.title = "TechMQX — Início";
   const featured = GPU_BY_ID.get("rtx-5090");
   const rest = randomOrder(GPUS.filter(g => g.id !== "rtx-5090")).slice(0, 7);
-  const slides = [featured, ...rest].filter(Boolean);
+  const slides = [featured, ...rest].filter(Boolean).sort((a, b) => b.year - a.year);
   document.getElementById("main").innerHTML = `
     <section class="showcase" id="showcase" aria-label="Placas em destaque">
       <div class="wrap">
@@ -1442,9 +1497,9 @@ function renderDetail(id){
     ["Lançamento", priceFmt(g.msrp)],
   ];
   document.getElementById("main").innerHTML = `
-    <section class="wrap page">
-      <a href="#/" class="back">${ICON.back}Voltar ao arquivo</a>
-      <div class="gpu-img gpu-img-lg">${gpuIllustration(g)}<img src="img/${esc(g.id)}.jpg" alt="${esc(g.name)}" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='img/${esc(g.id)}.png'}else{this.remove()}"></div>
+    <section class="wrap page page-detail">
+      <button type="button" class="back-fixed" data-act="back" aria-label="Voltar">${ICON.back}<span>Voltar</span></button>
+      <div class="gpu-img gpu-img-lg">${gpuIllustration(g)}${imgTag(g,true)}</div>
       <div class="hero-card">
         <p class="eyebrow">${g.year} · ${SEG[g.segment]}${g.landmark ? " · Marco" : ""}</p>
         <h1>${esc(g.name)}</h1>
@@ -1711,6 +1766,7 @@ function renderSaved(){
 function render(){
   closeSheet();
   hideSuggest();
+  document.body.classList.remove("searching");
   document.getElementById("hdr-slot").innerHTML = "";
   const path = (location.hash.replace(/^#/,"") || "/").split("?")[0];
   if (path.startsWith("/placa/")) renderDetail(decodeURIComponent(path.split("/")[2] || ""));
@@ -1720,9 +1776,28 @@ function render(){
   else renderHome();
   renderNav();
   renderTray();
-  window.scrollTo(0, 0);
+  setHdr();
+  scrollMem[lastHash] = scrollMem[lastHash] ?? 0;
+  const y = goingBack ? (scrollMem[location.hash] || 0) : 0;
+  goingBack = false;
+  lastHash = location.hash;
+  window.scrollTo(0, y);
 }
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => { scrollMem[lastHash] = window.scrollY; render(); });
+
+/* navegação interna: o botão Voltar volta ao ponto de onde a pessoa veio */
+let navDepth = 0, lastHash = location.hash, goingBack = false;
+const scrollMem = {};
+window.addEventListener("hashchange", () => { navDepth++; });
+function setHdr(){
+  const hd = document.querySelector(".site-header");
+  if (hd) document.documentElement.style.setProperty("--hdr", hd.offsetHeight + "px");
+}
+window.addEventListener("resize", setHdr);
+function goBack(){
+  if (navDepth > 0){ goingBack = true; history.back(); }
+  else { location.hash = "#/"; }
+}
 
 /* acoes: um único listener */
 document.addEventListener("click", e => {
@@ -1758,6 +1833,7 @@ document.addEventListener("click", e => {
     closeSheet(); render(); return;
   }
   if (el.dataset.act === "clear-saved"){ store.favorites = []; persist(); render(); return; }
+  if (el.dataset.act === "back"){ goBack(); return; }
   if (el.dataset.act === "reset-filters"){
     hs.q = ""; hs.decade = "all"; hs.series = "all"; hs.segments = [...SEGMENTS]; hs.rt = false;
     const qi = document.getElementById("q"); if (qi) qi.value = "";
