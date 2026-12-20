@@ -828,6 +828,83 @@ body.sheet-open{overflow:hidden}
   .sc-stats dt{font-size:10px}
   .sc-stats dd{font-size:13px !important}
 }
+
+/* ===== sua placa de vídeo ===== */
+.mygpu-sec{padding:14px 0 6px}
+.searching .mygpu-sec{display:none}
+.mygpu{display:grid;grid-template-columns:1fr;gap:16px;padding:16px;border-radius:var(--r-xl);border:1px solid var(--line-2);background:linear-gradient(165deg,var(--panel-3),var(--panel) 65%);box-shadow:var(--card-shadow)}
+.mg-media{min-width:0}
+.mg-media .gpu-img{margin:0;aspect-ratio:16/9}
+.mg-icon{display:grid;place-items:center;aspect-ratio:16/5;border-radius:var(--r);background:var(--panel-2);border:1px solid var(--line);color:var(--muted)}
+.mg-icon svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.mg-body{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:0}
+.mg-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+.mg-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.mg-body h2{font-size:clamp(22px,6vw,30px);line-height:1.12;margin-top:10px;overflow-wrap:anywhere}
+.mg-sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.mg-pill{display:inline-flex;align-items:center;margin-top:12px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line-2)}
+.mg-pill.ok{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.mg-pill.soon{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.mg-pill.warn{background:var(--panel-2);color:var(--fg)}
+.mg-msg,.mg-note{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.mg-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0;width:100%}
+.mg-stats>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px;min-width:0}
+.mg-stats dt{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.mg-stats dd{margin:3px 0 0;font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
+.mg-actions{margin-top:16px;width:100%;display:flex}
+.mg-actions .btn{width:100%;justify-content:center;height:46px}
+.mg-priv{margin:12px 0 0;font-size:12px;color:var(--muted);opacity:.85}
+@media(min-width:760px){
+  .mygpu{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;padding:22px;align-items:center}
+  .mg-media .gpu-img,.mg-icon{aspect-ratio:16/10}
+  .mg-actions{width:auto}
+  .mg-actions .btn{width:auto;padding:0 26px}
+  .mg-stats{max-width:520px}
+}
+
+.mg-info{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.mg-info li{display:inline-flex;align-items:baseline;gap:6px;padding:6px 11px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);min-width:0;max-width:100%}
+.mg-info li[hidden]{display:none}
+.mg-info span{font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
+.mg-info b{font-size:12.5px;font-weight:600;overflow-wrap:anywhere}
+@media(min-width:760px){.mg-info{max-width:600px}}
+
+
+/* ===== resoluções recomendadas ===== */
+.res-card{padding:18px;border-radius:var(--r-xl);border:1px solid var(--line);background:linear-gradient(165deg,var(--panel-3),var(--panel) 65%);box-shadow:var(--card-shadow)}
+.res-head{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;font-weight:600}
+.res-big{font:600 clamp(26px,7vw,34px)/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
+.res-tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:700}
+.res-sub{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.res-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.res-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:var(--r-s);background:var(--panel-2);border:1px solid var(--line)}
+.res-n{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
+.res-n b{font-weight:600;font-variant-numeric:tabular-nums}
+.res-n em{font-style:normal;font-size:12px;color:var(--muted)}
+.res-pill{flex:none;font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+.res-ideal{border-color:var(--accent) !important;background:var(--accent-soft) !important}
+.res-ideal .res-pill{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.res-good .res-pill,.res-easy .res-pill{color:var(--accent);border-color:transparent;background:var(--accent-soft)}
+.res-edge .res-pill{color:#b45309;border-color:rgba(217,119,6,.35);background:rgba(217,119,6,.1)}
+.res-no{opacity:.6}
+.res-note{margin:14px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* ===== resoluções: verde / laranja / vermelho ===== */
+:root{--res-green:#a3e635;--res-orange:#fb923c;--res-red:#f87171}
+:root[data-theme="light"]{--res-green:#3f7d12;--res-orange:#c2570c;--res-red:#dc2626}
+.res-list li{position:relative;overflow:hidden;padding-left:18px}
+.res-list li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bar,var(--line-2))}
+.res-ideal,.res-good,.res-easy{--bar:var(--res-green);--c:var(--res-green)}
+.res-edge{--bar:var(--res-orange);--c:var(--res-orange)}
+.res-no{--bar:var(--res-red);--c:var(--res-red);opacity:1}
+.res-edge{background:color-mix(in srgb,var(--res-orange) 9%,var(--panel-2)) !important;border-color:color-mix(in srgb,var(--res-orange) 30%,transparent) !important}
+.res-no{background:color-mix(in srgb,var(--res-red) 8%,var(--panel-2)) !important;border-color:color-mix(in srgb,var(--res-red) 28%,transparent) !important}
+.res-good,.res-easy{background:color-mix(in srgb,var(--res-green) 6%,var(--panel-2)) !important}
+.res-ideal{background:color-mix(in srgb,var(--res-green) 14%,var(--panel-2)) !important;border-color:var(--res-green) !important}
+.res-list .res-pill{border:1px solid color-mix(in srgb,var(--c) 40%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+.res-list .res-ideal .res-pill{background:var(--res-green);color:#0b1007;border-color:transparent}
+:root[data-theme="light"] .res-list .res-ideal .res-pill{color:#fff}
+.res-no .res-n b{color:var(--muted);font-weight:500}
 </style>
 </head>
 <body>
@@ -1064,6 +1141,278 @@ function gpuImg(g){
     ${gpuIllustration(g)}
     ${imgTag(g,false)}
   </div>`;
+}
+
+
+/* ---------- detecção da placa de vídeo do visitante (tudo local, nada é enviado) ---------- */
+const GPU_NOISE = /\((r|tm)\)|[™®]|\bnvidia\b|\bgeforce\b|\bcorporation\b|\bgraphics\b|\blaptop gpu\b|\bmax-?q\b|\bwith\b|\bdesign\b|\bmobile\b|\bgpu\b|\bseries\b/g;
+function gpuKey(s){
+  return String(s).toLowerCase()
+    .replace(GPU_NOISE, " ")
+    .replace(/(\d)([a-z])/g, "$1 $2").replace(/([a-z])(\d)/g, "$1 $2")
+    .replace(/[^a-z0-9]+/g, " ").trim();
+}
+let GPU_KEYS = null;
+function gpuKeys(){
+  if (GPU_KEYS) return GPU_KEYS;
+  GPU_KEYS = [];
+  GPUS.forEach(g => g.name.split("/").forEach(part => {
+    const k = gpuKey(part);
+    if (k) GPU_KEYS.push({k, g});
+  }));
+  return GPU_KEYS;
+}
+function cleanGpuModel(raw){
+  let m = String(raw || "").trim();
+  const ang = m.match(/^ANGLE \((.*)\)$/i);
+  if (ang){
+    const parts = ang[1].split(/,\s*/);
+    m = parts.length >= 3 ? parts[1] : (parts[1] || parts[0]);
+  }
+  return m
+    .replace(/^ANGLE Metal Renderer:\s*/i, "")
+    .replace(/\(0x[0-9a-f]+\)/ig, "")
+    .replace(/Direct3D\d*.*$/i, "").replace(/vs_\d_\d.*$/i, "")
+    .replace(/\/PCIe.*$/i, "").replace(/\/SSE2.*$/i, "")
+    .replace(/\s+/g, " ").trim();
+}
+function gpuVendor(s){
+  const t = String(s).toLowerCase();
+  if (/nvidia|geforce|\brtx\b|\bgtx\b|quadro|tesla|titan/.test(t)) return "nvidia";
+  if (/\bamd\b|radeon|\bati\b|\brx \d|vega/.test(t)) return "amd";
+  if (/intel|\buhd\b|\biris\b|\barc\b/.test(t)) return "intel";
+  if (/apple/.test(t)) return "apple";
+  return "other";
+}
+function matchGpu(model){
+  const kr = gpuKey(model);
+  if (!kr) return null;
+  const list = gpuKeys();
+  const exact = list.find(x => x.k === kr);
+  if (exact) return {g: exact.g, variants: 1};
+  // o navegador não informa a memória: usa as variantes do mesmo modelo (ex.: RTX 3060 12 GB e 8 GB)
+  const vars = list.filter(x => x.k.startsWith(kr + " ")
+    && x.k.slice(kr.length).trim().split(" ").every(t => /^(\d+|gb|mb|gddr\d+x?|oem|d5|d6|lhr)$/.test(t)));
+  if (vars.length){
+    vars.sort((a, b) => b.g.vram - a.g.vram);
+    return {g: vars[0].g, variants: vars.length};
+  }
+  // contido no nome detectado: só aceita sobras sem variante (Ti, Super, XT...), para não errar o modelo
+  const padded = " " + kr + " ";
+  let best = null;
+  for (const x of list){
+    if (x.k.length < 5 || !/\d/.test(x.k)) continue;
+    if (!padded.includes(" " + x.k + " ")) continue;
+    const rest = padded.replace(" " + x.k + " ", " ").trim().split(" ").filter(Boolean);
+    if (rest.every(t => /^(\d+|gb|mb|oem|d5|d6|lhr|rev)$/.test(t)) && (!best || x.k.length > best.k.length)) best = x;
+  }
+  return best ? {g: best.g, variants: 1} : null;
+}
+let GPU_DET = null;
+const SYS = {webgl: 0, tex: 0, api: "", hz: 0};
+/* taxa de atualização da tela: mede alguns quadros e arredonda para o valor comum mais próximo */
+function measureHz(){
+  if (SYS.hz) return;
+  let n = 0, t0 = 0;
+  const step = t => {
+    if (!t0) t0 = t;
+    n++;
+    if (n < 40){ requestAnimationFrame(step); return; }
+    const fps = (n - 1) * 1000 / (t - t0);
+    const common = [30, 48, 50, 60, 75, 90, 100, 120, 144, 165, 180, 240, 360];
+    let best = Math.round(fps), d = 6;
+    common.forEach(c => { if (Math.abs(c - fps) < d){ d = Math.abs(c - fps); best = c; } });
+    SYS.hz = best;
+    const el = document.getElementById("mg-hz");
+    if (el){ el.hidden = false; el.querySelector("b").textContent = best + " Hz"; }
+  };
+  requestAnimationFrame(step);
+}
+function sysChips(){
+  const out = [];
+  const dpr = window.devicePixelRatio || 1;
+  out.push(["Tela", Math.round(screen.width * dpr) + "×" + Math.round(screen.height * dpr)]);
+  if (SYS.api) out.push(["API gráfica", SYS.api]);
+  if (SYS.webgl) out.push(["WebGL", SYS.webgl === 2 ? "2.0" : "1.0"]);
+  if (SYS.tex) out.push(["Textura máx.", fmt(SYS.tex) + " px"]);
+  if (navigator.hardwareConcurrency) out.push(["Threads da CPU", String(navigator.hardwareConcurrency)]);
+  if (navigator.deviceMemory) out.push(["RAM", (navigator.deviceMemory >= 8 ? "8+" : navigator.deviceMemory) + " GB"]);
+  return out;
+}
+function infoChips(extra){
+  const all = [...extra, ...sysChips()];
+  const hz = `<li id="mg-hz" ${SYS.hz ? "" : "hidden"}><span>Atualização</span><b>${SYS.hz ? SYS.hz + " Hz" : ""}</b></li>`;
+  return `<ul class="mg-info">${all.map(([k, v]) => `<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join("")}${hz}</ul>`;
+}
+function detectGPU(){
+  if (GPU_DET) return GPU_DET;
+  let raw = "";
+  try{
+    const c = document.createElement("canvas");
+    let gl = c.getContext("webgl2"), ver = 2;
+    if (!gl){ gl = document.createElement("canvas").getContext("webgl") || document.createElement("canvas").getContext("experimental-webgl"); ver = 1; }
+    if (gl){
+      const ext = gl.getExtension("WEBGL_debug_renderer_info");
+      raw = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+      SYS.webgl = ver;
+      try{ SYS.tex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 0; }catch(e){}
+      const lose = gl.getExtension("WEBGL_lose_context");
+      if (lose) lose.loseContext();
+    }
+  }catch(e){}
+  SYS.api = /d3d11|direct3d/i.test(raw) ? "Direct3D 11" : /d3d12/i.test(raw) ? "Direct3D 12" : /metal/i.test(raw) ? "Metal" : /vulkan/i.test(raw) ? "Vulkan" : /opengl|\/pcie|sse2/i.test(raw) ? "OpenGL" : "";
+  const model = cleanGpuModel(raw);
+  if (!model || /swiftshader|llvmpipe|software|basic render|^webkit webgl$|^mozilla$/i.test(raw)){
+    return GPU_DET = {status: "unknown", model: ""};
+  }
+  const vendor = gpuVendor(raw + " " + model);
+  const laptop = /laptop|mobile|max-?q/i.test(raw);
+  if (vendor === "amd") return GPU_DET = {status: "amd", model};
+  if (vendor === "nvidia"){
+    const m = matchGpu(model);
+    if (m) return GPU_DET = {status: "found", model, gpu: m.g, variants: m.variants, laptop: laptop && m.g.segment !== "notebook"};
+    return GPU_DET = {status: "missing", model, vendor};
+  }
+  return GPU_DET = {status: "missing", model, vendor};
+}
+
+const VENDOR_LABEL = {nvidia:"NVIDIA", intel:"Intel", apple:"Apple", other:""};
+function myGpuHTML(){
+  const d = detectGPU();
+  const ic = {
+    chip: '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
+    info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+    soon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+  };
+  const head = `<p class="mg-eyebrow"><span class="mg-dot"></span>Sua placa de vídeo</p>`;
+  const priv = "";
+  let body;
+  if (d.status === "found"){
+    const g = d.gpu;
+    body = `<div class="mg-media">${gpuImg(g)}</div>
+      <div class="mg-body">
+        ${head}
+        <h2>${esc(g.name)}</h2>
+        <p class="mg-sub">${g.year} · ${SEG[g.segment]} · ${esc(g.chip)} · ${esc(g.arch)}</p>
+        <div class="mg-pill ok">Encontrada no banco de dados</div>
+        <dl class="mg-stats">
+          <div><dt>Memória</dt><dd>${vram(g.vram)} ${esc(g.mem)}</dd></div>
+          <div><dt>Clock</dt><dd>${clocks(g)}</dd></div>
+          <div><dt>Banda</dt><dd>${bwFmt(g.bw)}</dd></div>
+        </dl>
+        ${d.laptop ? `<p class="mg-note">Você parece usar a versão de notebook. Mostramos a versão de desktop como referência.</p>` : ""}
+        ${infoChips([["Consumo", tdpFmt(g.tdp)], ["Barramento", busFmt(g.bus)], ["Processo", g.process], ["Interface", g.iface], ["Lançamento", priceFmt(g.msrp)]].filter(x => x[1] && x[1] !== "—"))}
+        ${d.variants > 1 ? `<p class="mg-note">Esse modelo teve versões com memória diferente. Mostramos a de maior capacidade.</p>` : ""}
+        <div class="mg-actions"><a class="btn solid" href="#/placa/${esc(g.id)}">Ver detalhes</a></div>
+        ${priv}
+      </div>`;
+  } else if (d.status === "amd"){
+    body = `<div class="mg-media mg-icon">${ic.soon}</div>
+      <div class="mg-body">
+        ${head}
+        <h2>${esc(d.model)}</h2>
+        <p class="mg-sub">AMD</p>
+        <div class="mg-pill soon">Em breve</div>
+        <p class="mg-msg">Em breve placas da AMD no TechMQX. Por enquanto o arquivo cobre as placas NVIDIA de 1995 a 2025.</p>
+        ${infoChips([])}
+        ${priv}
+      </div>`;
+  } else if (d.status === "missing"){
+    const v = VENDOR_LABEL[d.vendor];
+    body = `<div class="mg-media mg-icon">${ic.info}</div>
+      <div class="mg-body">
+        ${head}
+        <h2>${esc(d.model)}</h2>
+        ${v ? `<p class="mg-sub">${v}</p>` : ""}
+        <div class="mg-pill warn">GPU não encontrada no banco de dados</div>
+        ${infoChips([])}
+        <div class="mg-actions"><button type="button" class="btn" data-act="focus-search">Buscar outra placa</button></div>
+        ${priv}
+      </div>`;
+  } else {
+    body = `<div class="mg-media mg-icon">${ic.chip}</div>
+      <div class="mg-body">
+        ${head}
+        <h2>Não foi possível identificar</h2>
+        <div class="mg-pill warn">GPU não encontrada no banco de dados</div>
+        <p class="mg-msg">Seu navegador não informou o modelo da placa de vídeo. Isso é comum em navegadores com proteção de privacidade e em computadores sem placa dedicada.</p>
+        ${infoChips([])}
+        <div class="mg-actions"><button type="button" class="btn" data-act="focus-search">Buscar uma placa</button></div>
+      </div>`;
+  }
+  return `<section class="mygpu-sec" id="mygpu" aria-label="Sua placa de vídeo"><div class="wrap"><article class="mygpu">${body}</article></div></section>`;
+}
+
+
+/* ---------- resoluções recomendadas (estimativa por desempenho, memória e época) ---------- */
+const RES = [
+  {w:640,h:480,tag:""},{w:800,h:600,tag:""},{w:1024,h:768,tag:""},{w:1280,h:720,tag:"HD"},
+  {w:1920,h:1080,tag:"Full HD"},{w:2560,h:1440,tag:"QHD"},{w:3840,h:2160,tag:"4K"},{w:7680,h:4320,tag:"8K"}
+];
+const resName = r => `${r.w}×${r.h}`;
+function resFlagship(y){
+  if (y <= 1996) return 0;
+  if (y <= 1998) return 1;
+  if (y <= 2002) return 2;
+  if (y <= 2005) return 3;
+  if (y <= 2008) return 4;
+  return 5;
+}
+const RES_TOP = {};
+GPUS.forEach(g => {
+  if (g.segment !== "desktop" && g.segment !== "titan") return;
+  const p = PERF[g.id] ?? 0;
+  if (p > (RES_TOP[g.year] || 0)) RES_TOP[g.year] = p;
+});
+function resRec(g){
+  if (g.segment === "accelerator") return null;
+  const p = PERF[g.id] ?? 0, y = g.year;
+  let t;
+  if (y >= 2014){
+    const th = y <= 2017 ? {qhd:14, uhd:25} : y <= 2019 ? {qhd:22, uhd:38} : y <= 2021 ? {qhd:24, uhd:50}
+             : y <= 2024 ? {qhd:31, uhd:56} : {qhd:36, uhd:66};
+    t = p >= th.uhd ? 6 : p >= th.qhd ? 5 : p >= 3.4 ? 4 : p >= 0.9 ? 3 : p >= 0.35 ? 2 : p >= 0.1 ? 1 : 0;
+    if (/Titan Z/.test(g.name)) t = 6;
+    else if (g.segment === "titan") t = Math.max(t, 5);
+  } else {
+    const top = Math.max(RES_TOP[y] || 0, RES_TOP[y - 1] || 0, p) || 1, r = p / top;
+    t = resFlagship(y) - (r >= 0.6 ? 0 : r >= 0.35 ? 1 : r >= 0.12 ? 2 : 3);
+    if (/\bGX2\b|GTX (295|590|690)\b/.test(g.name)) t++;
+    t = Math.min(t, resFlagship(y));
+  }
+  if (y >= 2016){
+    const need = y >= 2021 ? [0,0,0,0,4096,8192,12288,24576] : [0,0,0,0,2048,6144,8192,24576];
+    while (t > 4 && g.vram < need[t]) t--;
+  }
+  if (g.segment !== "notebook" && g.vram >= 24576 && p >= (y <= 2021 ? 55 : 80) && y >= 2020) t = 7;
+  t = Math.max(0, Math.min(7, t));
+  const steps = [];
+  for (let i = Math.max(0, t - 2); i <= Math.min(7, t + 2); i++){
+    const d = i - t;
+    steps.push({i, kind: d === 0 ? "ideal" : d === -1 ? "good" : d < -1 ? "easy" : (d === 1 && i < 7) ? "edge" : "no"});
+  }
+  return {t, steps};
+}
+const RES_LABEL = {ideal:"Recomendada", good:"Muito bom", easy:"Folgado", edge:"No limite", no:"Não recomendada"};
+function resLabel(i){ const r = RES[i]; return r.tag ? `${resName(r)} (${r.tag})` : resName(r); }
+function resHTML(g){
+  const rec = resRec(g);
+  if (!rec){
+    return `<h2 class="section-title">Resoluções recomendadas</h2>
+      <div class="res-card"><p class="res-head">Sem saída de vídeo</p>
+      <p class="res-sub">Essa placa é um acelerador de computação e IA para servidores. Resolução de tela não se aplica.</p></div>`;
+  }
+  const best = RES[rec.t];
+  const pro = g.segment === "workstation" ? " Placa profissional: os valores consideram visualização 3D e CAD." : "";
+  return `<h2 class="section-title">Resoluções recomendadas</h2>
+    <div class="res-card">
+      <p class="res-head"><span class="res-big">${resName(best)}</span>${best.tag ? `<span class="res-tag">${best.tag}</span>` : ""}</p>
+      <p class="res-sub">Resolução ideal para esta placa na época do lançamento.${pro}</p>
+      <ul class="res-list">${rec.steps.map(s => `<li class="res-${s.kind}">
+        <span class="res-n"><b>${resName(RES[s.i])}</b>${RES[s.i].tag ? `<em>${RES[s.i].tag}</em>` : ""}</span>
+        <span class="res-pill">${RES_LABEL[s.kind]}</span></li>`).join("")}</ul>
+      <p class="res-note">Estimativa do TechMQX com base no desempenho relativo, na memória e na época da placa. Não são testes medidos.</p>
+    </div>`;
 }
 
 /* ---------- cartão ---------- */
@@ -1454,6 +1803,7 @@ function renderHome(){
         </div>
       </div>
     </section>
+    ${myGpuHTML()}
     <section class="browse">
       <div class="wrap">
           <div class="resultline" id="resultline" hidden></div>
@@ -1465,6 +1815,7 @@ function renderHome(){
   renderFilters();
   renderResults();
   startShowcase();
+  measureHz();
 }
 
 /* ---------- detalhe ---------- */
@@ -1495,6 +1846,7 @@ function renderDetail(id){
     ["API", g.api],
     ["Processo", g.process],
     ["Lançamento", priceFmt(g.msrp)],
+    ["Resolução recomendada", (() => { const r = resRec(g); return r ? resLabel(r.t) : "Sem saída de vídeo"; })()],
   ];
   document.getElementById("main").innerHTML = `
     <section class="wrap page page-detail">
@@ -1511,6 +1863,7 @@ function renderDetail(id){
         <button type="button" class="btn ${picked?'solid':''}" data-act="cmp" data-id="${g.id}" aria-pressed="${picked}">${picked ? "Na comparação" : "Comparar"}</button>
       </div>
       <dl class="spec">${facts.map(([l,v]) => `<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      ${resHTML(g)}
       ${s ? `<p class="gen-desc">${esc(s.lede)}</p>` : ""}
       ${sibs.length ? `<h2 class="section-title">Na mesma geração</h2>
         <ul class="list">${sibs.map(x => `<li><a href="#/placa/${x.id}"><span>${esc(x.name)}</span><span class="meta">${vram(x.vram)} · ${x.year}</span></a></li>`).join("")}</ul>` : ""}
@@ -1834,6 +2187,11 @@ document.addEventListener("click", e => {
   }
   if (el.dataset.act === "clear-saved"){ store.favorites = []; persist(); render(); return; }
   if (el.dataset.act === "back"){ goBack(); return; }
+  if (el.dataset.act === "focus-search"){
+    window.scrollTo({top: 0, behavior: "smooth"});
+    const qi = document.getElementById("q"); if (qi) setTimeout(() => qi.focus(), 250);
+    return;
+  }
   if (el.dataset.act === "reset-filters"){
     hs.q = ""; hs.decade = "all"; hs.series = "all"; hs.segments = [...SEGMENTS]; hs.rt = false;
     const qi = document.getElementById("q"); if (qi) qi.value = "";
