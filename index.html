@@ -1060,6 +1060,54 @@ body .tabbar .tab .count{top:0;left:calc(50% + 9px);display:grid;place-items:cen
 .cmp-actions{display:flex;flex-wrap:wrap;gap:10px}
 .cmp-actions .btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
 @media(max-width:599px){.page-detail .detail-actions .btn{flex-direction:column;gap:5px;height:66px;padding:0 4px;font-size:12.5px;border-radius:18px}}
+/* ===== salvos: compartilhar ao lado da estrela ===== */
+.row-share{position:absolute;right:14px;top:calc(50% + 4px);z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.row-share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.row-card:has(.row-share) .star{top:calc(50% - 42px);transform:none}
+@media(min-width:760px){
+.row-card:has(.row-share) .row-link{padding-right:124px}
+.row-card .row-share{width:42px;height:42px;right:20px;top:calc(50% - 21px)}
+.row-card:has(.row-share) .star{right:70px;top:calc(50% - 21px)}
+}
+/* ===== comparação mais organizada ===== */
+.cmp-page .cmp-spec-h{margin:32px 2px 12px}
+.cmp-page .pp-title{margin-top:28px}
+.cmp-page .note{max-width:none}
+@media(max-width:759px){
+.cmp-page .cmp-actions{display:grid;grid-template-columns:1fr;width:100%}
+.cmp-page .cmp-actions .btn{justify-content:center}
+.cmp-page .slot-top{grid-template-columns:104px minmax(0,1fr);align-items:center}
+.cmp-page .slot-thumb .gpu-img{aspect-ratio:4/3}
+.cmp-page .slot-txt h3{font-size:17px;margin-top:6px}
+}
+/* ===== destaque da mais rápida (discreto) ===== */
+.cmp-page .verdict.vd-hl{display:grid;grid-template-columns:1fr;gap:18px;padding:20px;border:1px solid var(--line);border-left:4px solid var(--accent);margin-top:8px}
+.vd-hl .vd-main{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+.vd-hl .vd-label{background:var(--accent-soft);padding:5px 11px;border-radius:999px}
+.vd-hl .vd-thumb{display:none}
+.vd-hl h2{margin:0;font-size:clamp(22px,5vw,28px)}
+.vd-hl .vd-gain{margin:0;font-size:14px;color:var(--muted)}
+.vd-hl .vd-gain b{color:var(--accent)}
+.vd-hl .vd-rank h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.vd-hl .vd-bars{margin:0;gap:12px}
+@media(min-width:760px){.cmp-page .verdict.vd-hl{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px;padding:24px 28px}}
+/* ===== título com os modelos ===== */
+@media(min-width:760px){.cmp-page .slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cmp-page .page-head .vs-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:clamp(20px,3vw,30px);line-height:1.25;margin:8px 0}
+.vs-item{display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);min-width:0}
+.vs-item .brand-ic{width:26px;height:26px;margin:0;flex:none;border-radius:6px}
+.vs-x{font-size:.6em;font-weight:700;text-transform:uppercase;color:var(--muted)}
+@media(max-width:759px){
+.cmp-page .page-head .vs-title{flex-direction:column;align-items:stretch;gap:6px;width:100%;font-size:17px}
+.vs-x{text-align:center}
+.vs-item{border-radius:16px}
+}
+/* ===== comparação no PC: nomes das placas fixos ao rolar ===== */
+@media(min-width:760px){
+  .cmp-page .tbl.cmp-desk{overflow:visible}
+  .cmp-page .cmp-desk thead th{position:sticky;top:var(--hdr,68px);z-index:5;box-shadow:0 1px 0 var(--line)}
+  .cmp-page .tbl.cmp-desk{border-top-left-radius:0;border-top-right-radius:0}
+}
 </style>
 </head>
 <body>
@@ -1663,7 +1711,7 @@ const isSearching = () => hs.q.trim() !== "" || activeFilters() > 0;
 const CHEV_L = `<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>`;
 const CHEV_R = `<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>`;
 
-function rowCard(g){
+function rowCard(g, withShare){
   const saved = store.favorites.includes(g.id);
   return `<article class="row-card">
     <a class="row-link" href="?placa=${g.id}">
@@ -1681,6 +1729,7 @@ function rowCard(g){
     </a>
     <button type="button" class="star ${saved ? 'on' : ''}" data-act="fav" data-id="${g.id}" aria-pressed="${saved}"
       aria-label="${saved ? 'Remover dos salvos' : 'Salvar'}: ${esc(g.name)}" title="${saved ? 'Remover dos salvos' : 'Salvar'}">${STAR_ICON}</button>
+    ${withShare === true ? `<button type="button" class="row-share" data-share="/placa/${g.id}" data-title="${esc(g.name)}" aria-label="Compartilhar ${esc(g.name)}" title="Compartilhar">${ICON.share}</button>` : ""}
   </article>`;
 }
 function bannerCard(g){
@@ -2234,7 +2283,6 @@ document.addEventListener("click", e => {
 
 /* ---------- comparar ---------- */
 const CMP = [
-  {label:"Desempenho (RTX 4090 = 100)", v:g => perfFmt(g), s:g => PERF[g.id] ?? null, m:"max"},
   {label:"Ano", v:g => String(g.year)},
   {label:"Segmento", v:g => SEG[g.segment]},
   {label:"Arquitetura", v:g => g.arch},
@@ -2307,7 +2355,7 @@ function verdictAndTables(gpus){
     vSub = "Não há índice de desempenho para essas placas.";
   } else if (top.length === gpus.length){
     vTitle = "Empate técnico";
-    vSub = `${gpus.length === 2 ? "As duas placas têm" : "Todas as placas têm"} o mesmo índice de desempenho (${perfFmt(top[0])}).`;
+    vSub = `${gpus.length === 2 ? "As duas placas têm" : "Todas as placas têm"} o mesmo desempenho.`;
   } else if (top.length > 1){
     vTitle = "Empate entre " + top.map(g => g.name).join(" e ");
     const p = perfPair(top[0], last);
@@ -2323,7 +2371,7 @@ function verdictAndTables(gpus){
     const v = perfOf(g) ?? 0;
     const pct = topIdx ? Math.max(0.8, (v / topIdx) * 100) : 0;
     return `<div class="vd-row ${top.length === 1 && top[0].id === g.id ? 'top' : ''}">
-      <span class="nm">${esc(g.name)}</span><span class="n">índice ${perfFmt(g)}</span>
+      <span class="nm">${ranked.findIndex(x => perfOf(x) === perfOf(g)) + 1}º · ${esc(g.name)}</span>
       <div class="vd-track"><div class="vd-fill" style="width:${pct}%"></div></div></div>`;
   }).join("");
   const pairs = [];
@@ -2332,18 +2380,18 @@ function verdictAndTables(gpus){
     if (p.tie) return `<article class="pp">
         <p class="pp-names"><span>${esc(p.g1.name)}</span><span class="pp-x">×</span><span>${esc(p.g2.name)}</span></p>
         <div class="pp-big"><span class="pp-pct">0%</span><span class="pp-lbl">Empate técnico</span></div>
-        <div class="pp-bars">${[p.g1, p.g2].map(g => `<div class="pp-bar"><div class="pp-bh"><span class="pp-bn">${esc(g.name)}</span><span class="pp-bi">índice ${perfFmt(g)}</span></div><div class="pp-bt"><div class="pp-bf" style="width:100%"></div></div></div>`).join("")}</div></article>`;
+        <div class="pp-bars">${[p.g1, p.g2].map(g => `<div class="pp-bar"><div class="pp-bh"><span class="pp-bn">${esc(g.name)}</span></div><div class="pp-bt"><div class="pp-bf" style="width:100%"></div></div></div>`).join("")}</div></article>`;
     const lowPct = Math.max(1.5, (p.lo / p.hi) * 100);
     return `<article class="pp">
         <p class="pp-names"><span>${esc(p.g1.name)}</span><span class="pp-x">×</span><span>${esc(p.g2.name)}</span></p>
         <div class="pp-big"><span class="pp-pct">+${PCT.format(p.adv)}%</span><span class="pp-lbl">mais rápida</span><span class="pp-times">${timesFmt(p.times)}</span></div>
         <div class="pp-bars">
           <div class="pp-bar win">
-            <div class="pp-bh"><span class="pp-bn">${esc(p.best.name)}</span><span class="pp-bi">índice ${perfFmt(p.best)}</span></div>
+            <div class="pp-bh"><span class="pp-bn">${esc(p.best.name)}</span></div>
             <div class="pp-bt"><div class="pp-bf" style="width:100%"><span>+${PCT.format(p.adv)}% mais rápida</span></div></div>
           </div>
           <div class="pp-bar">
-            <div class="pp-bh"><span class="pp-bn">${esc(p.worst.name)}</span><span class="pp-bi">índice ${perfFmt(p.worst)}</span></div>
+            <div class="pp-bh"><span class="pp-bn">${esc(p.worst.name)}</span></div>
             <div class="pp-bt"><div class="pp-bf" style="width:${lowPct}%"></div></div>
             <span class="pp-slow">${PCT.format(p.slow)}% mais lenta</span>
           </div>
@@ -2359,22 +2407,26 @@ function verdictAndTables(gpus){
       <div class="cmp-row ${row.ok && row.winIds.includes(g.id) ? 'best' : ''}"><span class="cmp-name">${esc(g.name)}</span><span class="cmp-val">${esc(r.v(g))}</span></div>`).join("")}</section>`;
   }).join("");
   return `
-    <div class="verdict">
-      <span class="vd-label">Mais rápida</span>
-      <h2>${esc(vTitle)}</h2>
-      <div class="vd-sub"><p class="vd-txt">${vSub}</p></div>
-      <div class="vd-bars">${bars}</div>
+    <div class="verdict vd-hl">
+      <div class="vd-main">
+        <span class="vd-label">Mais rápida</span>
+        ${top.length === 1 && gpus.length > 1 ? `<div class="vd-thumb">${gpuImg(top[0])}</div>` : ""}
+        <h2>${esc(vTitle)}</h2>
+        ${top.length === 1 && topIdx != null ? `<p class="vd-gain"><b>+${PCT.format(perfPair(top[0], last).adv)}%</b> sobre a ${esc(last.name)}</p>` : `<p class="vd-txt">${vSub}</p>`}
+      </div>
+      <div class="vd-rank"><h3>Classificação</h3><div class="vd-bars">${bars}</div></div>
     </div>
     <div class="pp-wrap">
       <h3 class="pp-title">${gpus.length > 2 ? "Placa a placa" : "Diferença de desempenho"}</h3>
       <div class="pp-grid">${pairCards}</div>
     </div>
+    <h3 class="pp-title cmp-spec-h">Especificações</h3>
     <div class="tbl cmp-desk"><table>
       <thead><tr><th></th>${gpus.map(g => `<th><a href="?placa=${g.id}">${esc(g.name)}</a></th>`).join("")}</tr></thead>
       <tbody>${rowsDesk}</tbody>
     </table></div>
     <div class="cmp-mob">${sectionsMob}</div>
-    <p class="note">Em cada linha, o valor destacado é o melhor entre as placas: maior, ou menor em consumo e preço. Linhas com dado faltando ou tipos diferentes não têm vencedor. O veredito e as diferenças percentuais vêm do índice de desempenho (linha de cima), não da contagem de especificações. Preço de lançamento em dólar da época, nos EUA.</p>`;
+    <p class="note">Em cada linha, o valor destacado é o melhor entre as placas: maior, ou menor em consumo e preço. Linhas com dado faltando ou tipos diferentes não têm vencedor. O veredito e as diferenças percentuais consideram o desempenho em jogos, não da contagem de especificações. Preço de lançamento em dólar da época, nos EUA.</p>`;
 }
 function renderCompare(){
   document.title = "Comparar — TechMQX";
@@ -2393,7 +2445,6 @@ function renderCompare(){
             <p class="sm">${esc(g.chip)} · ${SEG[g.segment]}</p>
           </div>
         </div>
-        <p class="slot-about">${esc(sobreGPU(g))}</p>
         <div class="slot-foot">
           <a class="card-btn" href="?placa=${g.id}">Detalhes</a>
           <button type="button" class="remove" data-act="untake" data-id="${g.id}" aria-label="Remover ${esc(g.name)}">Remover</button>
@@ -2423,7 +2474,7 @@ function renderCompare(){
       <header class="page-head">
         <div>
           <p class="eyebrow">Comparar</p>
-          <h1>Lado a lado</h1>
+          ${gpus.length >= 2 ? `<h1 class="vs-title">${gpus.map(g => `<span class="vs-item">${brandIcon(g)}<span>${esc(g.name)}</span></span>`).join(`<span class="vs-x">vs</span>`)}</h1>` : "<h1>Lado a lado</h1>"}
           <p class="muted page-sub">Escolha de uma a três placas. O veredito e a tabela aparecem quando houver duas.</p>
         </div>
         <div class="cmp-actions">${gpus.length >= 2 ? `<button type="button" class="btn solid" data-share="/comparar?p=${gpus.map(g => g.id).join(",")}" data-title="${esc(gpus.map(g => g.name).join(" x "))}">${ICON.share}<span>Compartilhar comparação</span></button>` : ""}${gpus.length ? '<button type="button" class="btn" data-act="clear">Limpar comparação</button>' : ''}</div>
@@ -2449,7 +2500,7 @@ function renderSaved(){
         ${gpus.length ? '<button type="button" class="btn" data-act="clear-saved">Limpar salvos</button>' : ""}
       </header>
       ${gpus.length
-        ? `<div class="results-list">${gpus.map(rowCard).join("")}</div>`
+        ? `<div class="results-list">${gpus.map(g => rowCard(g, true)).join("")}</div>`
         : `<div class="empty saved-empty">
              <p>Toque na estrela de uma placa para guardá-la aqui.</p>
              <a class="btn solid" href="?" style="margin-top:16px;display:inline-flex">Ir para o início</a>
@@ -2472,7 +2523,7 @@ function sobreGPU(g, comNota = true){
   if (g.vram > 0) f.push(`Tem ${vram(g.vram)} de memória ${g.mem}${g.bw > 0 ? `, barramento de ${g.bus} bits e banda de ${bwFmt(g.bw)}` : ""}.`);
   if (g.rtCores) f.push(g.vendor === "amd" ? "Traz aceleradores de ray tracing em hardware." : "Traz núcleos RT para ray tracing e Tensor Cores para IA e DLSS.");
   const pp = placarPos(g);
-  if (pp) f.push(`No Placar ela ocupa a ${pp.pos}ª posição entre ${pp.total} placas, com índice ${perfFmt(g)} (RTX 4090 = 100).`);
+  if (pp) f.push(`No Placar ela ocupa a ${pp.pos}ª posição entre ${pp.total} placas.`);
   const en = [];
   if (g.tdp) en.push(`consumo de ${tdpFmt(g.tdp)}`);
   if (g.msrp) en.push(`preço de lançamento de ${priceFmt(g.msrp)}`);
@@ -2516,7 +2567,7 @@ function renderPlacar(){
           <p class="eyebrow">Placar</p>
           <h1 style="margin-top:10px">Da mais forte à mais fraca</h1>
         </div>
-        <p class="muted" style="max-width:48ch">Índice de desempenho gráfico relativo, com a RTX 4090 = 100. Empates dividem a mesma posição.</p>
+        <p class="muted" style="max-width:48ch">Ordenado pelo desempenho gráfico. Empates dividem a mesma posição.</p>
       </header>
       <ol class="list" style="list-style:none">${rows}</ol>
       <p class="note placar-note">${esc(PERF_META.aviso)}</p>
