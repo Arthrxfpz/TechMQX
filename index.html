@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TechMQX — placas NVIDIA e AMD</title>
-<meta name="description" content="Arquivo das placas NVIDIA de 1995 a 2025, com especificações, linha do tempo e comparação.">
+<meta name="description" content="Arquivo das placas NVIDIA de 1995 a 2025, com especificações e comparação.">
 <meta name="theme-color" content="#0b0f0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffffff'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23000000'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://tpucdn.com" crossorigin>
@@ -53,9 +53,9 @@
   --line-2:rgba(40,80,20,.16);
   --fg:#101a0c;
   --muted:#5c6b58;
-  --accent:#3f7d12;
+  --accent:#1d63d8;
   --accent-ink:#ffffff;
-  --accent-soft:rgba(63,125,18,.10);
+  --accent-soft:rgba(29,99,216,.10);
   --grad:linear-gradient(135deg,#7bc21a,#3f7d12);
   --grad-text:linear-gradient(135deg,#65a30d,#2f6b0a);
   --glass:rgba(243,246,240,.92);
@@ -74,7 +74,7 @@ button{cursor:pointer;-webkit-appearance:none;appearance:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .muted{color:var(--muted)}
-.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
 @media(min-width:760px){.wrap{padding:0 24px}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .eyebrow::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--grad)}
@@ -142,7 +142,7 @@ svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-wi
 .filters.open{display:flex}
 @media(min-width:960px){.filters{display:flex}}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills-scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.pills-scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding-inline:20px}
 @media(min-width:760px){.pills-scroll{margin:0;padding:2px 0}}
 .pills-scroll::-webkit-scrollbar{display:none}
 .pill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;transition:all .2s}
@@ -166,7 +166,7 @@ svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-wi
 /* cartão */
 .card{position:relative;display:flex;flex-direction:column;background:linear-gradient(170deg,var(--panel-3) 0%,var(--panel) 42%);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--card-shadow);transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad);opacity:.0;transition:opacity .25s}
-.card:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:var(--card-shadow),0 24px 40px -26px rgba(163,230,53,.35)}
+.card:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:var(--card-shadow),0 24px 40px -26px rgba(90,162,255,.35)}
 .card:hover::before{opacity:1}
 .card-link{display:flex;flex-direction:column;flex:1;padding:18px 18px 16px}
 .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -200,7 +200,26 @@ svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-wi
 .back-fixed:hover svg{transform:translateX(-2px)}
 .back-fixed:active{transform:scale(.96)}
 .back-fixed:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.page-detail{padding-top:52px}
+.page-detail{padding-top:22px}
+.namebar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 8px) max(14px,env(safe-area-inset-left,0px)) 10px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line-2);box-shadow:0 14px 30px -22px rgba(0,0,0,.7);transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+.namebar.on{transform:none;opacity:1;pointer-events:auto}
+.namebar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--grad);transform:scaleX(var(--prog,0));transform-origin:left;transition:transform .15s linear}
+.nb-back{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel);display:grid;place-items:center;color:var(--fg);transition:color .2s,border-color .2s,transform .2s}
+.nb-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nb-back:hover{color:var(--accent);border-color:var(--accent)}
+.nb-back:active{transform:scale(.94)}
+.nb-name{display:flex;align-items:center;min-width:0;flex:1;font:600 16px/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
+.nb-name>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;animation:nbIn .5s cubic-bezier(.2,.8,.2,1) both}
+.nb-name .brand-ic{width:24px;height:24px;margin-right:10px;vertical-align:middle;animation:nbIn .5s .05s cubic-bezier(.2,.8,.2,1) both}
+.nb-name .brand-amd{border-radius:6px}
+@keyframes nbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:960px){.namebar{padding-left:max(24px,calc((100vw - 1180px)/2 + 24px));padding-right:max(24px,calc((100vw - 1180px)/2 + 24px))}}
+@media(prefers-reduced-motion:reduce){.namebar,.nb-name>span,.nb-name .brand-ic{transition:none;animation:none}}
+.back-link{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);font:600 14px/1 Inter,system-ui,sans-serif;color:var(--fg);transition:color .2s,border-color .2s}
+.back-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.back-link:hover{color:var(--accent);border-color:var(--accent)}
+.back-link:hover svg{transform:translateX(-2px)}
+.back-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes backIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media(min-width:960px){.back-fixed{left:max(24px,calc((100vw - 1180px)/2 - 8px))}}
 @media(prefers-reduced-motion:reduce){.back-fixed{animation:none}}
@@ -222,16 +241,32 @@ svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-wi
 .list li+li{border-top:1px solid var(--line)}
 .list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 18px;font-weight:500;transition:background .2s,color .2s}
 .list a:hover{background:var(--panel-2);color:var(--accent)}
+.list li.rv-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 18px}
+.rv-info{display:flex;flex-direction:column;gap:3px;min-width:0;font-weight:500}
+.rv-info>span{display:block}
+.list .rv-info .meta{display:block;text-align:left}
+.rv-acts{display:flex;gap:8px}
+.list .rv-acts .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;font-size:13.5px;font-weight:600;text-decoration:none}
+.list .rv-acts .btn.solid:hover{color:var(--accent-ink)}
+@media(max-width:479px){.rv-acts{width:100%}.list .rv-acts .btn{flex:1}}
 .list .meta{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 
-/* linha do tempo */
-.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line-2);display:flex;flex-direction:column;gap:28px}
-.timeline>li{position:relative}
-.timeline>li::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--bg),var(--glow)}
-.tl-years{font-size:12.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
-.timeline h2{font-size:26px;margin-top:6px}
-.timeline .gen-desc{margin-top:8px}
-.timeline .list{margin-top:14px}
+
+/* placar */
+.pl-rank{width:36px;flex-shrink:0;text-align:center;font:600 15px "Space Grotesk",sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.pl-rank.top{color:var(--accent)}
+.pl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.pl-name{font-weight:600;overflow-wrap:anywhere;line-height:1.3}
+.pl-main .sm{margin-top:0}
+.pl-bar{height:6px;border-radius:999px;background:var(--panel-3);overflow:hidden}
+.pl-bar span{display:block;height:100%;min-width:3px;border-radius:inherit;background:var(--grad)}
+.pl-score{min-width:70px;text-align:right;font:600 16px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.placar-note{margin-top:16px}
+.slot-about{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
+.about{margin:18px 0 0;font-size:15px;line-height:1.6;color:var(--fg);max-width:70ch}
+.brand-row{display:inline-flex;align-items:center;gap:0}
+.spec .brand-row .brand-ic{width:24px;height:24px;margin-right:9px;vertical-align:middle}
+.brand-amd{border-radius:6px}
 
 /* comparar */
 .tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--card-shadow);-webkit-overflow-scrolling:touch}
@@ -303,7 +338,6 @@ td.best{color:var(--accent);font-weight:700;background:var(--accent-soft)}
   .spec>div{padding:12px 13px}
   .spec dd{font-size:14px}
   .list a{min-height:54px;padding:11px 14px}
-  .timeline h2{font-size:23px}
   .card-link{padding:16px 16px 14px}
   .card h3{font-size:19px}
   .card-actions button{height:40px}
@@ -321,9 +355,9 @@ td.best{color:var(--accent);font-weight:700;background:var(--accent-soft)}
   --line-2:rgba(255,255,255,.17);
   --fg:#ffffff;
   --muted:#8c8c8c;
-  --accent:#9be15d;
+  --accent:#5aa2ff;
   --accent-ink:#000000;
-  --accent-soft:rgba(155,225,93,.10);
+  --accent-soft:rgba(90,162,255,.12);
   --grad:#ffffff;
   --grad-text:#ffffff;
   --glass:rgba(0,0,0,.86);
@@ -339,9 +373,9 @@ td.best{color:var(--accent);font-weight:700;background:var(--accent-soft)}
   --line-2:rgba(0,0,0,.16);
   --fg:#000000;
   --muted:#6b6b6b;
-  --accent:#3f7d12;
+  --accent:#1d63d8;
   --accent-ink:#ffffff;
-  --accent-soft:rgba(63,125,18,.10);
+  --accent-soft:rgba(29,99,216,.10);
   --grad:#000000;
   --grad-text:#000000;
   --glass:rgba(255,255,255,.92);
@@ -349,10 +383,10 @@ td.best{color:var(--accent);font-weight:700;background:var(--accent-soft)}
   --glow:0 8px 20px -12px rgba(0,0,0,.35);
 }
 body{background:var(--bg)}
-.tl > li::before,.timeline>li::before{box-shadow:0 0 0 4px var(--bg)}
+
 .card:hover{box-shadow:var(--card-shadow),0 22px 40px -28px rgba(255,255,255,.18)}
 .card:hover{border-color:var(--line-2)}
-.stat::after{background:rgba(155,225,93,.08)}
+.stat::after{background:rgba(90,162,255,.08)}
 .search input:focus,.field select:focus{border-color:var(--fg)}
 .search input:focus{box-shadow:0 0 0 4px rgba(255,255,255,.08)}
 ::selection{background:#ffffff;color:#000000}
@@ -546,8 +580,8 @@ body{background:var(--bg)}
 .shelf-count{font-size:13px;color:var(--muted)}
 .shelf-nav{margin-left:auto;display:none}
 @media(min-width:900px){.shelf-nav{display:flex}}
-.shelf-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-@media(min-width:760px){.shelf-track{margin:0 -24px;padding:4px 24px 14px}}
+.shelf-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px;padding:4px 20px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+@media(min-width:760px){.shelf-track{margin:0 -24px;padding:4px 24px 16px;scroll-padding-inline:24px}}
 .shelf-track::-webkit-scrollbar{display:none}
 .banner{position:relative;flex:0 0 72%;max-width:320px;scroll-snap-align:start;background:linear-gradient(170deg,var(--panel-3),var(--panel) 55%);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--card-shadow);transition:transform .25s var(--ease),border-color .25s}
 @media(min-width:760px){.banner{flex-basis:280px}}
@@ -804,7 +838,7 @@ body.sheet-open{overflow:hidden}
 
 /* ===== ajustes mobile ===== */
 @media(max-width:759px){
-  .wrap.page.page-detail{padding-top:68px}
+  .wrap.page.page-detail{padding-top:16px}
   .showcase{padding:14px 0 4px}
   .sc-slide{gap:14px}
   .sc-media .gpu-img{aspect-ratio:16/9;border-radius:var(--r)}
@@ -876,13 +910,37 @@ body.sheet-open{overflow:hidden}
 .res-big{font:600 clamp(26px,7vw,34px)/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
 .res-tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:700}
 .res-sub{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
-.res-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.res-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:var(--r-s);background:var(--panel-2);border:1px solid var(--line)}
+.res-key-h{margin:22px 0 0;font:600 15px Inter,system-ui,sans-serif;color:var(--fg)}
+.res-key{list-style:none;margin:12px 0 0;padding:4px 0;display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media(min-width:560px){.res-key{grid-template-columns:1fr 1fr;column-gap:28px}}
+.rk{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 2px;border-bottom:1px solid var(--line);font:500 15px/1.2 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.rk-n{flex:0 1 auto;min-width:0;white-space:nowrap;font-weight:600}
+.rk-fps{margin-left:auto;font:600 13px Inter,sans-serif;color:var(--muted);white-space:nowrap}
+.rk-best{background:var(--accent-soft);border-radius:var(--r-s);padding-left:10px;padding-right:10px;border-bottom-color:transparent;margin:0 -10px}
+.rk-best .rk-fps{color:var(--accent)}
+.rk-n em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);margin-left:6px;letter-spacing:.02em}
+.rk-rec{font:700 10.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);padding:3px 8px;border-radius:999px;background:var(--accent-soft)}
+.rk-sq,.res-legend .rk-sq{display:inline-block;width:16px;height:16px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.28);background:#4caf50}
+.rk-warn .rk-sq{background:#fdd835}
+.rk-edge .rk-sq{background:#ff9800}
+.rk-no .rk-sq{background:#e53935}
+.rk-sq.g{background:#4caf50}.rk-sq.y{background:#fdd835}.rk-sq.o{background:#ff9800}.rk-sq.r{background:#e53935}
+.res-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:12px 14px;border-radius:var(--r-s);background:var(--panel-2);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.res-legend>span{display:inline-flex;align-items:center;gap:7px}
+.res-legend .rk-sq{width:12px;height:12px}
+.res-cols{display:flex;justify-content:space-between;margin:18px 2px 8px;font:700 11px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.res-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.res-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.res-meter{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
+.res-meter i{height:6px;border-radius:999px;background:var(--line-2)}
+.res-meter i.on{background:var(--c,var(--accent))}
+.res-list li{display:block;padding:12px 14px 13px;border-radius:var(--r);background:var(--panel-2);border:1px solid var(--line);transition:border-color .2s}
 .res-n{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
+.res-n b{font:600 15px "Space Grotesk",Inter,sans-serif}
 .res-n b{font-weight:600;font-variant-numeric:tabular-nums}
 .res-n em{font-style:normal;font-size:12px;color:var(--muted)}
-.res-pill{flex:none;font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
-.res-ideal{border-color:var(--accent) !important;background:var(--accent-soft) !important}
+.res-pill{flex:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.res-ideal{border-color:var(--accent) !important;background:var(--accent-soft) !important;box-shadow:0 0 0 1px var(--accent) inset}
 .res-ideal .res-pill{background:var(--accent);color:var(--accent-ink);border-color:transparent}
 .res-good .res-pill,.res-easy .res-pill{color:var(--accent);border-color:transparent;background:var(--accent-soft)}
 .res-edge .res-pill{color:#b45309;border-color:rgba(217,119,6,.35);background:rgba(217,119,6,.1)}
@@ -890,10 +948,8 @@ body.sheet-open{overflow:hidden}
 .res-note{margin:14px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
 
 /* ===== resoluções: verde / laranja / vermelho ===== */
-:root{--res-green:#a3e635;--res-orange:#fb923c;--res-red:#f87171}
-:root[data-theme="light"]{--res-green:#3f7d12;--res-orange:#c2570c;--res-red:#dc2626}
-.res-list li{position:relative;overflow:hidden;padding-left:18px}
-.res-list li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bar,var(--line-2))}
+:root{--res-green:#5aa2ff;--res-orange:#fb923c;--res-red:#f87171}
+:root[data-theme="light"]{--res-green:#1d63d8;--res-orange:#c2570c;--res-red:#dc2626}
 .res-ideal,.res-good,.res-easy{--bar:var(--res-green);--c:var(--res-green)}
 .res-edge{--bar:var(--res-orange);--c:var(--res-orange)}
 .res-no{--bar:var(--res-red);--c:var(--res-red);opacity:1}
@@ -902,17 +958,16 @@ body.sheet-open{overflow:hidden}
 .res-good,.res-easy{background:color-mix(in srgb,var(--res-green) 6%,var(--panel-2)) !important}
 .res-ideal{background:color-mix(in srgb,var(--res-green) 14%,var(--panel-2)) !important;border-color:var(--res-green) !important}
 .res-list .res-pill{border:1px solid color-mix(in srgb,var(--c) 40%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
-.res-list .res-ideal .res-pill{background:var(--res-green);color:#0b1007;border-color:transparent}
+.res-list .res-ideal .res-pill{background:var(--res-green);color:#04101f;border-color:transparent}
 :root[data-theme="light"] .res-list .res-ideal .res-pill{color:#fff}
 .res-no .res-n b{color:var(--muted);font-weight:500}
 
 /* ===== lupa e seções ===== */
-.brand-ic{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:8px;border-radius:5px;font:800 11px/1 Inter,sans-serif;color:#fff;vertical-align:-3px;flex:none}
-.brand-ic.nv{background:#76b900}.brand-ic.am{background:#ed1c24}
+.brand-ic{display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-3px;flex:none;stroke:none}
+.search .brand-ic,.suggest .brand-ic{position:static;transform:none;left:auto;top:auto;margin-top:0}
+.suggest .pi-meta{display:flex;align-items:center}
+.suggest .pi-meta .brand-ic{width:18px;height:18px;margin-right:6px;vertical-align:middle}
 .rv-h{margin:18px 0 8px;font:700 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.rv{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:13px 14px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--panel-2);font-weight:600}
-.rv:hover{border-color:var(--accent)}
-.rv .meta{color:var(--muted);font-weight:500;font-size:12.5px;text-align:right}
 .zoom-btn{position:absolute;right:10px;bottom:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--glass);backdrop-filter:blur(8px);display:grid;place-items:center;color:var(--fg);transition:color .2s,border-color .2s,transform .2s}
 .zoom-btn:hover{color:var(--accent);border-color:var(--accent);transform:scale(1.06)}
 .zoom-btn svg{width:20px;height:20px}
@@ -926,16 +981,56 @@ body.sheet-open{overflow:hidden}
 .lb-bar button{min-width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:#fff;font-size:20px;font-weight:600}
 .lb-bar button:hover{background:rgba(255,255,255,.14)}
 .lb-hint{position:absolute;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;color:#d6e0d3;font-size:12.5px;pointer-events:none}
-.spec-nav{display:flex;gap:8px;overflow-x:auto;margin:20px -16px 0;padding:2px 16px 6px;scrollbar-width:none}
+.spec-nav{display:flex;gap:8px;overflow-x:auto;margin:20px -20px 0;padding:2px 20px 6px;scroll-padding-inline:20px;scrollbar-width:none}
 .spec-nav::-webkit-scrollbar{display:none}
 .spec-nav button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);font-size:13px;font-weight:600;color:var(--muted)}
 .spec-nav button:hover{color:var(--accent);border-color:var(--accent)}
-.spec-h{margin:28px 0 0;font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);scroll-margin-top:84px;display:flex;align-items:center;gap:10px}
+.spec-h{margin:28px 0 0;font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);scroll-margin-top:96px;display:flex;align-items:center;gap:10px}
+.spec-n{flex:none;min-width:22px;height:20px;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:700 11px/20px Inter,sans-serif;text-align:center;letter-spacing:0;font-variant-numeric:tabular-nums}
 .spec-h::after{content:"";flex:1;height:1px;background:var(--line-2)}
 .spec-h+.spec{margin-top:10px}
-#sec-res{scroll-margin-top:84px}
+#sec-res{scroll-margin-top:96px}
 @media(min-width:760px){.spec{grid-template-columns:repeat(3,1fr)}}
 .spec>div.wide{grid-column:1/-1}
+/* ===== topo e botões da página da placa ===== */
+.hc-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.hc-tags li{padding:4px 11px;border-radius:999px;border:1px solid var(--line-2);font-size:12.5px;font-weight:600;color:var(--muted)}
+.hc-tags .hc-mark{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.hc-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 20px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);position:relative;z-index:1}
+.hc-facts dt{font-size:12.5px;color:var(--muted)}
+.hc-facts dd{margin:3px 0 0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.page-detail .detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px}
+.page-detail .detail-actions .btn{width:100%;height:52px;padding:0 12px;font-size:15px}
+.page-detail .detail-actions .btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.page-detail .detail-actions .btn[data-act="fav"][aria-pressed="true"] svg{fill:currentColor}
+.hero-card .detail-actions{margin-top:20px;position:relative;z-index:1}
+.gp-top{margin-bottom:18px}
+@media(min-width:900px){
+.gp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.gp-top .gpu-img-lg{aspect-ratio:auto;height:100%;min-height:340px;max-height:460px;margin:0;border-radius:var(--r-xl)}
+.gp-top .hero-card{padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
+.gp-top .hero-card h1{font-size:clamp(30px,3.4vw,44px)}
+}
+.hc-year{display:flex;align-items:baseline;gap:6px;margin:0 0 10px;position:relative;z-index:1}
+.hc-year span{font-size:14px;color:var(--muted)}
+.hc-year time{font:700 17px/1.2 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--accent)}
+.nb-name>span.nb-year{flex:none;overflow:visible;margin-left:8px;color:var(--muted);font-weight:500}
+@media(min-width:760px){
+/* no computador a barra do nome fica logo abaixo do menu principal */
+.namebar{top:var(--hdr,68px);z-index:29;padding-top:8px}
+body:has(.namebar.on) .back-fixed{visibility:hidden}
+}
+/* ===== menu inferior do celular ===== */
+@media(max-width:759px){
+body .tabbar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:8px 6px;border-radius:26px}
+body .tabbar .tab{min-height:56px;gap:5px;padding:0;background:transparent;box-shadow:none;border-radius:16px;color:var(--muted);font-size:11px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+body .tabbar .tab svg{box-sizing:content-box;width:21px;height:21px;padding:5px 14px;border-radius:999px;transition:background .2s,transform .15s}
+body .tabbar .tab[aria-current="page"]{color:var(--accent);font-weight:700}
+body .tabbar .tab[aria-current="page"] svg{background:var(--accent-soft)}
+body .tabbar .tab:active svg{transform:scale(.92)}
+body .tabbar .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+body .tabbar .tab .count{top:0;left:calc(50% + 9px);display:grid;place-items:center;border-radius:999px;background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 2px var(--panel)}
+}
 </style>
 </head>
 <body>
@@ -952,6 +1047,7 @@ body.sheet-open{overflow:hidden}
 </header>
 
 <main id="main"></main>
+<div class="namebar" id="namebar"><button type="button" class="nb-back" data-act="back" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="nb-name" id="nb-name"></div></div>
 <nav class="tabbar" id="tabbar" aria-label="Navegação"></nav>
 <div class="tray" id="tray" hidden></div>
 <div id="sheet-root" hidden></div>
@@ -1094,21 +1190,21 @@ const ICON = {
   search:`<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
   sliders:`<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>`,
   library:`<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
-  timeline:`<svg viewBox="0 0 24 24"><path d="M4 12h16"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="12" r="2.5"/></svg>`,
   compare:`<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>`,
   bookmark:`<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`,
+  podium:`<svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="15" y="8" width="4" height="12" rx="1"/></svg>`,
   back:`<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`,
 };
 const PAGES = [
   {key:"home", to:"#/", label:"Início", short:"Início", icon:ICON.library},
-  {key:"linha", to:"#/linha", label:"Linha do tempo", short:"Linha", icon:ICON.timeline},
+  {key:"placar", to:"#/placar", label:"Placar", short:"Placar", icon:ICON.podium},
   {key:"comparar", to:"#/comparar", label:"Comparar", short:"Comparar", icon:ICON.compare},
   {key:"salvos", to:"#/salvos", label:"Salvos", short:"Salvos", icon:ICON.bookmark},
 ];
 function currentKey(){
   const p = (location.hash.replace(/^#/,"") || "/").split("?")[0];
   if (p.startsWith("/placa/")) return "home";
-  if (p === "/linha") return "linha";
+  if (p === "/placar") return "placar";
   if (p === "/comparar") return "comparar";
   if (p === "/salvos") return "salvos";
   return "home";
@@ -1395,36 +1491,60 @@ GPUS.forEach(g => {
   const p = PERF[g.id] ?? 0;
   if (p > (RES_TOP[g.year] || 0)) RES_TOP[g.year] = p;
 });
+/* 2014 em diante: FPS estimados a partir do índice (RTX 4090 = 100), calibrados nos resultados publicados
+   pelo TechPowerUp em Assassin's Creed Valhalla: RTX 4070 Ti 146 / 113 / 70 fps (1080p / 1440p / 4K) e
+   RX 7900 XT 160 / 127 / 78 fps. Isso dá ~2,43 fps por ponto de índice em 1080p e escalas de 0,77 (1440p) e 0,48 (4K).
+   Para jogos de 2026, assumimos 1,2× mais pesados que esse teste. Épocas anteriores pesavam menos (fator de época). */
+const FPS_PER_INDEX_1080 = 2.43 / 1.2;
+const RES_SCALE = [1.8, 1.7, 1.5, 1.25, 1, 0.77, 0.48, 0.12];  // 640×480 … 8K (8K estimado)
+const VRAM_NEED_2026 = [0, 0, 0, 0, 0, 8192, 12288, 24576];     // MB para considerar a faixa verde
+function eraFactor(y){ return Math.max(0.5, Math.min(1, 0.5 + 0.5 * (y - 2014) / 12)); }
+function fpsBand(fps, i, vram){
+  if (fps >= 60) return vram >= VRAM_NEED_2026[i] ? "g" : "y";
+  if (fps >= 45) return "y";
+  if (fps >= 30) return "o";
+  return "r";
+}
+function resRecModern(g, p){
+  const mult = 1 / eraFactor(g.year), lv = [], fps = [];
+  for (let i = 0; i < 8; i++){
+    fps[i] = p * FPS_PER_INDEX_1080 * RES_SCALE[i] * mult;
+    lv[i] = fpsBand(fps[i], i, g.vram);
+  }
+  /* mostra de 1280×720 até 8K; a recomendada é a maior resolução verde (ou, sem verde, a maior amarela) */
+  let best = -1;
+  for (const c of ["g", "y", "o"]){
+    if (best < 0) for (let i = 7; i >= 3; i--) if (lv[i] === c){ best = i; break; }
+  }
+  if (best < 0) best = 3;
+  const kindOf = c => c === "g" ? "good" : c === "y" ? "warn" : c === "o" ? "edge" : "no";
+  const steps = [];
+  for (let i = 3; i <= 7; i++) steps.push({i, kind: kindOf(lv[i]), fps: Math.round(fps[i]), best: i === best});
+  return {t: best, steps, modern: true};
+}
+/* antes de 2014: mesmo formato, com estimativa relativa a jogos da época de cada placa */
 function resRec(g){
   if (g.segment === "accelerator") return null;
   const p = PERF[g.id] ?? 0, y = g.year;
-  let t;
-  if (y >= 2014){
-    const th = y <= 2017 ? {qhd:14, uhd:25} : y <= 2019 ? {qhd:22, uhd:38} : y <= 2021 ? {qhd:24, uhd:50}
-             : y <= 2024 ? {qhd:31, uhd:56} : {qhd:36, uhd:66};
-    t = p >= th.uhd ? 6 : p >= th.qhd ? 5 : p >= 3.4 ? 4 : p >= 0.9 ? 3 : p >= 0.35 ? 2 : p >= 0.1 ? 1 : 0;
-    if (/Titan Z/.test(g.name)) t = 6;
-    else if (g.segment === "titan") t = Math.max(t, 5);
-  } else {
-    const top = Math.max(RES_TOP[y] || 0, RES_TOP[y - 1] || 0, p) || 1, r = p / top;
-    t = resFlagship(y) - (r >= 0.6 ? 0 : r >= 0.35 ? 1 : r >= 0.12 ? 2 : 3);
-    if (/\bGX2\b|GTX (295|590|690)\b/.test(g.name)) t++;
-    t = Math.min(t, resFlagship(y));
+  if (y >= 2014) return resRecModern(g, p);
+  const top = Math.max(RES_TOP[y] || 0, RES_TOP[y - 1] || 0, p) || 1, r = p / top, flag = resFlagship(y);
+  let t = flag - (r >= 0.6 ? 0 : r >= 0.35 ? 1 : r >= 0.12 ? 2 : 3);
+  if (/\bGX2\b|GTX (295|590|690)\b/.test(g.name)) t++;
+  t = Math.max(0, Math.min(t, flag));
+  const anchor = r < 0.05 ? 48 : 62 + Math.min(1, r) * 16;
+  const px = i => RES[i].w * RES[i].h;
+  const first = Math.min(t, Math.max(0, Math.min(2, flag - 2))), steps = [];
+  for (let i = first; i < first + 5; i++){
+    const fps = Math.max(1, Math.round(anchor * Math.pow(px(t) / px(i), 0.75)));
+    let kind = fps >= 60 ? "good" : fps >= 45 ? "warn" : fps >= 30 ? "edge" : "no";
+    if (i > flag + 1) kind = "no";               /* acima do que a época suportava */
+    else if (i > flag && kind === "good") kind = "warn";
+    steps.push({i, kind, fps, best: i === t});
   }
-  if (y >= 2016){
-    const need = y >= 2021 ? [0,0,0,0,4096,8192,12288,24576] : [0,0,0,0,2048,6144,8192,24576];
-    while (t > 4 && g.vram < need[t]) t--;
-  }
-  if (g.segment !== "notebook" && g.vram >= 24576 && p >= (y <= 2021 ? 55 : 80) && y >= 2020) t = 7;
-  t = Math.max(0, Math.min(7, t));
-  const steps = [];
-  for (let i = Math.max(0, t - 2); i <= Math.min(7, t + 2); i++){
-    const d = i - t;
-    steps.push({i, kind: d === 0 ? "ideal" : d === -1 ? "good" : d < -1 ? "easy" : (d === 1 && i < 7) ? "edge" : "no"});
-  }
-  return {t, steps};
+  return {t, steps, modern: false};
 }
-const RES_LABEL = {ideal:"Recomendada", good:"Muito bom", easy:"Folgado", edge:"No limite", no:"Não recomendada"};
+const RES_LVL = {easy:5, good:4, ideal:4, edge:2, no:1};
+const RES_LABEL = {ideal:"Recomendada", good:"Confortável", warn:"Aceitável", easy:"Folgado", edge:"No limite", no:"Não recomendada"};
 function resLabel(i){ const r = RES[i]; return r.tag ? `${resName(r)} (${r.tag})` : resName(r); }
 function resHTML(g){
   const rec = resRec(g);
@@ -1438,11 +1558,15 @@ function resHTML(g){
   return `<h2 class="section-title" id="sec-res">Resoluções recomendadas</h2>
     <div class="res-card">
       <p class="res-head"><span class="res-big">${resName(best)}</span>${best.tag ? `<span class="res-tag">${best.tag}</span>` : ""}</p>
-      <p class="res-sub">Resolução ideal para esta placa na época do lançamento.${pro}</p>
-      <ul class="res-list">${rec.steps.map(s => `<li class="res-${s.kind}">
-        <span class="res-n"><b>${resName(RES[s.i])}</b>${RES[s.i].tag ? `<em>${RES[s.i].tag}</em>` : ""}</span>
-        <span class="res-pill">${RES_LABEL[s.kind]}</span></li>`).join("")}</ul>
-      <p class="res-note">Estimativa do TechMQX com base no desempenho relativo, na memória e na época da placa. Não são testes medidos.</p>
+      <p class="res-sub">${rec.modern ? "Calibrado para jogos de 2026, em alta, a 60 fps, ajustado à época de lançamento." : "Calibrado para jogos da época de lançamento desta placa."}${pro}</p>
+      <p class="res-key-h">Resoluções recomendadas para esta placa:</p>
+      <ul class="res-key">${rec.steps.map(s => `<li class="rk rk-${s.kind}${(s.best || s.kind === "ideal") ? " rk-best" : ""}">
+        <i class="rk-sq" aria-hidden="true"></i>
+        <span class="rk-n">${resName(RES[s.i])}${RES[s.i].tag ? ` <em>${RES[s.i].tag}</em>` : ""}</span>
+        <span class="rk-fps">≈ ${s.fps} fps</span>
+        <span class="sr">${RES_LABEL[s.kind]}</span></li>`).join("")}</ul>
+      <p class="res-legend"><span><i class="rk-sq g"></i>Confortável</span><span><i class="rk-sq y"></i>Aceitável</span><span><i class="rk-sq o"></i>No limite</span><span><i class="rk-sq r"></i>Não recomendada</span></p>
+      <p class="res-note">${rec.modern ? "Estimativa do TechMQX a partir do desempenho relativo e das escalas de resolução publicadas pelo TechPowerUp, ajustadas a jogos de 2026 em qualidade alta e pela época de lançamento." : "Estimativa aproximada do TechMQX, comparando a placa com as mais fortes do mesmo período."} Não são testes medidos.</p>
     </div>`;
 }
 
@@ -1603,7 +1727,7 @@ function suggestHTML(){
   const top = matchesSorted(hs.q.trim()).slice(0, 6);
   return top.length
     ? `<ul class="pick-list sg-list">${top.map((g, i) => `<li><button type="button" class="pick-item ${i === sugIdx ? 'active' : ''}" data-go="${g.id}">
-        <span class="pi-name">${brandIcon(g)}${esc(shortName(g))}</span><span class="pi-meta">${g.year} · ${esc(g.chip)}</span></button></li>`).join("")}</ul>`
+        <span class="pi-name">${esc(shortName(g))}</span><span class="pi-meta">${brandIcon(g)}${g.year} · ${esc(g.chip)}</span></button></li>`).join("")}</ul>`
     : `<p class="sg-empty">Nenhuma placa encontrada.</p>`;
 }
 function renderSuggest(){
@@ -1855,6 +1979,28 @@ function renderHome(){
 }
 
 /* ---------- detalhe ---------- */
+/* barra do nome: aparece ao passar do título da placa */
+let nameIO = null;
+function nbProgress(){
+  const bar = document.getElementById("namebar"), max = document.documentElement.scrollHeight - innerHeight;
+  if (bar) bar.style.setProperty("--prog", max > 0 ? Math.min(1, scrollY / max) : 0);
+}
+function watchName(g){
+  unwatchName();
+  const bar = document.getElementById("namebar"), h = document.querySelector(".hero-card h1");
+  if (!bar || !h) return;
+  document.getElementById("nb-name").innerHTML = `${brandIcon(g)}<span>${esc(g.name)}</span><span class="nb-year">- ${g.year}</span>`;
+  nameIO = new IntersectionObserver(([en]) => bar.classList.toggle("on", !en.isIntersecting), {rootMargin: "-64px 0px 0px 0px"});
+  nameIO.observe(h);
+  window.addEventListener("scroll", nbProgress, {passive: true});
+  nbProgress();
+}
+function unwatchName(){
+  if (nameIO){ nameIO.disconnect(); nameIO = null; }
+  window.removeEventListener("scroll", nbProgress);
+  const bar = document.getElementById("namebar");
+  if (bar){ bar.classList.remove("on"); bar.style.removeProperty("--prog"); }
+}
 function renderDetail(id){
   const g = GPU_BY_ID.get(id);
   if (!g){
@@ -1886,26 +2032,31 @@ function renderDetail(id){
   ];
   document.getElementById("main").innerHTML = `
     <section class="wrap page page-detail">
-      <button type="button" class="back-fixed" data-act="back" aria-label="Voltar">${ICON.back}<span>Voltar</span></button>
+      <button type="button" class="back-link" data-act="back">${ICON.back}<span>Voltar</span></button>
+      <div class="gp-top">
       <div class="gpu-img gpu-img-lg">${gpuIllustration(g)}${imgTag(g,true)}<button type="button" class="zoom-btn" data-zoom aria-label="Ampliar imagem"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button></div>
       <div class="hero-card">
-        <p class="eyebrow">${g.year} · ${SEG[g.segment]}${g.landmark ? " · Marco" : ""}</p>
+        <p class="hc-year"><span>Lançada em</span><time datetime="${g.year}">${g.year}</time></p>
+        <ul class="hc-tags"><li>${SEG[g.segment]}</li>${g.landmark ? `<li class="hc-mark">Marco</li>` : ""}</ul>
         <h1>${esc(g.name)}</h1>
-        <p class="sub">${esc(g.chip)} · ${esc(g.arch)}${s ? ` · ${esc(s.label)}` : ""}</p>
+        <dl class="hc-facts"><div><dt>Chip</dt><dd>${esc(g.chip)}</dd></div><div><dt>Arquitetura</dt><dd>${esc(g.arch)}</dd></div>${s ? `<div><dt>Geração</dt><dd>${esc(s.label)}</dd></div>` : ""}</dl>
+        <div class="detail-actions">
+        <button type="button" class="btn ${saved?'solid':''}" data-act="fav" data-id="${g.id}" aria-pressed="${saved}">${ICON.bookmark}<span>${saved ? "Salva" : "Salvar"}</span></button>
+        <button type="button" class="btn ${picked?'solid':''}" data-act="cmp" data-id="${g.id}" aria-pressed="${picked}">${ICON.compare}<span>${picked ? "Na comparação" : "Comparar"}</span></button>
       </div>
+      </div>
+      </div>
+      <p class="about">${esc(sobreGPU(g, false))}</p>
       ${g.note ? `<p class="note-box">${esc(g.note)}</p>` : ""}
-      <div class="detail-actions">
-        <button type="button" class="btn ${saved?'solid':''}" data-act="fav" data-id="${g.id}" aria-pressed="${saved}">${saved ? "Salva" : "Salvar"}</button>
-        <button type="button" class="btn ${picked?'solid':''}" data-act="cmp" data-id="${g.id}" aria-pressed="${picked}">${picked ? "Na comparação" : "Comparar"}</button>
-      </div>
       ${groupedSpecs(g, facts)}
       ${resHTML(g)}
       ${rivalsHTML(g)}
       ${s ? `<p class="gen-desc">${esc(s.lede)}</p>` : ""}
       ${sibs.length ? `<h2 class="section-title">Na mesma geração</h2>
-        <ul class="list">${sibs.map(x => `<li><a href="#/placa/${x.id}"><span>${esc(x.name)}</span><span class="meta">${vram(x.vram)} · ${x.year}</span></a></li>`).join("")}</ul>` : ""}
+        <ul class="list">${sibs.map(x => gpuRow(g, x)).join("")}</ul>` : ""}
       ${disclaimer()}
     </section>`;
+  watchName(g);
 }
 
 /* ---------- especificações agrupadas ---------- */
@@ -1968,7 +2119,7 @@ function groupedSpecs(g, facts){
   const x = EXTRA[g.id], ser = DATA.series.find(x => x.id === g.series), clk = g.boost || g.core, p = PERF[g.id];
   const G = {"Geral":[],"Processamento":[],"Memória":[],"Energia e conexão":[],"Recursos":[],"Eficiência":[]};
   facts.forEach(f => { const k = Object.keys(SPEC_GROUPS).find(k => SPEC_GROUPS[k].includes(f[0])); G[k || "Geral"].push(f); });
-  G["Geral"].unshift(["Chip", g.chip], ["Arquitetura", g.arch], ["Série", ser ? ser.label : "—"], ["Segmento", SEG[g.segment]], ["Tempo de mercado", (n => n <= 0 ? "Lançada neste ano" : n === 1 ? "1 ano desde o lançamento" : `${n} anos desde o lançamento`)(new Date().getFullYear() - g.year)]);
+  G["Geral"].unshift(["Fabricante", brandRow(g), false, true], ["Chip", g.chip], ["Arquitetura", g.arch], ["Série", ser ? ser.label : "—"], ["Segmento", SEG[g.segment]], ["Tempo de mercado", (n => n <= 0 ? "Lançada neste ano" : n === 1 ? "1 ano desde o lançamento" : `${n} anos desde o lançamento`)(new Date().getFullYear() - g.year)]);
   if (!x && g.rop && clk) G["Processamento"].push(["Taxa de pixels", `${dec(g.rop * clk / 1000, 1)} GPixel/s`]);
   if (!x && g.tmu && clk) G["Processamento"].push(["Taxa de texturas", `${dec(g.tmu * clk / 1000, 1)} GTexel/s`]);
   if (g.unified && g.units) G["Processamento"].push(["Unidades de shader", g.arch === "Tesla" || g.units < 1 ? "Unificadas" : "Unificadas (CUDA)"]);
@@ -1987,7 +2138,7 @@ function groupedSpecs(g, facts){
   if (x) x.forEach(([k, rows]) => { G[k] = rows; });
   const keys = Object.keys(G).filter(k => G[k].length);
   const chips = `<nav class="spec-nav" aria-label="Seções">${keys.map(k => `<button type="button" data-jump="sec-${keys.indexOf(k)}">${k}</button>`).join("")}<button type="button" data-jump="sec-res">Resolução</button></nav>`;
-  return chips + keys.map((k, i) => `<h2 class="spec-h" id="sec-${i}">${k}</h2><dl class="spec">${G[k].map(([l,v,w]) => `<div${w ? ' class="wide"' : ""}><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`).join("")
+  return chips + keys.map((k, i) => `<h2 class="spec-h" id="sec-${i}">${k}<span class="spec-n">${G[k].length}</span></h2><dl class="spec">${G[k].map(([l,v,w,raw]) => `<div${(w || raw || String(v).length > 28) ? ' class="wide"' : ""}><dt>${l}</dt><dd>${raw ? v : esc(v)}</dd></div>`).join("")}</dl>`).join("")
     + `<p class="res-note">${x ? "Ficha técnica baseada no TechPowerUp. " : ""}Dados do chip, FP16 e FP64 seguem a arquitetura e podem variar por modelo. Taxas e eficiência são calculadas pelo site a partir do clock ${g.boost ? "boost" : "base"} e dos dados acima; desempenho relativo é estimativa. ${g.segment === "notebook" ? "Em notebook, o clock real varia conforme o chassi. " : ""}Placas com duas GPUs aparecem somadas.</p>`;
 }
 
@@ -2026,8 +2177,15 @@ function groupedSpecs(g, facts){
 })();
 
 /* ---------- confrontos diretos: placas de desempenho parecido, da outra marca e da mesma ---------- */
-const brandIcon = g => g.vendor === "amd" ? `<span class="brand-ic am" role="img" aria-label="AMD" title="AMD">A</span>` : `<span class="brand-ic nv" role="img" aria-label="NVIDIA" title="NVIDIA">N</span>`;
+/* marcas: NVIDIA com o símbolo oficial (Simple Icons, CC0); AMD em etiqueta */
+const BRAND_SVG = {
+  nvidia: `<svg class="brand-ic" viewBox="0 0 24 24" role="img" aria-label="NVIDIA"><title>NVIDIA</title><path fill="#76b900" d="M8.948 8.798v-1.43a6.7 6.7 0 01.424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851a3.67 3.67 0 01-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 00-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964a6.46 6.46 0 01-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z"/></svg>`,
+  amd: `<img class="brand-ic brand-amd" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAoaUlEQVR42tV9ebhkVXXvb+29Tw136L490N2ATOIANKgITigik1GSOKCN86xPEQ0anyZ5T+3GmM8BIslTAd/3xempSeineSpKjBJEBRVxQmxABARlaJqeu++9VXX2Wu+PPZy9zzl1uxvU6O3vfFV1u6ruOWv8rfEQ9v6HrjzpJH3yVVeV4RefW4GVZaGfYkg9Til1hAgOEshSAroiIBEBIPEfQO6DAv+69gdqr2Xh0wGIAKWAmWVAZ8L9yn+P+G8ggf/L/on/H/JPCVz9JZH4+fBelZ6wyEDAWyG404rcJJAfDAVXv2rDpnvDWV150knm5Kuusns8/THX3Poja9cqOu88BoCPHXdcsd/8nX+OwfwatnxqofR+fa0gULAQsAACBrOAhcEiYGYwW4gkzBBJmPEAfsgzgBSwaAboTgBE8YII1fdTcqGUMEkReQIDCgCBQERQIMdb/5r85yACiGOYMGOOLUaQTdoU/yndifU/WSVfPm/9hmGdZg+KAZeuWaPPWr/eggiXn3bsK3nblrd2B4NHFSKw0I4AIEsAGEICIWGBZYaIBYs7WRYGM3tBquRfRCJjWNi/1z8XGX+SKQMmp4FOz5GQ8guj7CAoqoisCNBE0KSgSEGF50r53xHIPypFjv7CwsxixcKKaIChtcJIa5S9/vV6ZubC0y79xichUtHugTBARAhERAB/69xXPcHe/svzzdbNJ2J2DpbBhTailVZETkZEKuIGqRdPREF4nRIaYLH+ucCKez8zwzKDxcKyBVtuNVcVAwjoTwNFx1slAkmT+IoAIgVNcMQGQXtCG6WgScMoDa2qR6UUlCIoUiBSACQKR3gsmaUU5pKEdLdQamoSdsmyb9NBh77jxPMu/J6sXauwbp0Qkew1A0TEkR6Q6/7Hm98yuOWm9+mN9/aGs/O2ozUVulBGa39S/jPWy38wlyxgVBIdiBufJ8S2HIht/e8tSrbu/2UME4gqP9CbADodQAhEEqWdEpuuEkk3RF7KNbQiGGVQKA1tDAplYLQ7tGeEVgqkVEZ8CQwQhvWPIwiPFKS7eJGWFasGnYc+7G+Oe/t7LgScP2xjAo2RfECErn/vX39UbvzZG3becQdMybZrCl1oA6MLGK0zkog3LxAkJ8pRE1JfwOKl3BPesoUtLUov9dZaWFs64ifmq8kA/9jtA6ZoSj0AEkR7rpVjQCCqJgWjNQrlCW8MCl2gMAaFKWCUgfaMUEo5onstCFpd+mspxWIkjBEJhgQr/Z5efPjhUIcfecnqs992DhFJGxNMg/jr1hFEcMP73/VpdfMNL9l+++1lF1r3Oj3dMR0YU3jpUBDv4NifTLTbEkyKJAS0YGJYIlhmANY5YBIwCUgxyCYSEaAM7QWeEAEsVx5XEhRFAInzFSLiOCIctQVSMUmDoIlgSMGQRqErbSAiT/jw3RIFqfQM0MLQYqGI9HBYyvZbb7PLjHnDjZ/4yJSIvBLr1jWYoBPIR+s3bFBHX3wJP6cYXKQ3XP/qHb+8rezrwkwUHeoXPXQ7PXSLDrpFB1o5JijlTBEReUfmnZhS0eFlNBSqLiFKVGBeaq7c/wW/0uoDAqeUl3lhZ3a8EKQIqNIK8uaIoqM1SkVzY5SOGm609hpRQCnjnDGpqEnRSUc/QR5JAQQhAandW7eOJjSO3Xj7rStWvu2vL1u9YYNev2EDGgxY7T32D9/91jebW296145f3lb2dKF7pkO9oodep4dO0UHHdGB04R1UhRbCawonA4p4OrXfjqCcODJvZji3rSlkXZAB0RknjpfaEFBAQQH5eEZ4YQlO2Jkd/6gMCs8Eo7QjunZOO2UAQXkIXAHeAIgF0Lu3byt7mh7/uhet2Xra+f/wvUsvvVSvX79eAvyFrF2rzlq/3v7knW8+dnTLTR/cdduvuENa90xBvaLrJb+LjumgMB2nlsFZmSIxSxqatJcUqjRDud+hOinEEE2q1+1BGOWBV6sJQhJkCcDhYK8JLQekwSDE4M2dlIsNvGQTecbo6tq1QeGPTu11QRoFEQoWqGGpd9x2qy3vvO391334A48966yzrKxdqwBACUDrAFx55ZVm600bPqw33t3TpZWeKahbdNHtdB3xC0f8whQwxkQmaNLQVJ0kKQJ51KDIPc8otQd7LontzqRcLUR8b9cD4RMiO3tfPSdU5imYqJz8aewuMRpW0bx4jYc3R96RG1UhqI5KmaBQCIhn5yD33tPffdvN/3jddR8r1vk/r9etWaNPvugiftn2W188uX3HueWuOds3PT3RcWanV/TQ6XRhTAGtDIzWXuUc5g5mJRoaSWidoh+pjhiYpWipBu+Cwwv0dTY++QOpNpCKr6kRhBEIEk2iQmUuoz33qCiaVJ3EAqSgdQGtTSQ8eZNHNbxQBSBUkxGBAGowN287Godu/9ldt7z2go/8dPWaNVqv27ABq9cc1TEbd326Nz/Yr1AGE50e9TpddLzkG11Aaw0KpiRBKCFCz2x9SsgERtZjAIfzwxGCHA/xov0PF0eBq+0MqEW+qRKRFxalgtOsjirg8sRX2gdnIRjTzklrx4zg44JJpNSsSgAX/pEq0RQHx4XtiOZHw4c/+8hjP7lm/fqRIkCK23f+SW9+/mhbihS6UMYYaOMwsFLG2/AqIAkXQf7qEvNeKW4iwSlclMwHJNaAwuHSY5GUmaGm8TB0waOWwGux/Knmhog3pEmYLcRaF9mzZAk9SkyRikjQP0I58+X9iRLo4ey8dObnjjGjTU8nQBQA0O75F3aZpVCGjQ7Bh0MDMRJMvjxzj1Qz3hnVJTFQSBhTWVhEd5ik0IgcWqU0pFI56mn1HFJpiUgeU4wJQcP5VC7KIzCvoWCbxDgMBCYEnyOc/b3oJ0AurnBuHFoIWgTaspjhUGR+9uUAYD51xPQyKUenlNyjwmittUZgApEGKcpsbIVkEkmXnKSS+AN3bjW3Jk1eScxfUiJfAqE0iqAaBaXpjIOg1987lnHBZAb/pMAkEPKRulXQZCFsIaQgShB0tNLyiukSkVfwPwTtxUcLoARqOBgR7PCp//SUx+xnOrODJ+nuxEpRWozSFAKrClvnOCGVGBkDSmKkiBzLS8q48JxyCyEUKQgRT+RAOEUA19UvQTzxR+XJujbJb4PC0ewkPop8WqR0AhnPQyhjIHz+KyIyYQeDWQAGiAXEgGYhay1Pkiwf2NljDAk9bkIrUqQtkdI0RlLasLqTnBoaFKmhQQHD0Y3984wJ4q6FCWAfJQv5C6QU/eRoJz4KoeLKAn7Ca5aAYjAuWXBYO1ic1EPBwqIsR875ag2I8tgq1YDcF0mIQ+qHCJQVUUoAlmONEI5wpkYh86Z7wupSSSon0sTwWVCw/5eaoJz47d9NecaiUQVTSZJoTK4ocdiO4EntwIPS8BH2psFltFRl/xVDmMCwYBAslWDS7sK9T4xaHWSEvXhF/9A8iH2gxwJYe6QBcJAlQlaJq5sScfhZSLKSIks91ZxAUklS00ieS8qsIPmVZErU7loELACI/XPymLtmolDzU1QhNSFqgJ/gp5gEzIDy0DEWkYi8MFmwJVjlmc8ODeZIz8Noz4BgysAu7nHSn2gCMYj5EAOoJV5KKEhykFqWQHxHbIiDVWlKVjLszpUWSPq+XPK5pgXRLEhCoZSo4r2Y1H2Tt1+pOQqpzexwnwvaEE2RVKbc1TIkaoAoAjP5qh5gQbA0cnxXCsQqByPRh4Q8FkcICw4QNpohssyAYLkRQifY6EAchiRmhcHiIGggJosndcz9SxLF5swRb/sr9CMVdE/TDkk8EAgsgizRltv+NBL0kqkqB5xKf1a88QyWun8LWs0MUQAzgYXACrD+U9ZH0hANIo7Wj1NnHmnjrAPYgsU6pkZo6yAtMXeNC3wokXxkhQeWEGELFCUEzVIGLf9SZBGlXlrgZ50RiY1QAQklZr/uAwBAceKoE9gcJL8GLNKvZIG/rjTwEjAxmDzxvaBZByMhmmP6uR50htIsJ2ZIfH1c2EYmBPqZcEKcECKaIM8E5U1KCDYksXcMzrUAgeBcmRqRBvZPzVJAPuJNSDATCBqQ0pucEcydL2UaIj4pmEq+eJ8QfpcJQdQ+ieaDpfJPzkcISuUcqGaGqIoBqSBV2p8ywCaM4CRLCxibnEwu+Wm3gjiBSkwKR5XLiRrtvtTRTw1rozI5jMqcZ6n/DI4iweAqd74CwNpK6pXKTQ98/xDVk9D1CN2bXCgosDOx5K7VkoCYYVkAzRBffAoIqH79nBTwHTOCBnhm+AjaBOcUIBnXviwQDF5C8lYSrrQhYui8FYsFNeNU2UxuwM/EVlNi51PbQeEbUqnX1XtVzQFD5YygPA6QEM8QEqTGYB/vEhEYLvq1pEA+yBHl/AwSQZIs3pGEflwRPekOAQtMsL3cZh4komMAriaKVFsys5P+QVQaEuBmCM5QlxgvAFRh6oB8WmOBQNR6ZBKJEdLFFfKhRlRMWQQenHAgnvsLAuvT2DYyj10qXjkNSH1Lqs2ZFiC034jTgsAIT3GTBiaSRIWcENGdFLsUhVR2jrPoEZHw8XPBD9SZhGYVLM0vRkZIGtlK3o6SfZqcd0yDtTr6CbafKPtbseswy907BEQQMFyfUUg8W1IAU2RAdMQJnGZxjQYx8o+O2YJ9Ycj5G4Zpk4Q8RyI1ZyU1O54444QpIRbImFLXMqpF1T43tGA0Tsp3NtQiYSUVw8jbe5+vFwqE92SkNBKWKqcvnvi+p5QgIAkMCH+MPSNV/H5QyzUlICPAEccIrwH+fA28gWlHKDmxQxtHim5YUmcsSSAmWVBWD8CixCCgHvGQkyoCU01F0hR12l5DAETnxZoYP6haHNDe/OuEhqAkvTb4Lov6B0IjZugbpQaoiKaI0sRkygj3CSMttVCW1H57m+hND5L3MHLU5BpypRGcpWloThxxo/ge0gtSqzOkSqFUzTlLIpm1NpVGAAY0TW5Ss0mIHuKf8DrP0ZAPzkMLCjWknylnQpYZ9l20HgWhVQM4STOQuBwMufpNk9DxX8iEJtKfoql6GlqQEEOiRmTwcpwjlgZnKmhKiTOupTaiwZG8VT7PmVW+D+JSyVnnhSD7rqYZIp/n8j4gaAGF9DvHqNfk+ZH0BKp8fkA/KiJlyQrp3IaI6kWYthwQoaXAQlEa21PL9Za54Avq9eI0Z1Q5d8pS0zW/lxHe5/G9ZtfeGLsCq8xJUs0LGkCVJrgko1QBn1da0yzqSQM6BogIsEdBubQ3DySfl1gTyByVJD4gRUG0gOQ3Ciu1GCFFSoRm3Tc621r+KQ3EanUBrrW6CFdBJqVMiNE2VX6AAA6vKa17C6Dc+01WqGjNhnoTJARWKmm+TVsKU5MjWd6H0VYJQzsUpSrYEqRJN+T5/7be4gQZCaqWmTTiJZ/gI8oTg4ET4Zoh0uwx8r+j2vMKIVUxTCwwEVWPKmGIqlTPcFq8aDM/YJBoj4Ak6ZFvOmKRpm+Q1gg7d76StvxQPsqUmyHZQ5U9jQVamNTS7JshuAAyam2RIqk/lNh2Q8yxBR5pTgvwkTLFTg8R/zvlBCXIlanbQ86CMY8GXDhSJahroXbKjEZGdEw1LDVHaSZT6sRq7aaX8b+vEV5qCkKC9nORSktc7dnDIOUL8OwRbUi8qqA4FGOGRmIuFHXIpy4kL2ELBMY1QFJ+UmkxRRhMymNhdzKc4v+0p0co8Qs13C8J/PT5enc1brrGFeHzUmODzGlKOW1zbHRBpMN6iSlj8UyQRktLNJmjIezsrGvBsQwlAsUMYoEKZofDwY4ueVe8E6pCQ/r9hKYUj0gUatGAPHjyCTOfDY1NSxHpWJTDoe9ss24uTKkEeubF+GB6bFnCWhuhJwoDCdnMRjNXFYDZ0bASdK1j36kwg22J5CSr7uz4cQWljYegNm8SE590Gw0xedAhWPTII8E7drpOupTo4grt2eswxxara65mPNp8P3b+/AZIYXJBjXN+7uxMA/9LHpBxY1Au1EwtRCno5csBa0HCUBAMtm6F2FEWEXMt7VssmkGnU7gc+2Aec1s3Q/d64IQJdbTDoyH6y1e4jmutMdq9C+XcrLuIiQkUk9P+yiqyx0Zcy5C5WQy3bgGsRac/ASgDlGWWgiEQ7Pw8Dj/3v2PR0Y/Gg/nZdtWV+Mmpp0DNGA9UCMLkWn1VBS5Mw/ykOR9UbSVp2V4UYbR7Fqte8VosP/Ms8Gjk4oSiwJ2f/Tju+PjHgKmpOLaU2Ua2eOz//Dssf9yTIGWJ0ewufO+db8U9116NYnqxk+TEpittML9tM1a/6o149H87F2ItTH8CN3ziIvz0f/8jIIKHP/8lOPact4PLEUjpDD2JMHhUYrh9K3b+6jbcfdU3cPfXv4rR5vvRnZiGlKXPfAuUKTB3929w7QuejeM/dSlmjn+8+3+t95rwYi1Ia4jlGJsHSC5pDBGy5zk+zvM3VZSbY3w7GkEvWYqlZzwbemoaxZKlKJYshZ6axgFnvghm2XLwaNhAPwEnd2aWoDO9CN2ZpZg68GA8+QMfxeKHPRKj2d0gY6oaiikw2L4Nhz3zOXjc296N3pJl6C9fgWJyCsXkVDznYnIKnelF6C1Zhu7iGXfMLEF3Zgl6S5ZhYsVKzDz8CBx0+hl4wns/hFM/9yUccNozMdy5w3c3eM1mC9WfxHDbNlz3sudj23XfBxkDsWWzbyg5Iratpb3TZGMTdsfWd8r7cdJGpXqTqrg6aTm7G9NPOAHF8uVJK55ArEV3vxVYfvLpGM3ujsFGmoZmAFyWPqhxTa/9Fatw4vmXoLtkGcrBwHUdaIPhzu1Y+bgn4il/eyGUMU6jwmctx4sV686BrbPtw107ses3d2LX3b/B7nvvxmD71njZXJZYdPgj8OSLPoXDXvQKDHftBGlVQX1bQvX7GG7fhute/DxsvfZ7IFPEmYe2A0q19k7xQnGPOAxiYh9OFoBVKWTln7vxT+WG4ToFlp7+jMREk3fU7osOfPbz8evLvgBb2nYJSCSFlILYEksecSROfP+HccWbXwUIUA7msOiQw3HSBy9GMTUNYY69OI1yY3jNDGiNW77wL7juQ3+LztQiN8W6aAbLj3wUjnr12Vh61DHgsoTSGo99zwew65e/wObvX4NOfwLCbqbaWgvVm8Bw+zb86OUvxOrzL8TUw48ADweVbwk/llEsWYreoYc2mMBJ2CFJJ2Fqgkw+2J801wYTRAwSFYedy/lZTB65GlPHPCYSZcv3rkY5uxsrTnk6xFpMP+JILHvCk3HXFZdDTU37CXn4sKwtxa/BtsT+T3oqnnTe+fjWO96I/rIVeNoFl2By1QHODhvT3v1Wb1sBwFxCyurYvesu7LjlF7j7W1fgpI98HCsf/2TwaARVFDjq3Lfj2y99XqyEBYqxLaH7E5i7byN+8tpXOKCRIB8SgJSC3TaHlWc+C4/5/BedNWjp2eakBTMrwrpOGjWmqMyJNnAVfI1GWHLq051j8n9w49e+jLvWfzb74wc99wWAMRnxm1EwfAxAUNpB0cP/9Ewc/5fvxAnv/iCWHnk02LYQf49rJPzQnGeQNga9Zcsw3LkdP3zfOpSzs86kiWDZ8U/E4qOOQTk3B6iKFjAGc5s24ZDXvQEHv+5slPMDULcLGAMYAwmPBQDdYoIaZd5aJVBCDrfeLSxoCcYcErLDIcyKFVj61FPchRqD0fZt2PrTH2Hbhp9h5y03OwTAjOWPPwEzRz8G5exs4guagZWUJW75t3+GnZ93JoYZx7zmTTj4tGdArIXSBjvuuB13XHF5dLp7hUaqoSnX0zMawUxOY/svb8KWDdc731GW0N0uFj3ySJTDYVWuNAaDLZtx4AtejKPf//dQHiJzLa0SE44LzLq1lmCT3n1VpX+bVa2MCUQYze7G4hNORLF0Gbh00HPz1d/C/Kb7MBoOcPflX8yg2MHPOQvWluOTb8xQRQe3XfYFXHv+uuhLhNkFZopghwNc9VfnYPPPr4+f2SPx0+aBNOlDhNHcHOa3bEaVXwB6q1ZFIYHWmN+8GQe/6GU4/uKPg0jBDgYQlTpWypgwTiS4bRqoykMgTEkCMS1ca9NLpJ9tCer1sN/pZ1RqLoJ7vvZllPPzEKVw19cuw3DLZqiiAERwwCl/gunDH4bR/LxvOW8/2e7ipbjhExfjpn/9dNQg+DHX77/vXbjr6m+iu3hm7ExMW91A2iYv63MZoTqgjM/vKAy2bsVhL3sVjvtfHwMVRazC1SU/rXqNm5OoOkGkZnar/JRqjmjWWko8A0Zzs5hcfTSmVx/jMoFaY/auX2PunrvRO/gQ9A94CMrREPdde7WHeyMUk1M46IznohzMuVUBY0/WYfkfXPAe3HnFv0MZA1IKP/7oBbj5859Dd2aJg5j7+iO1BmBm6IkJ9FeszNpM5+6/z2v4Lhz6klfguA99FKQLp4Uxd6Wr4r4Kh0q6LMaZIcra9yXrcGBfkgwFg7QqFAaWwVAgcFli+WnPdGdtLaAUustX4PiP/Z84W8CjIajoONOineM87M+eh1/88ycx2Lmj1VlFs6IUoDS+vfZtOG3pMmy99Rf48SX/gN7MDOa2bG6/yDa7lqbiFIHYUVmbAvNb7seq45+Apasf5RCcMeDRCNtu2gAqXGrkoS95pdPCsoy5JluWKIcWajgEfOQc2jTtSCBKt5pGriGgtJU9CL5pDx6qmgApQjkcoLv/gVh+4sleZR3Bda8H3euN5b8wo79yFR5y2hm46bP/hGLxjJs2bLOXzCgKAzsY4OvnvBxcligmJmL4Pk66W6fsbQk7GsGWI2Dk2gEHs9swuWIVjvur86A7nQhD7//Jtdh8w09hJiZgd+2CHcw3yqHFzAx6B65CZ3pRzB+BGbrXw+De+3wKRIHLspaxbSn8Uz7PVmvMqsqRrtAQnO8sDnjO0yIBSWsMt23F7G/uBBmdjylZC9PvY9Hhj4ikOfzMF+LWL10K9g65jtujVrKAtAFb9tJHsQS4sArkP8XEJPrLl6MzOQ0wo+j1sN+jjsMxr30TFh92uAvEjAFEcP2HL3CplW7Pl1+rVELIAT3inLfgoa98bcUUyyCjYQcDfP/Fa7Dxyitx/9XfwfInPwU8HDgNGhMFxwywr7GbDIZmU42uqo+yBPV7WHnaGbHHnbTGzR+5AL/6/OegpxehLEuX8QNgyxGK6UU47TNfwsT+B4BHI8w8/AisOuGp+NV/fAVmcipWlCTmZtNqHFezAckAK6TWcSxSm1VzUivCeNizno+DTj7ddysodBcvhun1I0JTPq74wXvfibuuugKd6UVgr5ltfNb9PnS/n2vsYIAfvP412PTda6A7HVxz5p/jSf/3/2G/E0/ySci2OIASH+BHGiQPrHM0RITh7G4sPf6JWHzU0W7/Q1FguHULNl7zLejpxRClgaIAFR3AGOjJKczevwl3XP5Fl4MvChARjnjxa6A6XQ893e+UMS69HEZ/xs39QkDGTW+abtd9xpiqrmFM9n3F5BSmVh2IyVUHYHLlqkj8INVbbrwB/3n2K/Dzj18MUyf+mGHvmIcCMNq5A995wXNx5xe+CL1oGtTpYLhrJ75z5rOw8corXDxTlo1ybG2PQ+iMAxq9Qb4tm7xULjn2eMzfdy94OITqdHDXv38Zc5s3QU1MurA/bcKyFqrXw21f+Tc85NRnQPuLn9z/QCw5YjU2/ezHmNt8P2bvu9fZTK0xnJ1NqnItRkYpDLZtxe6N98AOh9CdDgbbtsZVAcMd27F7470Qto6Zkq+4kbLE3Jb7sfnn1+Oe734H91xzFYbbt6EztQhiy7R6ULW2K5X5AfIB2mjnTlz98hfi7q9eju5+i2FHbmyJ+n0Md8/iO897Lp52+dfQWbbMjQHUAjCp9RfQJccceGu/6DxU60I62pCJ+xP8dkHvbIkcjBMilHOzzjYTaks2kpaWsoTquNBdfPcylyOU8/Mw/QlnJ8X14JeDeb/xakzNXQBVGKii4yAwKdjhIKtD6G4vpkZSaSMR2PkB7NwseDQErKCYmIAiDbElyM/yEgh21y6c/tkvYP+nngwejao6gK9yDTbdh2te/2rc/ZWvortsxr0nNG95E2h3z6N/4P449KUvw00XfgjK6CoKqHpYuKOghsCNdPExD7l1oug8VGkjHaXJ6HQ1gU90cdL2J77ADCQbrtISpu+lIcRh56zRKjAy2my4aRbQgpsEpSbV2Txz4jva9kiEvp3QxSbWxiHqyAARSFli8WEPQ29mqYPUMZpiKK0xe9dd2HHzTSimp4DSVhPxSc8QKeUEw5ZQvR5iBxey5C13FKkhcKNBrZjsXaCbhgyf9d3GoaUvjPBUUp8TP3ZEEDkpyto+/JShj74pmTTPM7PNdsRs91DqhIlAyrTHwa49IRZOUlhbFe0lRsRbb9oAGY2yviBiC1hXndNTU1lQSC3pFTIGKEyVYW3r6/O0NXGwIeuP8S3aVA3o0bgusrSJq9bKmL4HyToXoH11MWoNhG3SPO5zGJekE7QSu40oAoHq90HdfjLXmzRpWbc/ov5t1Gi1rDqqpdGlkUzSolYPiHUAEijJTzbZtZc122Yjqm1bcdM9OgukCtIhSVpgF0Vrsmcvs6OoGTpJWxmD0PgNKKEDIlt/5vtPKG3OjW2bbnK+0dRNY7oq/XtNmJmitHlK0NinkHfxhd5Rro0kSdXmXWPCQkK6QOPaXhF7b3jR2tJFtUbrhb4zI3xrLx6kzuhmW2pjpbJBy3RM3JyQrpisDzNkE5Oo+mxapD43PeMIRAtS8wEt+F7w89KuGY3xV2lqTDrSLMgWd6TmqLXPOPmF4iQVgTgn67t3vR9omg6JDljSVQR7Y3qkKTHVCUu92vrApF6w4CqQB6RFlPsSZMRP+UUt1yeRGSpZyOF3i9ZSEXEIO7FtIi1j/e2P0fS0zJbVrX196oekYkIrYUQeuDa0DgPsbX0z1whJOu9Ql/rW52P6WX1d2dS7h8M0R5q3lhYTFEp9GIOM6vZ/YXmjhvTKvgp3a5Wh3Q80NjwuSH/KAikK7fNS+39q0fCq8Sr/ntQHSMP5SdxUFZdxN7iXd84hqSHvq+Otj6C2E0b2SepF9o4h46W9si8i40UnfXt1p47cB9RbU1KNp7ArArXeUEVJj3wLRVLTVJd++O9Y+JJpzNXIPkH8fbLjDfMj+/CFldQ3phUS4rfNF6oFzk0hMUHS6mSRbRRsoIc4iFy1i0uGfPaBVLJQXVfGxg4PGA+1+AFZ0P6nztcHYpnZoRZwIe1bYUK8IAglScoKycB46ccezI7Ul3VLMwBCzX3RXpoIeYC0Hv9fggWVtGbQhSSbAcnSGC2xDPmhb9VmgsKcMBq1gOrEUqmunz1ni5cqZrG02VzK0bSMsf1jhfXBRgGJMEhbz8Te8q9CPvmseIqO8i07Kkze14QxDHaYtK0iC5ik7lClmZ3MUhP1wGuPxiTxBbL3Avyg/EFtxeMeUiN7SmfUN+s0NaC+g48aiDL6gHwSprlor8kAZCipvo5sXKxbjwbagi/ZB4rLg3UHMl7DBG3UrExRSnyRMQFmG+H9E81xUp6S+3vVBrYXYABQX01Td5i0AAysou99oaz8VuzQnuOBcZnTNP3QhKqUZD19Sh/IfEC0uuxiChO5U18lILJHBrStoxyn00TUDH3bJvEWyNf8llxBtnB2YQbTWA9Uywq17BVpOmA0tF/EiPAQ0NUEo+9uSOu8QVaoFpHuiQEZxpHaPTGEHnhu5reSmJOGL5C9yIjW6kB5myNJlvdXoJpg5zEACQaGQJv9jJQwM0kWC3A7ConTkrkpajqpVDpa1iEntx5sKpn8Dog+ntJ7Ir7s6Ttr6eoY/SZrGSqAAzEAFOQ+M5rd/Wsowi7LUorreSz8jWralC2raaW9l5kkNVlAda/VSPTtOyXlwbAjkX6pcUDqvoAEjXg0yYbWb52Vb/Rvcdo+ByRCdxrevevG0hQYkYIlBWHCyDIKraAVxVu31AdRZEFEJ0kCqpZD9APZtOA2Dvn9mSMZ/1oatQBKB4Lz30Ni4T/NKNRrMm6NvcC4RSAbDKCuHbGI0tAMCIsQAxhahhaCURRrw/UbNkgLM6gl+6covXdYGyD9/fqAXPuq29xK60ZT1EOsPCIeeyk+pS+VBQgBmPHLxwzzj81o947vqqnpu43QgaNkWIPDh8VpQhzJkmZ6WMbKPuId6PK6l4zZjv47hJ/jxF/S9fNt1yVjU+QS0tOQ1tpmPVVBAigR7gvU0MrGJSV+pr8xj8EzFnWOMaQePfTbeS3VTkIqBNDooEtySCJ52iEdgc03flF746qMb2h9QLWXPR1puiXdhN4iVDLmNpyCfNF7erjbX7m75RkAhQCFCO/HogprL3usxWdcX5Dlf2Gyr6xuEZHwnZ02aCFoRc3FFDXRoNjZHfp+6i0ctDBBf+e2J0+po/Yobc64BQRSFiFTBOpqXEThpB+FCBkWdK18yqciQDvvmb1i8sDJH/a0PHaX2zGnUN0pJfodSRxNWwRJ4Q6KQkmaIVdEgix86/LfEwNSn1RnQtXAVTdFC+SFcrCUCBpBQaAh0IBdwqJh+YePtrgCAOlLAf0mwD590mzRRGcNXbOekrppqW0czwckKpNCQlmCtn6npMZOHTT34f0+D2RxTH5Dhj2WjuOeuCQWSMyP9uanEEFXgJ6IrLSsJkp77krBDZe6twBrfeGmv6r3NSo6p+0QZZlIW8pueZ/MRae3Dqcs6q0WcFU7NfM6KI1vfEuzFL/t2sBC8UAtNpB8bLTqtpYqp02J5sROBxdcRZxvICgE6FtGn9keYllPDcpvHDfiZ3il4WiyzgO4C/4LLkc7O8KU7iNOV3a5ZjGJG9iz5lzJF32kN3iobu4jY49w85yF3pMvCn9wR3qXj2o5SXXblmplQ2NaofpdEFKq/i8VOI/5ZZEITYx45/IRn+tvS+AyogBwFSBrAP2hXfa+0/t0b0HqOUOQZQqmKEcxlJkTyrceIt+A2LxPWH1utnnTu9/7Ua9vZ3WRMdtOKO8HSk2Q8vcOMwJ0RWSSxR5csp6w/MZHsvzHpYA+2qfeIurZAMilgH79LP/olAk10VN04kCo5FDAb6z9rYdTTabUbX9bffS/jOh1tCfNCp+ILBCZUyOZGxBohJ2ATLDYw0o2/aE9/9gRf1Ac8W09vRNfrwHUesC+d0XnIjLF2dtF21KRcvtSKhwfA7PUBzReU0t7JOEP52cM5pRafihBSOmtpih5v0rSDB0BOiIyaZkPL62eGo4uecq8PftfAb2mmghGpgGJJmAtoNbutped1FV9o+lEBpEVWAGpius1VEPUUn6rNyDQf5m0L3xIY3M8pB4rtCXq8iJMaLY1EDshog6wrHpD+8GT58u3vBtQ5yC/cWArAwDgmz5lvW7Wfv3Envo1gZ5mFPVHfqYESPp2G0N+Tfg51vz8ITJCavt9as43ljKy1aYxackFIEtAerq02/uWz/nT3cPz1wJqXQvx92QPojn6m2VTR3Ah5wvpP7OkMJB48wt3r2tqGhdKnNMfktHZyxC5SQxpJtvDnislEA3QFKAmLKNv7WWLZfSOF20Z3ngpoM9aYKfHHmnjv8ACwFv3m3qeaPWXIDpBE6EEYMNi8EoiqI716Y+C6O2Uodp7VG3QsSCoLtyG9YL5u33mv3/bpl2fr9NurJTvzfnVVegvViw+VbS8VICnadKHGmpJXNEfmeSPIUmagvc7bmO+xw3TyB1G+Jsdi8+cd9/2K/zl0zqAzmtfJbTvDAg/awC9PuHom5cuXcQ9WQ3GowV8FAEHA1gmRL0/fvpTNrThl+0MCHQ/Ce4kYIMFrp/o4ecfuG3r9nE02tPP/wcBll6VvzkHsgAAAABJRU5ErkJggg==" alt="AMD" title="AMD">`
+};
+const brandIcon = g => g.vendor === "amd" ? BRAND_SVG.amd : BRAND_SVG.nvidia;
 const brandOf = g => g.vendor === "amd" ? "AMD" : "NVIDIA";
+/* linha usada em "Comparar com outra placa" e em "Na mesma geração" */
+function gpuRow(g, x){ return `<li class="rv-row"><span class="rv-info"><span>${esc(x.name)}</span><span class="meta">${vram(x.vram)} · ${x.year}</span></span><span class="rv-acts"><button type="button" class="btn solid" data-vs data-a="${g.id}" data-b="${x.id}" aria-label="Comparar com ${esc(x.name)}">Comparar</button><a class="btn" href="#/placa/${x.id}" aria-label="Detalhes da ${esc(x.name)}">Detalhes</a></span></li>`; }
 function rivalsHTML(g){
   const p = PERF[g.id];
   if (!p || g.segment === "accelerator" || g.segment === "notebook") return "";
@@ -2036,7 +2194,7 @@ function rivalsHTML(g){
   const pool = GPUS.filter(x => x.id !== g.id && PERF[x.id] && x.segment !== "accelerator" && x.segment !== "notebook" && x.segment !== "workstation");
   const other = near(pool.filter(x => brandOf(x) !== brandOf(g) && Math.abs(Math.log(PERF[x.id] / p)) < 0.6));
   const same = near(pool.filter(x => brandOf(x) === brandOf(g)));
-  const block = (title, arr) => arr.length ? `<h3 class="rv-h">${title}</h3><ul class="list">${arr.map(x => `<li><button type="button" class="rv" data-vs data-a="${g.id}" data-b="${x.id}"><span>${esc(x.name)}</span><span class="meta">${brandOf(x)} · ${x.year} · Comparar</span></button></li>`).join("")}</ul>` : "";
+  const block = (title, arr) => arr.length ? `<h3 class="rv-h">${title}</h3><ul class="list">${arr.map(x => gpuRow(g, x)).join("")}</ul>` : "";
   const html = block(`Comparar com ${brandOf(g) === "AMD" ? "NVIDIA" : "AMD"} de desempenho parecido`, other) + block(`Comparar com ${brandOf(g)} de desempenho parecido`, same);
   return html ? `<h2 class="section-title">Comparar com outra placa</h2>${html}` : "";
 }
@@ -2044,27 +2202,6 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-vs]"); if (!b) return;
   store.compare = [b.dataset.a, b.dataset.b]; persist(); renderNav(); renderTray(); location.hash = "#/comparar";
 });
-
-/* ---------- linha do tempo ---------- */
-function renderTimeline(){
-  document.title = "Linha do tempo — TechMQX";
-  document.getElementById("main").innerHTML = `
-    <section class="wrap page">
-      <div class="page-head"><div><p class="eyebrow">Linha do tempo</p><h1 style="margin-top:10px">De 1995 a 2025</h1></div>
-      <p class="muted" style="max-width:44ch">Cada geração com as placas deste arquivo, na ordem em que o silício foi chegando.</p></div>
-      <ol class="timeline">
-        ${SERIES.map(s => {
-          const cards = GPUS.filter(g => g.series === s.id);
-          return `<li>
-            <p class="tl-years">${esc(s.years)} · ${esc(s.arch)}</p>
-            <h2>${esc(s.label)}</h2>
-            <p class="gen-desc">${esc(s.lede)}</p>
-            <ul class="list">${cards.map(g => `<li><a href="#/placa/${g.id}"><span>${esc(g.name)}<span class="sm" style="display:block;margin:2px 0 0">${SEG[g.segment]} · ${vram(g.vram)} ${esc(g.mem)}</span></span><span class="meta">${g.year}</span></a></li>`).join("")}</ul>
-          </li>`;
-        }).join("")}
-      </ol>
-    </section>`;
-}
 
 /* ---------- comparar ---------- */
 const CMP = [
@@ -2226,6 +2363,7 @@ function renderCompare(){
             <p class="sm">${esc(g.chip)} · ${SEG[g.segment]}</p>
           </div>
         </div>
+        <p class="slot-about">${esc(sobreGPU(g))}</p>
         <div class="slot-foot">
           <a class="card-btn" href="#/placa/${g.id}">Detalhes</a>
           <button type="button" class="remove" data-act="untake" data-id="${g.id}" aria-label="Remover ${esc(g.name)}">Remover</button>
@@ -2289,15 +2427,82 @@ function renderSaved(){
     </section>`;
 }
 
+/* ---------- sobre a placa (texto gerado a partir da ficha) ---------- */
+function placarPos(g){
+  const v = PERF[g.id]; if (v == null) return null;
+  const list = placarList();
+  return {pos: list.findIndex(x => PERF[x.id] === v) + 1, total: list.length};
+}
+function sobreGPU(g, comNota = true){
+  const seg = {desktop:"uma placa de desktop", notebook:"uma placa para notebook", workstation:"uma placa profissional",
+               accelerator:"um acelerador de data center", titan:"uma placa da linha Titan"}[g.segment] || "uma placa";
+  const ser = SERIES_BY_ID.get(g.series);
+  const f = [];
+  f.push(`${g.name} é ${seg} lançada em ${g.year}, com o chip ${g.chip} da arquitetura ${g.arch}${ser ? `, geração ${ser.label}` : ""}.`);
+  if (g.vram > 0) f.push(`Tem ${vram(g.vram)} de memória ${g.mem}${g.bw > 0 ? `, barramento de ${g.bus} bits e banda de ${bwFmt(g.bw)}` : ""}.`);
+  if (g.rtCores) f.push(g.vendor === "amd" ? "Traz aceleradores de ray tracing em hardware." : "Traz núcleos RT para ray tracing e Tensor Cores para IA e DLSS.");
+  const pp = placarPos(g);
+  if (pp) f.push(`No Placar ela ocupa a ${pp.pos}ª posição entre ${pp.total} placas, com índice ${perfFmt(g)} (RTX 4090 = 100).`);
+  const en = [];
+  if (g.tdp) en.push(`consumo de ${tdpFmt(g.tdp)}`);
+  if (g.msrp) en.push(`preço de lançamento de ${priceFmt(g.msrp)}`);
+  if (en.length) f.push(`Tem ${en.join(" e ")}.`);
+  if (comNota && g.note) f.push(g.note);
+  return f.join(" ");
+}
+function brandRow(g){
+  return `<span class="brand-row">${brandIcon(g)}${brandOf(g)}</span>`;
+}
+
+/* ---------- placar: da mais forte à mais fraca ---------- */
+function placarList(){
+  return GPUS
+    .filter(g => PERF[g.id] != null)
+    .sort((a, b) => PERF[b.id] - PERF[a.id] || b.year - a.year || a.name.localeCompare(b.name, "pt-BR"));
+}
+function renderPlacar(){
+  document.title = "Placar — TechMQX";
+  const list = placarList();
+  const max = list.length ? PERF[list[0].id] : 1;
+  let pos = 0, prev = null;
+  const rows = list.map((g, i) => {
+    const v = PERF[g.id];
+    if (v !== prev){ pos = i + 1; prev = v; }   // empates dividem a mesma posição
+    const w = (v / max * 100).toFixed(2);
+    return `<li><a href="#/placa/${esc(g.id)}">
+      <span class="pl-rank ${pos <= 3 ? "top" : ""}">${fmt(pos)}º</span>
+      <span class="pl-main">
+        <span class="pl-name">${esc(g.name)}</span>
+        <span class="sm">${g.year} · ${SEG[g.segment]} · ${vram(g.vram)} ${esc(g.mem)}</span>
+        <span class="pl-bar" aria-hidden="true"><span style="width:${w}%"></span></span>
+      </span>
+      <span class="pl-score">${perfFmt(g)}</span>
+    </a></li>`;
+  }).join("");
+  document.getElementById("main").innerHTML = `
+    <section class="wrap page">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Placar</p>
+          <h1 style="margin-top:10px">Da mais forte à mais fraca</h1>
+        </div>
+        <p class="muted" style="max-width:48ch">Índice de desempenho gráfico relativo, com a RTX 4090 = 100. Empates dividem a mesma posição.</p>
+      </header>
+      <ol class="list" style="list-style:none">${rows}</ol>
+      <p class="note placar-note">${esc(PERF_META.aviso)}</p>
+    </section>`;
+}
+
 /* ---------- roteador ---------- */
 function render(){
+  unwatchName();
   closeSheet();
   hideSuggest();
   document.body.classList.remove("searching");
   document.getElementById("hdr-slot").innerHTML = "";
   const path = (location.hash.replace(/^#/,"") || "/").split("?")[0];
   if (path.startsWith("/placa/")) renderDetail(decodeURIComponent(path.split("/")[2] || ""));
-  else if (path === "/linha") renderTimeline();
+  else if (path === "/placar") renderPlacar();
   else if (path === "/comparar") renderCompare();
   else if (path === "/salvos") renderSaved();
   else renderHome();
