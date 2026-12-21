@@ -1065,7 +1065,7 @@ body .tabbar .tab .count{top:0;left:calc(50% + 9px);display:grid;place-items:cen
 <body>
 <header class="site-header">
   <div class="wrap header-row">
-    <a href="#/" class="brand"><span class="mark">T</span><span class="brand-name">TechMQX</span></a>
+    <a href="?" class="brand"><span class="mark">T</span><span class="brand-name">TechMQX</span></a>
     <div class="hdr-slot" id="hdr-slot"></div>
     <nav class="nav" aria-label="Principal" id="nav"></nav>
     <button class="icon-btn" id="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
@@ -1226,13 +1226,13 @@ const ICON = {
   back:`<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`,
 };
 const PAGES = [
-  {key:"home", to:"#/", label:"Início", short:"Início", icon:ICON.library},
-  {key:"placar", to:"#/placar", label:"Placar", short:"Placar", icon:ICON.podium},
-  {key:"comparar", to:"#/comparar", label:"Comparar", short:"Comparar", icon:ICON.compare},
-  {key:"salvos", to:"#/salvos", label:"Salvos", short:"Salvos", icon:ICON.bookmark},
+  {key:"home", to:"?", label:"Início", short:"Início", icon:ICON.library},
+  {key:"placar", to:"?pagina=placar", label:"Placar", short:"Placar", icon:ICON.podium},
+  {key:"comparar", to:"?pagina=comparar", label:"Comparar", short:"Comparar", icon:ICON.compare},
+  {key:"salvos", to:"?pagina=salvos", label:"Salvos", short:"Salvos", icon:ICON.bookmark},
 ];
 function currentKey(){
-  const p = (location.hash.replace(/^#/,"") || "/").split("?")[0];
+  const p = route().split("?")[0];
   if (p.startsWith("/placa/")) return "home";
   if (p === "/placar") return "placar";
   if (p === "/comparar") return "comparar";
@@ -1460,7 +1460,7 @@ function myGpuHTML(){
         ${d.laptop ? `<p class="mg-note">Você parece usar a versão de notebook. Mostramos a versão de desktop como referência.</p>` : ""}
         ${infoChips([["Consumo", tdpFmt(g.tdp)], ["Barramento", busFmt(g.bus)], ["Processo", g.process], ["Interface", g.iface], ["Lançamento", priceFmt(g.msrp)]].filter(x => x[1] && x[1] !== "—"))}
         ${d.variants > 1 ? `<p class="mg-note">Esse modelo teve versões com memória diferente. Mostramos a de maior capacidade.</p>` : ""}
-        <div class="mg-actions"><a class="btn solid" href="#/placa/${esc(g.id)}">Ver detalhes</a></div>
+        <div class="mg-actions"><a class="btn solid" href="?placa=${esc(g.id)}">Ver detalhes</a></div>
         ${priv}
       </div>`;
   } else if (d.status === "amd"){
@@ -1605,7 +1605,7 @@ function card(g){
   return `<article class="card">
     <button type="button" class="star ${saved?'on':''}" data-act="fav" data-id="${g.id}" aria-pressed="${saved}"
       aria-label="${saved ? 'Remover dos salvos' : 'Salvar'}: ${esc(g.name)}" title="${saved ? 'Remover dos salvos' : 'Salvar'}">${STAR_ICON}</button>
-    <a class="card-link" href="#/placa/${g.id}">
+    <a class="card-link" href="?placa=${g.id}">
       ${gpuImg(g)}
       <div class="card-top"><span class="badge-year">${g.year}</span><span class="seg">${SEG[g.segment]}</span></div>
       <h3>${esc(g.name)}</h3>
@@ -1618,7 +1618,7 @@ function card(g){
       </dl>
       ${g.landmark ? '<span class="tag">Marco</span>' : ''}
     </a>
-    <div class="card-foot"><a class="card-btn" href="#/placa/${g.id}">Detalhes</a></div>
+    <div class="card-foot"><a class="card-btn" href="?placa=${g.id}">Detalhes</a></div>
   </article>`;
 }
 
@@ -1666,7 +1666,7 @@ const CHEV_R = `<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>`;
 function rowCard(g){
   const saved = store.favorites.includes(g.id);
   return `<article class="row-card">
-    <a class="row-link" href="#/placa/${g.id}">
+    <a class="row-link" href="?placa=${g.id}">
       <div class="row-thumb">${gpuImg(g)}</div>
       <div class="row-body">
         <span class="banner-yr">${g.year} · ${SEG[g.segment]}</span>
@@ -1688,7 +1688,7 @@ function bannerCard(g){
   return `<article class="banner">
     <button type="button" class="star ${saved ? 'on' : ''}" data-act="fav" data-id="${g.id}" aria-pressed="${saved}"
       aria-label="${saved ? 'Remover dos salvos' : 'Salvar'}: ${esc(g.name)}" title="${saved ? 'Remover dos salvos' : 'Salvar'}">${STAR_ICON}</button>
-    <a class="banner-link" href="#/placa/${g.id}">
+    <a class="banner-link" href="?placa=${g.id}">
       ${gpuImg(g)}
       <span class="banner-yr">${g.year} · ${SEG[g.segment]}</span>
       <h3>${esc(g.name)}</h3>
@@ -1904,7 +1904,7 @@ function renderTray(){
         <div class="tray-list">${gpus.map(g => `<span class="tray-chip"><span>${esc(shortName(g))}</span>
           <button type="button" class="tray-x" data-act="untake" data-id="${g.id}" aria-label="Tirar ${esc(g.name)} da comparação">×</button></span>`).join("")}</div>
       </div>
-      <a class="tray-go" href="#/comparar">${gpus.length < 2 ? "Escolher mais" : "Comparar"}</a>
+      <a class="tray-go" href="?pagina=comparar">${gpus.length < 2 ? "Escolher mais" : "Comparar"}</a>
     </div>`;
 }
 
@@ -1941,7 +1941,7 @@ function slideHTML(g, i){
         <div><dt>Clock</dt><dd>${clocks(g)}</dd></div>
         <div><dt>Banda</dt><dd>${bwFmt(g.bw)}</dd></div>
       </dl>
-      <div class="sc-actions"><a class="btn solid" href="#/placa/${g.id}">Ver detalhes</a></div>
+      <div class="sc-actions"><a class="btn solid" href="?placa=${g.id}">Ver detalhes</a></div>
     </div>
   </div>`;
 }
@@ -2033,7 +2033,7 @@ function renderDetail(id){
   const g = GPU_BY_ID.get(id);
   if (!g){
     document.title = "Placa não encontrada — TechMQX";
-    document.getElementById("main").innerHTML = `<section class="wrap page"><h1>Placa não encontrada</h1><p class="muted" style="margin-top:10px">Esse nome não está no arquivo.</p><a class="btn" href="#/" style="margin-top:20px">Voltar ao arquivo</a></section>`;
+    document.getElementById("main").innerHTML = `<section class="wrap page"><h1>Placa não encontrada</h1><p class="muted" style="margin-top:10px">Esse nome não está no arquivo.</p><a class="btn" href="?" style="margin-top:20px">Voltar ao arquivo</a></section>`;
     return;
   }
   document.title = `${g.name} — TechMQX`;
@@ -2071,7 +2071,7 @@ function renderDetail(id){
         <div class="detail-actions">
         <button type="button" class="btn ${saved?'solid':''}" data-act="fav" data-id="${g.id}" aria-pressed="${saved}">${ICON.bookmark}<span>${saved ? "Salva" : "Salvar"}</span></button>
         <button type="button" class="btn ${picked?'solid':''}" data-act="cmp" data-id="${g.id}" aria-pressed="${picked}">${ICON.compare}<span>${picked ? "Na comparação" : "Comparar"}</span></button>
-        <button type="button" class="btn" data-share="#/placa/${g.id}" data-title="${esc(g.name)}">${ICON.share}<span>Compartilhar</span></button>
+        <button type="button" class="btn" data-share="/placa/${g.id}" data-title="${esc(g.name)}">${ICON.share}<span>Compartilhar</span></button>
       </div>
       </div>
       </div>
@@ -2214,7 +2214,7 @@ const BRAND_SVG = {
 const brandIcon = g => g.vendor === "amd" ? BRAND_SVG.amd : BRAND_SVG.nvidia;
 const brandOf = g => g.vendor === "amd" ? "AMD" : "NVIDIA";
 /* linha usada em "Comparar com outra placa" e em "Na mesma geração" */
-function gpuRow(g, x){ return `<li class="rv-row"><span class="rv-info"><span>${esc(x.name)}</span><span class="meta">${vram(x.vram)} · ${x.year}</span></span><span class="rv-acts"><button type="button" class="btn solid" data-vs data-a="${g.id}" data-b="${x.id}" aria-label="Comparar com ${esc(x.name)}">Comparar</button><a class="btn" href="#/placa/${x.id}" aria-label="Detalhes da ${esc(x.name)}">Detalhes</a></span></li>`; }
+function gpuRow(g, x){ return `<li class="rv-row"><span class="rv-info"><span>${esc(x.name)}</span><span class="meta">${vram(x.vram)} · ${x.year}</span></span><span class="rv-acts"><button type="button" class="btn solid" data-vs data-a="${g.id}" data-b="${x.id}" aria-label="Comparar com ${esc(x.name)}">Comparar</button><a class="btn" href="?placa=${x.id}" aria-label="Detalhes da ${esc(x.name)}">Detalhes</a></span></li>`; }
 function rivalsHTML(g){
   const p = PERF[g.id];
   if (!p || g.segment === "accelerator" || g.segment === "notebook") return "";
@@ -2229,7 +2229,7 @@ function rivalsHTML(g){
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-vs]"); if (!b) return;
-  store.compare = [b.dataset.a, b.dataset.b]; persist(); renderNav(); renderTray(); location.hash = "#/comparar";
+  store.compare = [b.dataset.a, b.dataset.b]; persist(); renderNav(); renderTray(); go("/comparar");
 });
 
 /* ---------- comparar ---------- */
@@ -2370,7 +2370,7 @@ function verdictAndTables(gpus){
       <div class="pp-grid">${pairCards}</div>
     </div>
     <div class="tbl cmp-desk"><table>
-      <thead><tr><th></th>${gpus.map(g => `<th><a href="#/placa/${g.id}">${esc(g.name)}</a></th>`).join("")}</tr></thead>
+      <thead><tr><th></th>${gpus.map(g => `<th><a href="?placa=${g.id}">${esc(g.name)}</a></th>`).join("")}</tr></thead>
       <tbody>${rowsDesk}</tbody>
     </table></div>
     <div class="cmp-mob">${sectionsMob}</div>
@@ -2380,6 +2380,7 @@ function renderCompare(){
   document.title = "Comparar — TechMQX";
   const gpus = store.compare.map(id => GPU_BY_ID.get(id)).filter(Boolean);
   const full = gpus.length >= 3;
+  syncCompareURL(gpus);
   cmpPick.open = false;
   const slots = [0, 1, 2].map(i => {
     const g = gpus[i];
@@ -2394,7 +2395,7 @@ function renderCompare(){
         </div>
         <p class="slot-about">${esc(sobreGPU(g))}</p>
         <div class="slot-foot">
-          <a class="card-btn" href="#/placa/${g.id}">Detalhes</a>
+          <a class="card-btn" href="?placa=${g.id}">Detalhes</a>
           <button type="button" class="remove" data-act="untake" data-id="${g.id}" aria-label="Remover ${esc(g.name)}">Remover</button>
         </div>
       </article>`;
@@ -2425,7 +2426,7 @@ function renderCompare(){
           <h1>Lado a lado</h1>
           <p class="muted page-sub">Escolha de uma a três placas. O veredito e a tabela aparecem quando houver duas.</p>
         </div>
-        <div class="cmp-actions">${gpus.length >= 2 ? `<button type="button" class="btn solid" data-share="#/comparar?p=${gpus.map(g => g.id).join(",")}" data-title="${esc(gpus.map(g => g.name).join(" x "))}">${ICON.share}<span>Compartilhar comparação</span></button>` : ""}${gpus.length ? '<button type="button" class="btn" data-act="clear">Limpar comparação</button>' : ''}</div>
+        <div class="cmp-actions">${gpus.length >= 2 ? `<button type="button" class="btn solid" data-share="/comparar?p=${gpus.map(g => g.id).join(",")}" data-title="${esc(gpus.map(g => g.name).join(" x "))}">${ICON.share}<span>Compartilhar comparação</span></button>` : ""}${gpus.length ? '<button type="button" class="btn" data-act="clear">Limpar comparação</button>' : ''}</div>
       </header>
       <div class="slots">${slots}</div>
       ${picker}
@@ -2451,7 +2452,7 @@ function renderSaved(){
         ? `<div class="results-list">${gpus.map(rowCard).join("")}</div>`
         : `<div class="empty saved-empty">
              <p>Toque na estrela de uma placa para guardá-la aqui.</p>
-             <a class="btn solid" href="#/" style="margin-top:16px;display:inline-flex">Ir para o início</a>
+             <a class="btn solid" href="?" style="margin-top:16px;display:inline-flex">Ir para o início</a>
            </div>`}
     </section>`;
 }
@@ -2498,7 +2499,7 @@ function renderPlacar(){
     const v = PERF[g.id];
     if (v !== prev){ pos = i + 1; prev = v; }   // empates dividem a mesma posição
     const w = (v / max * 100).toFixed(2);
-    return `<li><a href="#/placa/${esc(g.id)}">
+    return `<li><a href="?placa=${esc(g.id)}">
       <span class="pl-rank ${pos <= 3 ? "top" : ""}">${fmt(pos)}º</span>
       <span class="pl-main">
         <span class="pl-name">${esc(g.name)}</span>
@@ -2525,14 +2526,20 @@ function renderPlacar(){
 /* ---------- roteador ---------- */
 /* link de comparação: carrega as placas do endereço */
 function loadSharedCompare(){
-  if (!location.hash.startsWith("#/comparar?")) return;
-  const ids = (new URLSearchParams(location.hash.split("?")[1]).get("p") || "").split(",");
+  if (!route().startsWith("/comparar?") || route() === syncedHash) return;
+  const ids = (new URLSearchParams(route().split("?")[1]).get("p") || "").split(",");
   const valid = [...new Set(ids)].filter(id => GPU_BY_ID.has(id)).slice(0, 3);
   if (valid.length){ store.compare = valid; persist(); renderTray(); }
-  history.replaceState(null, "", "#/comparar");
+}
+/* o endereço da tela de comparação sempre leva as placas que estão nela */
+var syncedHash = "";
+function syncCompareURL(gpus){
+  if (!route().startsWith("/comparar")) return;
+  syncedHash = gpus.length ? "/comparar?p=" + gpus.map(g => g.id).join(",") : "/comparar";
+  setURL(syncedHash, true);
 }
 async function shareLink(hash, title){
-  const url = location.href.split("#")[0] + hash;
+  const url = baseURL() + urlFor(hash);
   if (navigator.share){
     try{ await navigator.share({title, url}); return; }catch(e){ if (e.name === "AbortError") return; }
   }
@@ -2550,7 +2557,7 @@ function render(){
   hideSuggest();
   document.body.classList.remove("searching");
   document.getElementById("hdr-slot").innerHTML = "";
-  const path = (location.hash.replace(/^#/,"") || "/").split("?")[0];
+  const path = route().split("?")[0];
   if (path.startsWith("/placa/")) renderDetail(decodeURIComponent(path.split("/")[2] || ""));
   else if (path === "/placar") renderPlacar();
   else if (path === "/comparar") renderCompare();
@@ -2560,17 +2567,56 @@ function render(){
   renderTray();
   setHdr();
   scrollMem[lastHash] = scrollMem[lastHash] ?? 0;
-  const y = goingBack ? (scrollMem[location.hash] || 0) : 0;
+  const y = goingBack ? (scrollMem[route()] || 0) : 0;
   goingBack = false;
-  lastHash = location.hash;
+  lastHash = route();
   window.scrollTo(0, y);
 }
-window.addEventListener("hashchange", () => { scrollMem[lastHash] = window.scrollY; render(); });
+
+/* ---------- endereços sem # (funcionam em qualquer hospedagem, sem configurar servidor) ---------- */
+var curRoute;
+function routeFromURL(){
+  const h = location.hash;
+  if (h.startsWith("#/")) return h.slice(1);               /* links antigos com # continuam abrindo */
+  const q = new URLSearchParams(location.search);
+  if (q.get("placa")) return "/placa/" + encodeURIComponent(q.get("placa"));
+  if (q.get("comparar")) return "/comparar?p=" + q.get("comparar");
+  const pg = q.get("pagina");
+  return ["placar", "comparar", "salvos"].includes(pg) ? "/" + pg : "/";
+}
+function route(){ if (curRoute === undefined) curRoute = routeFromURL(); return curRoute; }
+function baseURL(){ return location.href.split("#")[0].split("?")[0]; }
+function urlFor(r){
+  const [path, query] = r.split("?");
+  if (path.startsWith("/placa/")) return "?placa=" + path.slice(7);
+  if (path === "/comparar" && query) return "?comparar=" + new URLSearchParams(query).get("p");
+  return path === "/" ? "" : "?pagina=" + path.slice(1);
+}
+function setURL(r, replace){
+  curRoute = r;
+  try{ history[replace ? "replaceState" : "pushState"](null, "", baseURL() + urlFor(r)); }catch(e){}
+}
+function changed(){ scrollMem[lastHash] = window.scrollY; navDepth++; render(); }
+function go(r){ if (r === route()) return; setURL(r); changed(); }
+window.addEventListener("popstate", () => { curRoute = routeFromURL(); changed(); });
+window.addEventListener("hashchange", () => {
+  if (!location.hash.startsWith("#/")) return;
+  setURL(routeFromURL(), true); changed();
+});
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="?"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  curRoute = route();
+  const q = new URLSearchParams(a.getAttribute("href")), pg = q.get("pagina");
+  go(q.get("placa") ? "/placa/" + q.get("placa") : pg ? "/" + pg : "/");
+});
+try{ history.scrollRestoration = "manual"; }catch(e){}
+if (location.hash.startsWith("#/")) setURL(routeFromURL(), true);
 
 /* navegação interna: o botão Voltar volta ao ponto de onde a pessoa veio */
-let navDepth = 0, lastHash = location.hash, goingBack = false;
+let navDepth = 0, lastHash = route(), goingBack = false;
 const scrollMem = {};
-window.addEventListener("hashchange", () => { navDepth++; });
 function setHdr(){
   const hd = document.querySelector(".site-header");
   if (hd) document.documentElement.style.setProperty("--hdr", hd.offsetHeight + "px");
@@ -2578,7 +2624,7 @@ function setHdr(){
 window.addEventListener("resize", setHdr);
 function goBack(){
   if (navDepth > 0){ goingBack = true; history.back(); }
-  else { location.hash = "#/"; }
+  else { go("/"); }
 }
 
 /* acoes: um único listener */
@@ -2586,7 +2632,7 @@ document.addEventListener("click", e => {
   const el = e.target.closest("[data-act],[data-decade],[data-seg],[data-rt],[data-step],[data-slide],[data-scroll],[data-go],[data-term],[data-results]");
   if (!el) return;
   if (el.dataset.act === "sheet-close"){ closeSheet(); return; }
-  if (el.dataset.go){ hideSuggest(); location.hash = "#/placa/" + el.dataset.go; return; }
+  if (el.dataset.go){ hideSuggest(); go("/placa/" + el.dataset.go); return; }
   if (el.dataset.term){
     hs.q = el.dataset.term; const qi = document.getElementById("q"); if (qi) qi.value = hs.q;
     sugIdx = -1; renderResults(); renderSuggest(); return;
@@ -2653,7 +2699,7 @@ document.addEventListener("keydown", e => {
   } else if (e.key === "Enter"){
     e.preventDefault();
     if (sugIdx >= 0 && list[sugIdx]){
-      hideSuggest(); location.hash = "#/placa/" + list[sugIdx].id;
+      hideSuggest(); go("/placa/" + list[sugIdx].id);
     } else {
       hideSuggest();
     }
@@ -2686,7 +2732,7 @@ function refreshAfter(act, id){
   renderTray();
   if (sheetIsOpen()){ repaintModal(); }
   // a página atual é redesenhada; no arquivo só os resultados mudam, para a busca manter o foco
-  if (currentKey() === "home" && !location.hash.startsWith("#/placa/")) renderResults();
+  if (currentKey() === "home" && !route().startsWith("/placa/")) renderResults();
   else render();
 }
 
